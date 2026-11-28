@@ -222,5 +222,17 @@
 			android:inputType="text"
 			android:textColor="@color/textDark"
 			android:textColorHint="@color/textDark60" />
+
+		<Button
+			android:id="@+id/save_button"
+
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="@string/save_edited"
+			android:textColor="@color/primaryDark"
+			android:insetBottom="0dp"
+
+			app:backgroundTint="@color/accent"
+			app:cornerRadius="@dimen/big_button_corner_radius" />
 	</LinearLayout>
 </ScrollView>

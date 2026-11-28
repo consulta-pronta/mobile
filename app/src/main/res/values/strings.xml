@@ -447,4 +447,5 @@
 	<string name="addmedication_failure">addMedication:failure</string>
 	<string name="error_invalid_cpf">CPF inválido</string>
 	<string name="error_invalid_email">Email inválido</string>
+	<string name="success_edit_profile">Perfil editado com sucesso!</string>
 </resources>

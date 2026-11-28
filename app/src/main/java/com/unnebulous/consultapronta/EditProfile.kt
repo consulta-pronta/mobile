@@ -4,6 +4,7 @@ import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
+import android.util.Patterns
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -11,9 +12,13 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.firestore.FieldValue
 import com.unnebulous.consultapronta.database.AuthManager
+import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentEditProfileBinding
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.sequences.forEach
@@ -23,7 +28,13 @@ class EditProfile : Fragment() {
 	private var _binding: FragmentEditProfileBinding? = null
 	private val binding get() = _binding!!
 
+	private var oldAddress: String? = null
+	private var oldGenderIdentity: String? = null
+	private var oldBirthDate = LocalDate.MIN
+	private var birthDate: LocalDate = LocalDate.MIN
+
 	private val updatedContactForms = mutableMapOf<String, String>()
+	private val removedContactForms = mutableListOf<String>()
 
 	override fun onCreateView(
 		inflater: LayoutInflater,
@@ -56,18 +67,93 @@ class EditProfile : Fragment() {
 
 				userData.apply {
 					val birthDate = LocalDate.parse(userData.birth_date)
+					oldBirthDate = birthDate
+					this@EditProfile.birthDate = birthDate
 
 					userName.text = name
 					getContactForms(contact_forms)
 
 					birthDateInput.text = birthDate.format(DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)))
 					genderIdentityInput.text = gender.toEditable()
+					oldGenderIdentity = gender
 					addressInput.text = address.toEditable()
+					oldAddress = address
 				}
 			}
 		} catch (e: Exception) {
 			Log.wtf(User.COLLECTION_NAME, getString(R.string.getuserdata_failure), e)
 			showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
+		}
+
+		binding.apply {
+			birthDateInput.setOnClickListener {
+				Utils.showDatePicker(this@EditProfile, defaultDate = birthDate) { date ->
+					birthDate = date
+					birthDateInput.text = date.format(DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)))
+				}
+			}
+
+			saveButton.setOnClickListener {
+				lifecycleScope.launch {
+					val newAddress = addressInput.text.toString().trim()
+					val newGenderIdentity = genderIdentityInput.text.toString().trim()
+
+					birthDateInput.isClickable = false
+					switchEmail.isClickable = false
+					switchSms.isClickable = false
+					switchWhatsapp.isClickable = false
+					switchTelegram.isClickable = false
+
+					updatedContactForms.forEach { (key, value) ->
+						DatabaseManager
+							.userDocument
+							.update("contact_forms.$key", value)
+					}
+					updatedContactForms.clear()
+
+					removedContactForms.forEach { contactForm ->
+						DatabaseManager
+							.userDocument
+							.update("contact_forms.$contactForm", FieldValue.delete())
+					}
+					removedContactForms.clear()
+
+					if (oldAddress != null && oldAddress != newAddress) {
+						DatabaseManager
+							.userDocument
+							.update("address", newAddress)
+						oldAddress = newAddress
+					}
+
+					if (oldGenderIdentity != null && oldGenderIdentity != newGenderIdentity) {
+						DatabaseManager
+							.userDocument
+							.update("gender", newGenderIdentity)
+						oldGenderIdentity = newGenderIdentity
+					}
+
+					if (
+						oldBirthDate != LocalDate.MIN &&
+						birthDate != LocalDate.MIN &&
+						!birthDate.isEqual(oldBirthDate)
+					) {
+						DatabaseManager
+							.userDocument
+							.update("birth_date", birthDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
+						oldBirthDate = birthDate
+					}
+
+					AuthManager.userInFirestore = AuthManager.getUserData()!!
+
+					birthDateInput.isClickable = true
+					switchEmail.isClickable = true
+					switchSms.isClickable = true
+					switchWhatsapp.isClickable = true
+					switchTelegram.isClickable = true
+
+					showSnackbar(getString(R.string.success_edit_profile), Utils.SnackBarType.SUCCESS)
+				}
+			}
 		}
 	}
 
@@ -159,8 +245,14 @@ class EditProfile : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
+								if (!Patterns.EMAIL_ADDRESS.matcher(text).matches()) {
+									showSnackbar(getString(R.string.error_invalid_email), Utils.SnackBarType.WARNING)
+									return@forEach
+								}
+
 								binding.emailOption.setSubtitle(text)
 								updatedContactForms["email"] = text
+								removedContactForms.remove("email")
 							}
 
 							dialog.dismiss()
@@ -180,6 +272,7 @@ class EditProfile : Fragment() {
 			} else {
 				binding.emailOption.setSubtitle("")
 				updatedContactForms.remove("email")
+				removedContactForms.add("email")
 			}
 		}
 	}
@@ -227,11 +320,13 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
+								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.smsOption.setSubtitle(text)
-								updatedContactForms["sms"] = text
+								updatedContactForms["sms"] = unmaskedText
+								removedContactForms.remove("sms")
 							}
 
 							dialog.dismiss()
@@ -251,6 +346,7 @@ class EditProfile : Fragment() {
 			} else {
 				binding.smsOption.setSubtitle("")
 				updatedContactForms.remove("sms")
+				removedContactForms.add("sms")
 			}
 		}
 	}
@@ -298,11 +394,13 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
+								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.whatsappOption.setSubtitle(text)
-								updatedContactForms["whatsapp"] = text
+								updatedContactForms["whatsapp"] = unmaskedText
+								removedContactForms.remove("whatsapp")
 							}
 
 							dialog.dismiss()
@@ -322,6 +420,7 @@ class EditProfile : Fragment() {
 			} else {
 				binding.whatsappOption.setSubtitle("")
 				updatedContactForms.remove("whatsapp")
+				removedContactForms.add("whatsapp")
 			}
 		}
 	}
@@ -369,11 +468,13 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
+								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.telegramOption.setSubtitle(text)
-								updatedContactForms["telegram"] = text
+								updatedContactForms["telegram"] = unmaskedText
+								removedContactForms.remove("telegram")
 							}
 
 							dialog.dismiss()
@@ -393,6 +494,7 @@ class EditProfile : Fragment() {
 			} else {
 				binding.telegramOption.setSubtitle("")
 				updatedContactForms.remove("telegram")
+				removedContactForms.add("telegram")
 			}
 		}
 	}
