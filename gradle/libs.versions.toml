@@ -8,7 +8,6 @@ appcompat = "1.7.1"
 material = "1.14.0"
 activity = "1.13.0"
 constraintlayout = "2.2.1"
-glide = "5.0.5"
 activityKtx = "1.13.0"
 firebaseBom = "34.17.0"
 desugar = "2.0.4"
@@ -16,6 +15,7 @@ mpAndroidChart = "3.1.0"
 openMapView = "0.13.3"
 playServicesLocation = "21.4.0"
 osmApiOverpass = "3.0"
+cpfValidator = "2.8.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,7 +26,6 @@ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
-bumptech-glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
@@ -36,6 +35,7 @@ chart = { group = "com.github.PhilJay", name = "MPAndroidChart", version.ref = "
 map-view = { group = "de.afarber", name = "openmapview", version.ref = "openMapView" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 overpass = { group = "de.westnordost", name = "osmapi-overpass", version.ref = "osmApiOverpass" }
+cpf-validator = { group = "br.com.colman.simplecpfvalidator", name = "simple-cpf-validator", version.ref = "cpfValidator" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

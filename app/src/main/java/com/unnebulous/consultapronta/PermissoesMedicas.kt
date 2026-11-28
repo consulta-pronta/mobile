@@ -10,9 +10,11 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.Filter
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.QuerySnapshot
 import com.unnebulous.consultapronta.database.DatabaseManager
@@ -21,6 +23,7 @@ import com.unnebulous.consultapronta.database.Professional
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
 import com.unnebulous.consultapronta.databinding.FragmentPermissoesMedicasBinding
+import com.unnebulous.consultapronta.databinding.LayoutBottomSheetAddProfessionalBinding
 import com.unnebulous.consultapronta.recyclerview.SpacingItemDecoration
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicalPermissionsAdapter
 import com.unnebulous.consultapronta.showSnackbar
@@ -71,7 +74,7 @@ class PermissoesMedicas : Fragment() {
 					dialogBinding.title.visibility = View.GONE
 
 					dialogBinding.body.apply {
-						var isPending = false;
+						var isPending = false
 
 						addView(TextView(requireContext()).apply {
 							text = getString(R.string.access_status)
@@ -85,7 +88,14 @@ class PermissoesMedicas : Fragment() {
 						})
 
 						addView(DualToggleSelectorView(requireContext()).apply {
-							option = professionalMedicalAccessStatus[professionalId] ?: Utils.MedicalAccessStatus.REVOKED
+							val medicalStatus = professionalMedicalAccessStatus[professionalId]
+
+							option = if (medicalStatus == Utils.MedicalAccessStatus.PENDING) {
+								Utils.MedicalAccessStatus.REVOKED
+							} else{
+								medicalStatus
+							} as Enum<*>
+
 
 							layoutParams = LinearLayout.LayoutParams(
 								LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -101,7 +111,7 @@ class PermissoesMedicas : Fragment() {
 								professionalMedicalAccessStatus[professionalId] = switch<Utils.MedicalAccessStatus>()
 							}
 
-							if (professionalMedicalAccessStatus[professionalId] == null) {
+							if (professionalMedicalAccessStatus[professionalId] == Utils.MedicalAccessStatus.PENDING) {
 								blockClick()
 								isPending = true
 							}
@@ -207,7 +217,8 @@ class PermissoesMedicas : Fragment() {
 									dialog.dismiss()
 									showSnackbar(getString(R.string.success_updating_medical_permissions), Utils.SnackBarType.SUCCESS)
 								} catch (e: Exception) {
-									Log.e(MedicalPermission.COLLECTION_NAME, "submitMedicalPermission:failure", e)
+									Log.e(MedicalPermission.COLLECTION_NAME,
+										context.getString(R.string.submitmedicalpermission_failure), e)
 									showSnackbar(getString(R.string.error_not_updating_medical_permissions), Utils.SnackBarType.DANGER)
 								}
 
@@ -228,19 +239,30 @@ class PermissoesMedicas : Fragment() {
 				when (professionalMedicalAccessStatus[professionalId]) {
 					Utils.MedicalAccessStatus.ACTIVE -> true
 					Utils.MedicalAccessStatus.REVOKED -> false
-					null -> null
+					else -> null
 				}
 			}
+
+			onCardClick = { userId ->
+				changeFragmentWithBackStack(ViewExternalProfile.newInstance(userId))
+			}
+
+			submitList(listOf(
+				Professional(),
+				Professional(),
+				Professional()
+			))
 		}
 
 		binding.recyclerview.adapter = adapter
-		binding.recyclerview.addItemDecoration(SpacingItemDecoration(recyclerviewSpacing))
+		binding.recyclerview.addItemDecoration(recyclerviewSpacing)
 
 		medicalPermissionsListener = MedicalPermission
 			.collection
 			.addSnapshotListener { snapshots, exception ->
 				if (exception != null) {
-					Log.e(MedicalPermission.COLLECTION_NAME, "getMedicalPermissionsListener:failure", exception)
+					Log.e(MedicalPermission.COLLECTION_NAME,
+						getString(R.string.getmedicalpermissionslistener_failure), exception)
 					return@addSnapshotListener
 				}
 				if (snapshots == null) {
@@ -251,6 +273,72 @@ class PermissoesMedicas : Fragment() {
 					adapter.submitList(getProfessionals(snapshots))
 				}
 			}
+
+		binding.addNewProfessional.setOnClickListener {
+			configBottomSheet { dialogBinding, dialog ->
+				dialogBinding.apply {
+					icon.isVisible = false
+					title.text = getString(R.string.add_professional)
+
+					positiveButton.isVisible = false
+
+					val formBinding = LayoutBottomSheetAddProfessionalBinding.inflate(
+						layoutInflater,
+						dialogBinding.body,
+						false
+					)
+
+					formBinding.searchButton.setOnClickListener {
+						lifecycleScope.launch {
+							val email = formBinding.emailInput.text.toString().trim()
+							val professional = getProfessionalByEmail(email)
+
+							if (professional != null) {
+								formBinding.apply {
+									professionalName.text = professional.name
+									professionalCrm.text = getString(R.string.crm_display, professional.crm, professional.uf)
+									professionalInfo.isVisible = true
+
+									professionalInfo.setOnClickListener {
+										lifecycleScope.launch {
+											val existingPermission = MedicalPermission
+												.collection
+												.document(professional.id)
+												.get()
+												.await()
+
+											if (existingPermission.exists()) {
+												showSnackbar(getString(R.string.error_medical_permission_already_exists))
+												return@launch
+											}
+
+											val permission = MedicalPermission.Companion.FormData(
+												status = Utils.MedicalAccessStatus.PENDING,
+												permissions = mapOf(
+													PERMISSION_MEDICATIONS to false,
+													PERMISSION_EXAMS to false,
+													PERMISSION_APPOINTMENTS to false
+												),
+												professional_id = professional.id
+											)
+
+											MedicalPermission
+												.collection
+												.document(professional.id)
+												.set(permission.new())
+
+											dialog.dismiss()
+										}
+									}
+								}
+							}
+						}
+					}
+
+					body.addView(formBinding.root)
+				}
+			}
+		}
 	}
 
 	private fun catchOptionsSelected(dialog: BottomSheetBinding): Map<String, Boolean> {
@@ -288,17 +376,38 @@ class PermissoesMedicas : Fragment() {
 			professionals.add(
 				Professional(
 					doc.id,
-					professional.getString("name"),
-					professional.getString("professional_data.crm"),
-					professional.getString("professional_data.uf"),
-					professional.getString("email"),
-					professional.getString("phone"),
-					professional.getString("professional_data.local_atuacao"),
+					name = professional.getString("name"),
+					crm = professional.getString("professional_data.crm"),
+					uf = professional.getString("professional_data.uf"),
+					email = professional.getString("email"),
+					phoneNumber = professional.getString("phone"),
+					operationArea = professional.getString("professional_data.operation_area"),
 				)
 			)
 		}
 
 		return professionals
+	}
+
+	private suspend fun getProfessionalByEmail(email: String): Professional? {
+		val snapshot = DatabaseManager.db.collection(User.COLLECTION_NAME)
+			.whereEqualTo("email", email)
+			.whereIn("user_type", listOf("professional", "profissional"))
+			.get()
+			.await()
+
+		if (snapshot.isEmpty) return null
+
+		val doc = snapshot.documents.first()
+		return Professional(
+			id = doc.id,
+			name = doc.getString("name"),
+			crm = doc.getString("professional_data.crm"),
+			uf = doc.getString("professional_data.uf"),
+			email = doc.getString("email"),
+			phoneNumber = doc.getString("phone"),
+			operationArea = doc.getString("professional_data.operation_area"),
+		)
 	}
 
 	override fun onDestroyView() {
