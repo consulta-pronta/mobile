@@ -31,7 +31,7 @@ data class MedicalPermission(
 			val status: Utils.MedicalAccessStatus?,
 			val permissions: Map<String, Boolean>?,
 			val professional_id: String?,
-			val created_at: Timestamp?,
+			val created_at: Timestamp? = null,
 			var granted_at: Any? = null,
 			var revoked_at: Any? = null
 		) {
@@ -40,6 +40,15 @@ data class MedicalPermission(
 				"permissions" to permissions,
 				"professional_id" to professional_id,
 				"created_at" to created_at,
+				"granted_at" to granted_at,
+				"revoked_at" to revoked_at
+			)
+
+			fun new(): Map<String, Any?> = mapOf(
+				"status" to status.toString().lowercase(),
+				"permissions" to permissions,
+				"professional_id" to professional_id,
+				"created_at" to FieldValue.serverTimestamp(),
 				"granted_at" to granted_at,
 				"revoked_at" to revoked_at
 			)

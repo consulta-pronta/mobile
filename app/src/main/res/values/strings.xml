@@ -448,4 +448,8 @@
 	<string name="error_invalid_cpf">CPF inválido</string>
 	<string name="error_invalid_email">Email inválido</string>
 	<string name="success_edit_profile">Perfil editado com sucesso!</string>
+	<string name="search_professionals_email">Pesquise o profissional pelo e-mail e envie uma solicitação de acesso</string>
+	<string name="crm_display">CRM: %1$s/%2$s</string>
+	<string name="add_professional">Adicionar professional</string>
+	<string name="error_medical_permission_already_exists">A solicitação já foi enviada.</string>
 </resources>
