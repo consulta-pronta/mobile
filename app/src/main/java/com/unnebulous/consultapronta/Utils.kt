@@ -140,7 +140,7 @@ object Utils {
 		}
 	}
 
-	enum class MedicalAccessStatus { ACTIVE, REVOKED }
+	enum class MedicalAccessStatus { ACTIVE, REVOKED, PENDING }
 
 	fun showDatePicker(fragment: Fragment, isDateValidatorPointBackward: Boolean = true, defaultDate: LocalDate = LocalDate.now(), onDateSelected: (LocalDate) -> Unit) {
 		val validator = if (isDateValidatorPointBackward) {
