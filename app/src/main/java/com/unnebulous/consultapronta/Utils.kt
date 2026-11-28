@@ -255,10 +255,10 @@ object Utils {
 			Log.i("InfoPronta", "fim")
 			(s as? Editable)?.replace(0, s.length, mascara)
 		}
+	}
 
-		private fun unmask(s: String): String {
-			return s.replace("[^0-9]*".toRegex(), "")
-		}
+	fun unmask(s: String): String {
+		return s.replace("[^0-9]*".toRegex(), "")
 	}
 
 	fun applyMask(mask: String, value: String, placeholder: Regex = "#".toRegex()) = run {

@@ -296,6 +296,8 @@
 	<string name="go_to_login_password_recovery">Após isso, volte para a página de login para entrar em sua conta</string>
 	<string name="error_email_not_sent">Não foi possível enviar o e-mail, tente novamente</string>
 	<string name="send">Enviar</string>
+	<string name="contact">Formas de Contato</string>
+	<string name="others">Outros</string>
 	<string name="add_item">Adicionar item</string>
 	<string name="label_your_blood_type">Seu tipo sanguíneo</string>
 	<string name="label_allergies">Alergias</string>
@@ -445,4 +447,5 @@
 	<string name="addmedication_failure">addMedication:failure</string>
 	<string name="error_invalid_cpf">CPF inválido</string>
 	<string name="error_invalid_email">Email inválido</string>
+	<string name="success_edit_profile">Perfil editado com sucesso!</string>
 </resources>
