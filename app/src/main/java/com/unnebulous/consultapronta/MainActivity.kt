@@ -10,8 +10,10 @@ import kotlinx.coroutines.launch
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.ContactsContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.flow.first
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,7 +32,6 @@ class MainActivity : AppCompatActivity() {
 		}
 
 	private fun checkNotificationPermission() {
-
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 			val permission = Manifest.permission.POST_NOTIFICATIONS
 
@@ -42,11 +43,11 @@ class MainActivity : AppCompatActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
 
 		checkNotificationPermission()
+		val dataStore = DataStore(this)
 
 		binding.navbar.apply {
 			val fragmentId = R.id.main_fragment_container
@@ -74,6 +75,10 @@ class MainActivity : AppCompatActivity() {
 
 		lifecycleScope.launch {
 			AuthManager.userInFirestore = AuthManager.getUserData()!!
+		}
+
+		lifecycleScope.launch {
+			dataStore.applyBoldTextToScreen(binding.navbar, dataStore.isBoldTextEnabled().first())
 		}
 	}
 

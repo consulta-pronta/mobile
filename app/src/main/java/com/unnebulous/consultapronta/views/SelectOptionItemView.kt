@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.Utils
@@ -178,7 +179,14 @@ class SelectOptionItemView @JvmOverloads constructor(
 					binding.apply {
 						title.text = text
 						subtitle.text = textSubtitle
-						subtitle.isVisible = !textSubtitle.isNullOrEmpty()
+
+						if(textSubtitle.isNullOrEmpty()) {
+							subtitle.isVisible = false
+							val params = title.layoutParams as ConstraintLayout.LayoutParams
+							params.verticalBias = 0.5f
+							title.layoutParams = params
+						}
+
 						icon.setImageDrawable(optionIcon)
 						if (!showIconAsRaw) {
 							icon.setColorFilter(color)

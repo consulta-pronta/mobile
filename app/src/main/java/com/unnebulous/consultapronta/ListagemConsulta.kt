@@ -45,6 +45,7 @@ class ListagemConsulta : Fragment() {
 		}
 
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.apply {
 			requestConsultation.setOnClickListener {
@@ -52,7 +53,6 @@ class ListagemConsulta : Fragment() {
 			}
 		}
 
-		// Verifica a autenticação antes de acessar o Firestore.
 		val uid = AuthManager.uid
 
 		if (uid == null) {
@@ -183,7 +183,7 @@ class ListagemConsulta : Fragment() {
 
 		denyRequest = { consultationId ->
 
-			viewLifecycleOwner.lifecycleScope.launch {
+			lifecycleScope.launch {
 				try {
 					val consultationRef = consultationCollection
 						.document(consultationId)

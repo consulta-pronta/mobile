@@ -68,6 +68,7 @@ class EditSymptom : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 		binding.symptomIntensity.text = getString(R.string.symptom_intensity, 1)
 
 		val bodyParts = resources.getStringArray(R.array.body_parts)

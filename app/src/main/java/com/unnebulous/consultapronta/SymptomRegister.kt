@@ -49,6 +49,7 @@ class SymptomRegister : Fragment() {
 			}
 		}
 		setNavbarEntryActive(Utils.NavbarButton.MAIN)
+		applyBoldTextIfEnabled(binding.root)
 
 		var localDate: LocalDate? = null
 		var localTime: LocalTime? = null

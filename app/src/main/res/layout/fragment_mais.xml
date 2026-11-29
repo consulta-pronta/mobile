@@ -117,7 +117,7 @@
 			android:dividerPadding="2dp" >
 
 			<com.unnebulous.consultapronta.views.OptionItemView
-				android:id="@+id/seetings_button"
+				android:id="@+id/settings_button"
 
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"

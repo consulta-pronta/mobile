@@ -38,6 +38,7 @@ class Home : Fragment() {
 			}
 		}
 		setNavbarEntryActive(Utils.NavbarButton.FIRST)
+		applyBoldTextIfEnabled(binding.root)
 
 		val adapter = SymptomAdapter().apply {
 			onClick = { symptom ->

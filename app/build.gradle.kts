@@ -65,6 +65,7 @@ dependencies {
 	implementation(libs.play.services.location)
 	implementation(libs.overpass)
 	implementation(libs.cpf.validator)
+	implementation(libs.androidx.datastore.preferences)
 	coreLibraryDesugaring(libs.desugar)
 
 	testImplementation(libs.junit)

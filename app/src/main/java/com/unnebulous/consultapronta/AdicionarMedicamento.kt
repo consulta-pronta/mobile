@@ -41,6 +41,7 @@ class AdicionarMedicamento : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.apply {
 			val routes = Utils.MedicationRoute.entries.map { it.display }.toTypedArray()

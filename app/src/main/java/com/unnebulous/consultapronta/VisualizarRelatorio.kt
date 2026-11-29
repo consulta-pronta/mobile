@@ -156,6 +156,7 @@ class VisualizarRelatorio : Fragment() {
 		}
 
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		configChart()
 		val adapter = ChronologyAdapter()
