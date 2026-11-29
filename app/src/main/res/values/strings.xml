@@ -457,4 +457,8 @@
 	<string name="acessibility">Acessibilidade</string>
 	<string name="notifications">Notificações</string>
 	<string name="reminders">Lembretes</string>
+	<string name="alter_password_label">Alterar Senha</string>
+	<string name="bold_text_label">Texto em Negrito</string>
+	<string name="high_contrast_label">Alto Contraste</string>
+	<string name="font_size_label">Tamanho da Fonte</string>
 </resources>
