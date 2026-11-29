@@ -146,16 +146,6 @@
 
 				app:text="@string/terms_of_use"
 				app:iconSrc="@drawable/ic_password_lock" />
-
-			<com.unnebulous.consultapronta.views.OptionItemView
-				android:id="@+id/about_us_button"
-
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-
-				app:text="@string/about_us"
-				app:iconSrc="@drawable/ic_info" />
-
 		</LinearLayout>
 
 		<LinearLayout

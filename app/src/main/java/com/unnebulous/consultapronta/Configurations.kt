@@ -1,14 +1,21 @@
 package com.unnebulous.consultapronta
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.google.firebase.auth.AuthCredential
+import com.google.firebase.auth.EmailAuthProvider
+import com.unnebulous.consultapronta.database.AuthManager
+import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentConfigurationsBinding
+import com.unnebulous.consultapronta.databinding.LayoutBottomSheetChangePasswordBinding
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 class Configurations : Fragment() {
 	private var _binding: FragmentConfigurationsBinding? = null
@@ -65,6 +72,80 @@ class Configurations : Fragment() {
 					lifecycleScope.launch {
 						dataStore.setHighContrastEnabled(isChecked)
 						requireActivity().recreate()
+					}
+				}
+			}
+
+			alterPasswordOption.setOnClickListener {
+				changePassword()
+			}
+		}
+	}
+
+	private fun changePassword() {
+		configBottomSheet { dialogBinding, dialog ->
+			dialogBinding.icon.setImageResource(R.drawable.ic_password_lock)
+			dialogBinding.title.text = getString(R.string.alter_password_label)
+
+			val user = AuthManager.user
+			val formBinding = LayoutBottomSheetChangePasswordBinding.inflate(
+				layoutInflater,
+				dialogBinding.body,
+				false
+			)
+			var isPasswordValid = false
+			var isPasswordCorrect = false
+
+			formBinding.apply {
+				Utils.configPasswordValidation(
+					requireContext(),
+					passwordInput,
+					confirmPasswordInput,
+					passwordErrorsLayout,
+					passwordErrorLength,
+					passwordErrorCaps,
+					passwordErrorNumbers,
+					passwordErrorEquals,
+				) { isValid, isCorrect ->
+					isPasswordValid = isValid
+					isPasswordCorrect = isCorrect
+				}
+			}
+
+			dialogBinding.body.addView(formBinding.root)
+
+			dialogBinding.positiveButton.apply {
+				text = getString(R.string.save)
+
+				setOnClickListener {
+					val oldPassword = formBinding.oldPasswordInput.text.toString()
+					val newPassword = formBinding.passwordInput.text.toString()
+
+					if (!isPasswordValid) {
+						showSnackbar(getString(R.string.error_password_not_valid))
+						return@setOnClickListener
+					} else if (!isPasswordCorrect) {
+						showSnackbar(getString(R.string.error_password_not_the_same))
+						return@setOnClickListener
+					}
+
+					val authCredential = EmailAuthProvider.getCredential(
+						user?.email!!,
+						oldPassword
+					)
+					dialogBinding.positiveButton.isEnabled = false
+					lifecycleScope.launch {
+						try {
+							user.reauthenticate(authCredential).await()
+							user.updatePassword(newPassword).await()
+							showSnackbar(getString(R.string.success_updating_password), Utils.SnackBarType.SUCCESS)
+							dialog.dismiss()
+						} catch (e: Exception) {
+							Log.i(User.COLLECTION_NAME, "updateUserPassword:error", e)
+							showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
+						} finally {
+							dialogBinding.positiveButton.isEnabled = true
+						}
 					}
 				}
 			}

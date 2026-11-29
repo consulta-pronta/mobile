@@ -461,4 +461,8 @@
 	<string name="bold_text_label">Texto em Negrito</string>
 	<string name="high_contrast_label">Alto Contraste</string>
 	<string name="font_size_label">Tamanho da Fonte</string>
+	<string name="change_password_old_password">Senha atual</string>
+	<string name="change_password_new_password">Nova senha</string>
+	<string name="change_password_confirm_new_password">Confirmar nova senha</string>
+	<string name="success_updating_password">Senha atualizada com sucesso!</string>
 </resources>
