@@ -5,10 +5,13 @@ import android.content.Intent
 import android.provider.ContactsContract
 import android.text.SpannableStringBuilder
 import android.util.Log
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
+import androidx.annotation.AttrRes
+import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -215,6 +218,13 @@ fun Context.clearCache() {
 		e.printStackTrace()
 		Log.e("ErroPronto", getString(R.string.failed_to_delete_cache), e)
 	}
+}
+
+@ColorInt
+fun Context.getThemeColor(@AttrRes attrRes: Int): Int {
+	val typedValue = TypedValue()
+	theme.resolveAttribute(attrRes, typedValue, true)
+	return typedValue.data
 }
 
 fun Double.remap(istart: Double, istop: Double, ostart: Double, ostop: Double) =

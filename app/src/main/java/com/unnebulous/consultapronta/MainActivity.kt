@@ -14,6 +14,7 @@ import android.provider.ContactsContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 
 class MainActivity : AppCompatActivity() {
 
@@ -42,12 +43,14 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	override fun onCreate(savedInstanceState: Bundle?) {
+		applyThemeFromDataStore()
 		super.onCreate(savedInstanceState)
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
 
-		checkNotificationPermission()
 		val dataStore = DataStore(this)
+
+		checkNotificationPermission()
 
 		binding.navbar.apply {
 			val fragmentId = R.id.main_fragment_container
@@ -119,6 +122,17 @@ class MainActivity : AppCompatActivity() {
 		}
 
 		return super.dispatchTouchEvent(ev)
+	}
+
+	fun applyThemeFromDataStore() {
+		val dataStore = DataStore(this)
+		val isHighContrast = runBlocking { dataStore.isHighContrastEnabled().first() }
+
+		if (isHighContrast) {
+			setTheme(R.style.Theme_ConsultaPronta_HighContrast)
+		} else {
+			setTheme(R.style.Theme_ConsultaPronta)
+		}
 	}
 
 	fun setFragmentPadding(horizontalPadding: Int = resources.getDimensionPixelSize(R.dimen.default_screen_padding)) {

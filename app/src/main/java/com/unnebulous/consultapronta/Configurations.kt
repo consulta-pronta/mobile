@@ -60,12 +60,12 @@ class Configurations : Fragment() {
 						requireActivity().recreate()
 					}
 				}
-			}
 
-			switchContrast.setOnCheckedChangeListener { _, isChecked ->
-				lifecycleScope.launch {
-					dataStore.setHighContrastEnabled(isChecked)
-					requireActivity().recreate()
+				switchContrast.setOnCheckedChangeListener { _, isChecked ->
+					lifecycleScope.launch {
+						dataStore.setHighContrastEnabled(isChecked)
+						requireActivity().recreate()
+					}
 				}
 			}
 		}
