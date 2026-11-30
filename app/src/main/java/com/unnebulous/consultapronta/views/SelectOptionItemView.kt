@@ -84,6 +84,13 @@ class SelectOptionItemView @JvmOverloads constructor(
 			return
 		}
 
+		if (!binding.subtitle.isVisible) {
+			binding.subtitle.isVisible = true
+			val params = binding.title.layoutParams as ConstraintLayout.LayoutParams
+			params.verticalBias = 0f
+			binding.title.layoutParams = params
+		}
+
 		binding.subtitle.text = title
 	}
 
