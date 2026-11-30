@@ -77,6 +77,7 @@ class GerarRelatorio : Fragment() {
 		}
 
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.selectDateStart.setOnClickListener {
 

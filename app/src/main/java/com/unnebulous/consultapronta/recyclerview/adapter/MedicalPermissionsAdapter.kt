@@ -49,6 +49,12 @@ class MedicalPermissionsAdapter : ListAdapter<Professional, MedicalPermissionsAd
 					view.alpha = Utils.SKELETON_OPACITY
 				}
 				return
+			} else {
+				binding.root.forEach { view ->
+					view.clipToOutline = false
+					view.foreground = null
+					view.alpha = 1f
+				}
 			}
 
 			binding.apply {
@@ -56,7 +62,7 @@ class MedicalPermissionsAdapter : ListAdapter<Professional, MedicalPermissionsAd
 				val crm = "${professional.crm}/${professional.uf}"
 				professionalCrm.text = crm
 				professionalEmail.text = professional.email
-				professionalPhoneNumber.text = professional.phoneNumber
+				professionalPhoneNumber.text = Utils.applyMask(Utils.PHONE_MASK, professional.phoneNumber.toString())
 				professionalOperationArea.text = professional.operationArea
 
 				root.setOnClickListener {

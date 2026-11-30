@@ -7,7 +7,7 @@
 	android:layout_height="wrap_content"
 	android:orientation="horizontal"
 	android:background="@drawable/shape_rounded_background"
-	android:backgroundTint="@color/accent"
+	android:backgroundTint="?colorAccent"
 	android:padding="8dp"
 	android:gravity="center_vertical">
 

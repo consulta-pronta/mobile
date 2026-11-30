@@ -34,6 +34,7 @@ class HistoricoSintoma : Fragment() {
 			changeHeaderType(Utils.HeaderType.COMPACT)
 		}
 		setNavbarEntryActive(Utils.NavbarButton.SECOND)
+		applyBoldTextIfEnabled(binding.root)
 
 		val adapter = SymptomAdapter().apply {
 			onClick = { symptom ->

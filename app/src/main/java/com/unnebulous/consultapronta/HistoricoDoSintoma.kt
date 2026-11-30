@@ -48,6 +48,7 @@ class HistoricoDoSintoma : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		val adapter = SymptomHistoryAdapter()
 

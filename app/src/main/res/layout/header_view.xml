@@ -7,7 +7,7 @@
 	android:layout_height="wrap_content"
 	android:paddingStart="@dimen/default_header_side_padding"
 	android:paddingEnd="@dimen/default_header_side_padding"
-	android:background="@color/primary"
+	android:background="?colorPrimary"
 	android:elevation="50dp" >
 
 	<ImageView

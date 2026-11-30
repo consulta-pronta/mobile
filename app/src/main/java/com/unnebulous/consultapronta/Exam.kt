@@ -48,6 +48,7 @@ class Exam : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		val adapter = ExamListAdapter()
 		binding.examCards.adapter = adapter

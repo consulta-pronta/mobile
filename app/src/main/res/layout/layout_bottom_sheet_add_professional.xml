@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+
+	tools:background="@color/surface">
+
+	<TextView
+		android:id="@+id/title"
+
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/search_professionals_email"
+		android:textColor="@color/textDark"
+
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintStart_toStartOf="parent"/>
+
+	<EditText
+		android:id="@+id/email_input"
+
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:autofillHints="emailAddress"
+		android:background="@drawable/shape_input"
+		android:drawableStart="@drawable/ic_email"
+		android:drawablePadding="10dp"
+		android:drawableTint="@color/textLight"
+		android:hint="@string/input_email"
+		android:inputType="textEmailAddress"
+		android:textColor="@color/textLight"
+		android:textColorHint="@color/textLight60"
+		android:layout_marginEnd="5dp"
+
+		app:layout_constraintTop_toTopOf="@id/search_button"
+		app:layout_constraintBottom_toBottomOf="@id/search_button"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toStartOf="@id/search_button"/>
+
+	<Button
+		style="?attr/materialIconButtonStyle"
+
+		android:id="@+id/search_button"
+
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:padding="10dp"
+		android:backgroundTint="@color/primaryDark"
+		android:layout_marginTop="@dimen/default_inner_elements_spacing"
+
+		app:icon="@drawable/ic_search"
+		app:cornerRadius="@dimen/big_button_corner_radius"
+		app:iconSize="34dp"
+		app:iconTint="@color/textLight"
+		app:layout_constraintTop_toBottomOf="@id/title"
+		app:layout_constraintEnd_toEndOf="parent" />
+
+	<LinearLayout
+		android:id="@+id/professional_info"
+
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:showDividers="middle"
+		android:divider="@drawable/divider_list_vertical"
+		android:orientation="vertical"
+		android:layout_marginTop="@dimen/default_inner_elements_spacing"
+		android:background="@drawable/shape_rounded_background"
+		android:backgroundTint="@color/primary"
+		android:padding="@dimen/default_card_padding"
+		android:visibility="gone"
+
+		app:layout_constraintTop_toBottomOf="@id/search_button"
+
+		tools:visibility="visible">
+		<TextView
+			android:id="@+id/professional_name"
+
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:textStyle="bold"
+			android:textSize="16sp"
+
+			tools:text="@tools:sample/full_names" />
+
+		<TextView
+			android:id="@+id/professional_crm"
+
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:textSize="16sp"
+
+			tools:text="@tools:sample/us_zipcodes" />
+	</LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

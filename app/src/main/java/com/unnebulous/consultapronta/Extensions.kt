@@ -1,16 +1,24 @@
 package com.unnebulous.consultapronta
 
 import android.content.Context
+import android.content.Intent
+import android.provider.ContactsContract
 import android.text.SpannableStringBuilder
 import android.util.Log
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.TextView
+import androidx.annotation.AttrRes
+import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.unnebulous.consultapronta.Utils.stringToEnum
@@ -19,6 +27,8 @@ import com.unnebulous.consultapronta.databinding.BottomSheetBinding
 import com.unnebulous.consultapronta.databinding.SnackbarBinding
 import com.unnebulous.consultapronta.recyclerview.SpacingItemDecoration
 import com.unnebulous.consultapronta.views.HeaderView
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -170,6 +180,37 @@ val Fragment.recyclerviewSpacing get() = SpacingItemDecoration(resources.getDime
 	R.dimen.default_inner_elements_spacing
 ))
 
+fun Fragment.changeActivityWithBackStackCleared(activityClass: Class<*>) {
+	val activity = requireActivity()
+	val intent = Intent(activity, activityClass)
+	intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+	startActivity(intent)
+	activity.finish()
+}
+
+fun Fragment.setupSelect(select: MaterialAutoCompleteTextView, array: Array<String>) {
+	select.apply {
+		setAdapter(createAdapter(array))
+		setOnClickListener {
+			showDropDown()
+		}
+	}
+}
+
+fun Fragment.createAdapter(array: Array<String>) =
+	ArrayAdapter(requireContext(), R.layout.item_spinner, array).apply {
+		setDropDownViewResource(R.layout.item_spinner)
+	}
+
+fun Fragment.applyBoldTextIfEnabled(root: View) {
+	val dataStore = DataStore(requireContext())
+
+	lifecycleScope.launch {
+		val isEnabled = dataStore.isBoldTextEnabled().first()
+		dataStore.applyBoldTextToScreen(root, isEnabled)
+	}
+}
+
 fun Context.clearCache() {
 	try {
 		cacheDir.deleteRecursively()
@@ -177,6 +218,13 @@ fun Context.clearCache() {
 		e.printStackTrace()
 		Log.e("ErroPronto", getString(R.string.failed_to_delete_cache), e)
 	}
+}
+
+@ColorInt
+fun Context.getThemeColor(@AttrRes attrRes: Int): Int {
+	val typedValue = TypedValue()
+	theme.resolveAttribute(attrRes, typedValue, true)
+	return typedValue.data
 }
 
 fun Double.remap(istart: Double, istop: Double, ostart: Double, ostop: Double) =

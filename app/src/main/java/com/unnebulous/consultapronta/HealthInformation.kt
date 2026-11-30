@@ -50,6 +50,7 @@ class HealthInformation : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.apply {
 			val bloodTypes = Utils.BLOODTYPE.entries.map { it.display }.toTypedArray()

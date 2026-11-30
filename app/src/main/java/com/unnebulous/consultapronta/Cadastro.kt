@@ -6,6 +6,7 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +19,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import br.com.colman.simplecpfvalidator.isCpf
 import com.google.android.gms.tasks.Task
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.firebase.Timestamp
@@ -99,6 +101,10 @@ class Cadastro : Fragment() {
 		binding.userTypeSwitch.option = Utils.UserType.PACIENTE
 
 		configSelects()
+
+		binding.header.setGoBackButtonOnClickListener {
+			popBackStack()
+		}
 
 		binding.userTypeSwitch.setOnClickListener {
 			userType = binding.userTypeSwitch.switch()
@@ -185,22 +191,10 @@ class Cadastro : Fragment() {
 		binding.phoneNumberInput.addTextChangedListener(Utils.buildPhoneMask())
 	}
 
-	private fun setupSelect(select: MaterialAutoCompleteTextView, array: Array<String>) {
-		select.apply {
-			setAdapter(createAdapter(array))
-			setOnClickListener {
-				showDropDown()
-			}
-		}
-	}
-
-	private fun createAdapter(array: Array<String>) =
-		ArrayAdapter(requireContext(), R.layout.item_spinner, array).apply {
-			setDropDownViewResource(R.layout.item_spinner)
-		}
-
 	private fun verifyInputs(): Boolean {
 		var isValid = true
+		var validEmail = true
+		var validCPF = true
 		var oneOrMoreInputBlank = false
 
 		val verifyInputsList: (List<String>) -> Unit = { inputs ->
@@ -222,7 +216,9 @@ class Cadastro : Fragment() {
 
 					verifyInputsList(listOf(email, phoneNumber))
 
-					isValid = !oneOrMoreInputBlank && isPasswordCorrect
+					validEmail = Patterns.EMAIL_ADDRESS.matcher(email).matches()
+
+					isValid = !oneOrMoreInputBlank && isPasswordCorrect && validEmail
 				}
 
 				2 -> {
@@ -232,7 +228,9 @@ class Cadastro : Fragment() {
 
 					verifyInputsList(listOf(name, cpf, address))
 
-					isValid = !oneOrMoreInputBlank && birthDate != null
+					validCPF = cpf.isCpf()
+
+					isValid = !oneOrMoreInputBlank && birthDate != null && validCPF
 				}
 
 				3 -> {
@@ -266,12 +264,16 @@ class Cadastro : Fragment() {
 		}
 
 		if (!isValid) {
-			val error = if (oneOrMoreInputBlank || weight == null || height == null || birthDate == null) {
-				getString(R.string.error_blank_input)
-			} else if (!isPasswordValid) {
+			val error = if (!validEmail) {
+				getString(R.string.error_invalid_email)
+			} else if (!validCPF) {
+				getString(R.string.error_invalid_cpf)
+			}  else if (!isPasswordValid) {
 				getString(R.string.error_password_not_valid)
-			} else {
+			} else if (!isPasswordCorrect) {
 				getString(R.string.error_password_not_the_same)
+			} else {
+				getString(R.string.error_blank_input)
 			}
 
 			showSnackbar(error, Utils.SnackBarType.WARNING)
@@ -286,100 +288,19 @@ class Cadastro : Fragment() {
 	}
 
 	private fun configPasswordInputs() {
-		val drawables = Array(4) {0}
-		val colors = Array(4) {0}
-
-		val successColor = ContextCompat.getColor(requireContext(), R.color.success)
-		val errorColor = ContextCompat.getColor(requireContext(), R.color.error)
-
-		val successDrawable = R.drawable.ic_check_circle
-		val errorDrawable = R.drawable.ic_error_circle
-
-		val changeTextViewDrawableColors: (TextView, Int) -> Unit = { view, color ->
-			view.compoundDrawableTintList = ColorStateList.valueOf(color)
-		}
-
-		binding.passwordInput.doOnTextChanged { text, _, _, _ ->
-			text?.let {
-				password = text.toString()
-
-				var haveLowercase = false
-				var haveUppercase = false
-				var haveNumber = false
-
-				it.forEach { char ->
-					haveLowercase = (char.isLowerCase() || haveLowercase)
-					haveUppercase = (char.isUpperCase() || haveUppercase)
-					haveNumber = (char.isDigit() || haveNumber)
-				}
-
-				val isGreaterOrEqualThan8 = it.length >= 8
-				val haveLowerAndUppercase = haveLowercase && haveUppercase
-				val isEqualConfirmPassword = password.isNotBlank() && confirmPassword.isNotBlank() && password == confirmPassword
-
-				colors[0] = if (isGreaterOrEqualThan8) successColor else errorColor
-				drawables[0] = if (isGreaterOrEqualThan8) successDrawable else errorDrawable
-
-				colors[1] = if (haveLowerAndUppercase) successColor else errorColor
-				drawables[1] = if (haveLowerAndUppercase) successDrawable else errorDrawable
-
-				colors[2] = if (haveNumber) successColor else errorColor
-				drawables[2] = if (haveNumber) successDrawable else errorDrawable
-
-				colors[3] = if (isEqualConfirmPassword) successColor else errorColor
-				drawables[3] = if (isEqualConfirmPassword) successDrawable else errorDrawable
-
-				binding.passwordErrorLength.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[0], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorLength, colors[0])
-				binding.passwordErrorLength.setTextColor(colors[0])
-
-				binding.passwordErrorCaps.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[1], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorCaps, colors[1])
-				binding.passwordErrorCaps.setTextColor(colors[1])
-
-				binding.passwordErrorNumbers.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[2], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorNumbers, colors[2])
-				binding.passwordErrorNumbers.setTextColor(colors[2])
-
-				binding.passwordErrorEquals.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[3], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorEquals, colors[3])
-				binding.passwordErrorEquals.setTextColor(colors[3])
-
-				isPasswordValid = isGreaterOrEqualThan8 && haveLowerAndUppercase && haveNumber
-				isPasswordCorrect = isPasswordValid && isEqualConfirmPassword
-			}
-		}
-
-		binding.confirmPasswordInput.doOnTextChanged { text, _, _, _ ->
-			text?.let {
-				confirmPassword = text.toString()
-
-				val isEqualConfirmPassword = password.isNotBlank() && confirmPassword.isNotBlank() && password == confirmPassword
-
-				colors[3] = if (isEqualConfirmPassword) successColor else errorColor
-				drawables[3] = if (isEqualConfirmPassword) successDrawable else errorDrawable
-
-				binding.passwordErrorEquals.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[3], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorEquals, colors[3])
-				binding.passwordErrorEquals.setTextColor(colors[3])
-
-				isPasswordCorrect = isPasswordValid && isEqualConfirmPassword
-			}
-		}
-
-		binding.passwordInput.setOnFocusChangeListener { _, hasFocus ->
-			if (hasFocus) {
-				binding.passwordErrorsLayout.visibility = View.VISIBLE
-			} else {
-				binding.passwordErrorsLayout.visibility = View.GONE
-			}
-		}
-
-		binding.confirmPasswordInput.setOnFocusChangeListener { _, hasFocus ->
-			if (hasFocus) {
-				binding.passwordErrorsLayout.visibility = View.VISIBLE
-			} else {
-				binding.passwordErrorsLayout.visibility = View.GONE
+		binding.apply {
+			Utils.configPasswordValidation(
+				requireContext(),
+				passwordInput,
+				confirmPasswordInput,
+				passwordErrorsLayout,
+				passwordErrorLength,
+				passwordErrorCaps,
+				passwordErrorNumbers,
+				passwordErrorEquals,
+			) { isValid, isCorrect ->
+				isPasswordValid = isValid
+				isPasswordCorrect = isCorrect
 			}
 		}
 	}
@@ -391,22 +312,11 @@ class Cadastro : Fragment() {
 		val bloodTypes = Utils.BLOODTYPE.entries.map { it.display }.toTypedArray()
 		setupSelect(binding.bloodtypeInput, bloodTypes)
 
-		val biologicalSexes = arrayOf(
-			"Masculino",
-			"Feminino",
-			"Intersexo",
-			"Prefiro não informar"
-		)
+		val biologicalSexes = resources.getStringArray(R.array.biologicalSexes)
+
 		setupSelect(binding.biologicalSexInput, biologicalSexes)
 
-		val genderIdentityArray = arrayOf(
-			"Homem cisgênero",
-			"Mulher cisgênero",
-			"Homem transexual",
-			"Mulher transexual",
-			"Pessoa não binária",
-			"Prefiro não informar"
-		)
+		val genderIdentityArray = resources.getStringArray(R.array.genderIdentityArray)
 		setupSelect(binding.genderIdentityInput, genderIdentityArray)
 	}
 
