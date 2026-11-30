@@ -58,6 +58,7 @@ class EditProfile : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		try {
 			val userData = AuthManager.userInFirestore
@@ -80,6 +81,7 @@ class EditProfile : Fragment() {
 					oldAddress = address
 				}
 			}
+			applyBoldTextIfEnabled(binding.root)
 		} catch (e: Exception) {
 			Log.wtf(User.COLLECTION_NAME, getString(R.string.getuserdata_failure), e)
 			showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)

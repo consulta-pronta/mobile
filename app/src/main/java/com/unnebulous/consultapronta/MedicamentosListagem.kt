@@ -38,6 +38,7 @@ class MedicamentosListagem : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		val adapter = MedicationAdapter()
 		binding.recyclerview.apply {

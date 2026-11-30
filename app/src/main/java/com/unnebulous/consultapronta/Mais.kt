@@ -44,6 +44,7 @@ class Mais : Fragment() {
 			changeHeaderType(Utils.HeaderType.COMPACT)
 		}
 		setNavbarEntryActive(Utils.NavbarButton.FIFTH)
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.viewProfileButton.setOnClickListener {
 			changeFragmentWithBackStack(ViewProfile())
@@ -76,13 +77,19 @@ class Mais : Fragment() {
 		}
 
 		binding.apply {
+			settingsButton.setOnClickListener {
+				changeFragmentWithBackStack(Configurations())
+			}
+
 			cleanCacheButton.setOnClickListener {
 				requireContext().clearCache()
 				showSnackbar(getString(R.string.succesfully_cache_deleted), Utils.SnackBarType.SUCCESS,
 					Snackbar.LENGTH_SHORT)
 			}
 
-			exitAccountButton.setOnClickListener { onExitClicked()	}
+			exitAccountButton.setOnClickListener {
+				onExitClicked()
+			}
 		}
 	}
 
@@ -120,6 +127,8 @@ class Mais : Fragment() {
 
 			binding.userConfigList.addView(option)
 		}
+
+		applyBoldTextIfEnabled(binding.root)
 	}
 
 	// TODO: incompleto

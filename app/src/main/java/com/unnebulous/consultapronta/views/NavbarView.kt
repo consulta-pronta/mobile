@@ -8,12 +8,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.ColorInt
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.databinding.NavbarViewBinding
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.Utils
+import com.unnebulous.consultapronta.getThemeColor
 
 class NavbarView @JvmOverloads constructor(
 	context: Context,
@@ -60,17 +62,20 @@ class NavbarView @JvmOverloads constructor(
 			getButtonByEnum(who).background.setColorFilter(color, PorterDuff.Mode.SRC_ATOP)
 			return
 		} else {
-			setColor(who, R.color.accent)
+			setColor(who, context.getThemeColor(androidx.appcompat.R.attr.colorAccent))
 		}
 	}
 
 	fun resetStyle() {
 		getButtonByEnum(Utils.NavbarButton.MAIN).background.clearColorFilter()
+		val textLight = ContextCompat.getColor(context, R.color.textLight)
+		val textDark = ContextCompat.getColor(context, R.color.textDark)
+
 		Utils.NavbarButton.entries.forEach { button ->
 			if (button !== Utils.NavbarButton.MAIN) {
-				setColor(button, R.color.textLight)
+				setColor(button, textLight)
 			} else {
-				setColor(button, R.color.textDark)
+				setColor(button, textDark)
 			}
 		}
 	}
@@ -125,9 +130,7 @@ class NavbarView @JvmOverloads constructor(
 		}
 	}
 
-	private fun setColor(who: Utils.NavbarButton, color: Int) {
-		val color = ContextCompat.getColor(context, color)
-
+	private fun setColor(who: Utils.NavbarButton, @ColorInt color: Int) {
 		getButtonIconByEnum(who).imageTintList = ColorStateList.valueOf(color)
 
 		if (who != Utils.NavbarButton.MAIN) {

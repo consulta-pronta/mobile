@@ -7,11 +7,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.Utils
 import com.unnebulous.consultapronta.databinding.SelectOptionItemViewBinding
 import androidx.core.view.isNotEmpty
+import androidx.core.view.isVisible
 import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
 
@@ -80,6 +82,13 @@ class SelectOptionItemView @JvmOverloads constructor(
 	fun setSubtitle(title: String) {
 		if (type != Utils.SelectOptionItemType.COMPLETE) {
 			return
+		}
+
+		if (!binding.subtitle.isVisible) {
+			binding.subtitle.isVisible = true
+			val params = binding.title.layoutParams as ConstraintLayout.LayoutParams
+			params.verticalBias = 0f
+			binding.title.layoutParams = params
 		}
 
 		binding.subtitle.text = title
@@ -175,8 +184,16 @@ class SelectOptionItemView @JvmOverloads constructor(
 
 				Utils.SelectOptionItemType.COMPLETE -> {
 					binding.apply {
-						binding.title.text = text
-						binding.subtitle.text = textSubtitle
+						title.text = text
+						subtitle.text = textSubtitle
+
+						if(textSubtitle.isNullOrEmpty()) {
+							subtitle.isVisible = false
+							val params = title.layoutParams as ConstraintLayout.LayoutParams
+							params.verticalBias = 0.5f
+							title.layoutParams = params
+						}
+
 						icon.setImageDrawable(optionIcon)
 						if (!showIconAsRaw) {
 							icon.setColorFilter(color)

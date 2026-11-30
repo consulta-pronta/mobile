@@ -56,6 +56,7 @@ class ViewExternalProfile : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		configUserType(Utils.UserType.PROFISSIONAL)
 

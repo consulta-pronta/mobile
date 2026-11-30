@@ -56,6 +56,7 @@ class RelatoriosListagem : Fragment() {
 		}
 
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		viewLifecycleOwner.lifecycleScope.launch {
 			try {

@@ -64,6 +64,8 @@ class SolicitarConsulta : Fragment() {
 				popBackStack()
 			}
 		}
+		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		val motivations =  resources.getStringArray(R.array.motivations)
 

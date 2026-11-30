@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:divider="@drawable/divider_default"
+	android:showDividers="middle"
+
+	tools:context=".Configurations">
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/acessibility"
+		android:textSize="20sp"
+		android:textStyle="bold" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:background="@drawable/shape_rounded_background"
+		android:backgroundTint="@color/surface"
+		android:padding="@dimen/default_card_padding"
+		android:showDividers="middle"
+		android:divider="@drawable/divider_options_list">
+
+		<com.unnebulous.consultapronta.views.SelectOptionItemView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+
+			app:completeLayoutIcon="@drawable/ic_contrast"
+			app:selectOptionType="complete"
+			app:selectText="@string/high_contrast_label"
+			app:textColor="@color/textDark">
+
+			<androidx.appcompat.widget.SwitchCompat
+				android:id="@+id/switch_contrast"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+
+				app:switchMinWidth="60dp"
+				app:thumbTint="@color/textLight"
+				app:track="@drawable/shape_switch_background"
+				app:trackTint="@color/switch_color" />
+
+		</com.unnebulous.consultapronta.views.SelectOptionItemView>
+
+		<com.unnebulous.consultapronta.views.SelectOptionItemView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+
+			app:completeLayoutIcon="@drawable/ic_bold"
+			app:selectOptionType="complete"
+			app:selectText="@string/bold_text_label"
+			app:textColor="@color/textDark">
+
+			<androidx.appcompat.widget.SwitchCompat
+				android:id="@+id/switch_bold"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+
+				app:switchMinWidth="60dp"
+				app:thumbTint="@color/textLight"
+				app:track="@drawable/shape_switch_background"
+				app:trackTint="@color/switch_color" />
+
+		</com.unnebulous.consultapronta.views.SelectOptionItemView>
+
+	</LinearLayout>
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/safety"
+		android:textSize="20sp"
+		android:textStyle="bold" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@drawable/shape_rounded_background"
+		android:backgroundTint="@color/surface"
+		android:showDividers="middle"
+		android:divider="@drawable/divider_options_list"
+		android:padding="@dimen/default_card_padding"
+		android:orientation="vertical">
+
+		<com.unnebulous.consultapronta.views.OptionItemView
+			android:id="@+id/alter_password_option"
+
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+
+			app:iconSrc="@drawable/ic_password_lock"
+			app:text="@string/alter_password_label" />
+	</LinearLayout>
+</LinearLayout>

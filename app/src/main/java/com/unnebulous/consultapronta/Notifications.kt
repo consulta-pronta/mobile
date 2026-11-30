@@ -61,6 +61,7 @@ class Notifications : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.allAsRead.setOnClickListener { onReadAllClicked() }
 		binding.deleteAll.setOnClickListener { onDeleteAllClicked() }

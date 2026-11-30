@@ -86,6 +86,7 @@ class ViewProfile : Fragment() {
 			addAside(button)
 		}
 		resetNavbarEntryActive()
+		applyBoldTextIfEnabled(binding.root)
 
 		binding.minimizePersonalDataLayoutButton.setOnClickListener {
 			isPersonalDataMinimized = !isPersonalDataMinimized

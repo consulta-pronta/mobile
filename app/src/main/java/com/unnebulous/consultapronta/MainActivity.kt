@@ -10,8 +10,11 @@ import kotlinx.coroutines.launch
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.ContactsContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,7 +33,6 @@ class MainActivity : AppCompatActivity() {
 		}
 
 	private fun checkNotificationPermission() {
-
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 			val permission = Manifest.permission.POST_NOTIFICATIONS
 
@@ -41,10 +43,12 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	override fun onCreate(savedInstanceState: Bundle?) {
+		applyThemeFromDataStore()
 		super.onCreate(savedInstanceState)
-
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
+
+		val dataStore = DataStore(this)
 
 		checkNotificationPermission()
 
@@ -74,6 +78,10 @@ class MainActivity : AppCompatActivity() {
 
 		lifecycleScope.launch {
 			AuthManager.userInFirestore = AuthManager.getUserData()!!
+		}
+
+		lifecycleScope.launch {
+			dataStore.applyBoldTextToScreen(binding.navbar, dataStore.isBoldTextEnabled().first())
 		}
 	}
 
@@ -114,6 +122,17 @@ class MainActivity : AppCompatActivity() {
 		}
 
 		return super.dispatchTouchEvent(ev)
+	}
+
+	fun applyThemeFromDataStore() {
+		val dataStore = DataStore(this)
+		val isHighContrast = runBlocking { dataStore.isHighContrastEnabled().first() }
+
+		if (isHighContrast) {
+			setTheme(R.style.Theme_ConsultaPronta_HighContrast)
+		} else {
+			setTheme(R.style.Theme_ConsultaPronta)
+		}
 	}
 
 	fun setFragmentPadding(horizontalPadding: Int = resources.getDimensionPixelSize(R.dimen.default_screen_padding)) {

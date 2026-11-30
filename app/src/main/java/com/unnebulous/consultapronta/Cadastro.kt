@@ -288,100 +288,19 @@ class Cadastro : Fragment() {
 	}
 
 	private fun configPasswordInputs() {
-		val drawables = Array(4) {0}
-		val colors = Array(4) {0}
-
-		val successColor = ContextCompat.getColor(requireContext(), R.color.success)
-		val errorColor = ContextCompat.getColor(requireContext(), R.color.error)
-
-		val successDrawable = R.drawable.ic_check_circle
-		val errorDrawable = R.drawable.ic_error_circle
-
-		val changeTextViewDrawableColors: (TextView, Int) -> Unit = { view, color ->
-			view.compoundDrawableTintList = ColorStateList.valueOf(color)
-		}
-
-		binding.passwordInput.doOnTextChanged { text, _, _, _ ->
-			text?.let {
-				password = text.toString()
-
-				var haveLowercase = false
-				var haveUppercase = false
-				var haveNumber = false
-
-				it.forEach { char ->
-					haveLowercase = (char.isLowerCase() || haveLowercase)
-					haveUppercase = (char.isUpperCase() || haveUppercase)
-					haveNumber = (char.isDigit() || haveNumber)
-				}
-
-				val isGreaterOrEqualThan8 = it.length >= 8
-				val haveLowerAndUppercase = haveLowercase && haveUppercase
-				val isEqualConfirmPassword = password.isNotBlank() && confirmPassword.isNotBlank() && password == confirmPassword
-
-				colors[0] = if (isGreaterOrEqualThan8) successColor else errorColor
-				drawables[0] = if (isGreaterOrEqualThan8) successDrawable else errorDrawable
-
-				colors[1] = if (haveLowerAndUppercase) successColor else errorColor
-				drawables[1] = if (haveLowerAndUppercase) successDrawable else errorDrawable
-
-				colors[2] = if (haveNumber) successColor else errorColor
-				drawables[2] = if (haveNumber) successDrawable else errorDrawable
-
-				colors[3] = if (isEqualConfirmPassword) successColor else errorColor
-				drawables[3] = if (isEqualConfirmPassword) successDrawable else errorDrawable
-
-				binding.passwordErrorLength.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[0], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorLength, colors[0])
-				binding.passwordErrorLength.setTextColor(colors[0])
-
-				binding.passwordErrorCaps.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[1], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorCaps, colors[1])
-				binding.passwordErrorCaps.setTextColor(colors[1])
-
-				binding.passwordErrorNumbers.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[2], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorNumbers, colors[2])
-				binding.passwordErrorNumbers.setTextColor(colors[2])
-
-				binding.passwordErrorEquals.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[3], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorEquals, colors[3])
-				binding.passwordErrorEquals.setTextColor(colors[3])
-
-				isPasswordValid = isGreaterOrEqualThan8 && haveLowerAndUppercase && haveNumber
-				isPasswordCorrect = isPasswordValid && isEqualConfirmPassword
-			}
-		}
-
-		binding.confirmPasswordInput.doOnTextChanged { text, _, _, _ ->
-			text?.let {
-				confirmPassword = text.toString()
-
-				val isEqualConfirmPassword = password.isNotBlank() && confirmPassword.isNotBlank() && password == confirmPassword
-
-				colors[3] = if (isEqualConfirmPassword) successColor else errorColor
-				drawables[3] = if (isEqualConfirmPassword) successDrawable else errorDrawable
-
-				binding.passwordErrorEquals.setCompoundDrawablesRelativeWithIntrinsicBounds(drawables[3], 0, 0, 0)
-				changeTextViewDrawableColors(binding.passwordErrorEquals, colors[3])
-				binding.passwordErrorEquals.setTextColor(colors[3])
-
-				isPasswordCorrect = isPasswordValid && isEqualConfirmPassword
-			}
-		}
-
-		binding.passwordInput.setOnFocusChangeListener { _, hasFocus ->
-			if (hasFocus) {
-				binding.passwordErrorsLayout.visibility = View.VISIBLE
-			} else {
-				binding.passwordErrorsLayout.visibility = View.GONE
-			}
-		}
-
-		binding.confirmPasswordInput.setOnFocusChangeListener { _, hasFocus ->
-			if (hasFocus) {
-				binding.passwordErrorsLayout.visibility = View.VISIBLE
-			} else {
-				binding.passwordErrorsLayout.visibility = View.GONE
+		binding.apply {
+			Utils.configPasswordValidation(
+				requireContext(),
+				passwordInput,
+				confirmPasswordInput,
+				passwordErrorsLayout,
+				passwordErrorLength,
+				passwordErrorCaps,
+				passwordErrorNumbers,
+				passwordErrorEquals,
+			) { isValid, isCorrect ->
+				isPasswordValid = isValid
+				isPasswordCorrect = isCorrect
 			}
 		}
 	}

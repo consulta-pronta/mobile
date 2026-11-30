@@ -21,8 +21,7 @@
 
 		app:buttonTint="@color/textDark"
 
-		tools:text="@string/placeholder"
-		tools:visibility="visible" />
+		tools:text="@string/placeholder" />
 
 	<CheckBox
 		android:id="@+id/item_checkbox_button"
@@ -35,8 +34,7 @@
 		app:buttonTint="@color/textDark"
 		app:buttonIconTint="@color/dark_checkbox_color"
 
-		tools:text="@string/placeholder"
-		tools:visibility="visible" />
+		tools:text="@string/placeholder" />
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:id="@+id/item_complete_layout"
@@ -44,9 +42,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:visibility="gone"
-
-		tools:visibility="visible">
+		android:visibility="gone">
 		<androidx.appcompat.widget.AppCompatImageView
 			android:id="@+id/icon"
 
@@ -69,7 +65,9 @@
 			android:layout_marginStart="@dimen/default_drawable_icon_padding"
 
 			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintStart_toEndOf="@id/icon"
+			app:layout_constraintVertical_bias="0"
 
 			tools:text="@string/placeholder"/>
 

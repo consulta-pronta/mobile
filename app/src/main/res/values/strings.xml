@@ -452,4 +452,16 @@
 	<string name="crm_display">CRM: %1$s/%2$s</string>
 	<string name="add_professional">Adicionar professional</string>
 	<string name="error_medical_permission_already_exists">A solicitação já foi enviada.</string>
+	<string name="search">Pesquisar</string>
+	<string name="safety">Segurança</string>
+	<string name="acessibility">Acessibilidade</string>
+	<string name="notifications">Notificações</string>
+	<string name="reminders">Lembretes</string>
+	<string name="alter_password_label">Alterar Senha</string>
+	<string name="bold_text_label">Texto em Negrito</string>
+	<string name="high_contrast_label">Alto Contraste</string>
+	<string name="change_password_old_password">Senha atual</string>
+	<string name="change_password_new_password">Nova senha</string>
+	<string name="change_password_confirm_new_password">Confirmar nova senha</string>
+	<string name="success_updating_password">Senha atualizada com sucesso!</string>
 </resources>
