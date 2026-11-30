@@ -9,7 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentMedicamentosListagemBinding
-import com.unnebulous.consultapronta.recyclerview.SpacingItemDecoration
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicationAdapter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -40,7 +39,13 @@ class MedicamentosListagem : Fragment() {
 		resetNavbarEntryActive()
 		applyBoldTextIfEnabled(binding.root)
 
-		val adapter = MedicationAdapter()
+		val adapter = MedicationAdapter().apply {
+			onMedicationClickListener = { medication ->
+				if (medication.id.isNotBlank()) {
+					changeFragmentWithBackStack(MedicationDetails.newInstance(medication))
+				}
+			}
+		}
 		binding.recyclerview.apply {
 			this.adapter = adapter
 			this.addItemDecoration(recyclerviewSpacing)

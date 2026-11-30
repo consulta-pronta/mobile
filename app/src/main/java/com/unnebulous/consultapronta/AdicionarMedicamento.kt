@@ -6,16 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentAdicionarMedicamentoBinding
-import com.unnebulous.consultapronta.showSnackbar
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
-import kotlin.String
 
 class AdicionarMedicamento : Fragment() {
 
@@ -96,6 +93,7 @@ class AdicionarMedicamento : Fragment() {
 							dose = Pair(dose, doseUnit),
 							frequency = Pair(frequency, frequencyUnit),
 							duration_days = duration ?: 0,
+							start_at = com.google.firebase.Timestamp.now(),
 							custom_instructions = customInstructions,
 							notes = notes,
 						).toMap()).await()

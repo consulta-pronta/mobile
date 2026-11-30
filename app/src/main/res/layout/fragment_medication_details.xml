@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:fillViewport="true"
+	tools:context=".MedicationDetails">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+		<TextView
+			android:id="@+id/prescribed_by_text"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="@dimen/default_inner_elements_spacing"
+			android:textColor="@color/textLight60"
+			android:textSize="14sp"
+			android:visibility="gone"
+			tools:text="Prescrito por: Dr. Carlos"
+			tools:visibility="visible" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:background="@drawable/shape_rounded_background"
+			android:backgroundTint="@color/surface"
+			android:padding="@dimen/default_card_padding">
+
+			<GridLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:columnCount="2"
+				android:rowCount="2">
+
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_columnWeight="1"
+					android:orientation="vertical"
+					android:layout_marginBottom="@dimen/default_inner_elements_spacing">
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/medication_details_dose_label"
+						android:textColor="@color/primary"
+						android:textSize="12sp" />
+
+					<TextView
+						android:id="@+id/dose_value"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/primaryDark"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						tools:text="200 mg" />
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_columnWeight="1"
+					android:orientation="vertical"
+					android:layout_marginBottom="@dimen/default_inner_elements_spacing">
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/medication_details_route_label"
+						android:textColor="@color/primary"
+						android:textSize="12sp" />
+
+					<TextView
+						android:id="@+id/route_value"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/primaryDark"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						tools:text="Oral" />
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_columnWeight="1"
+					android:orientation="vertical">
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/medication_details_frequency_label"
+						android:textColor="@color/primary"
+						android:textSize="12sp" />
+
+					<TextView
+						android:id="@+id/frequency_value"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/primaryDark"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						tools:text="A cada 8 horas" />
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_columnWeight="1"
+					android:orientation="vertical">
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/medication_details_duration_label"
+						android:textColor="@color/primary"
+						android:textSize="12sp" />
+
+					<TextView
+						android:id="@+id/duration_value"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:textColor="@color/primaryDark"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						tools:text="7 dias" />
+				</LinearLayout>
+			</GridLayout>
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="1dp"
+				android:background="@color/primaryLight"
+				android:layout_marginVertical="@dimen/default_inner_elements_spacing" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/medication_details_period_label"
+				android:textColor="@color/primary"
+				android:textSize="12sp" />
+
+			<TextView
+				android:id="@+id/period_value"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textColor="@color/primaryDark"
+				android:textSize="16sp"
+				android:textStyle="bold"
+				tools:text="25/11/2026 até 02/12/2026" />
+		</LinearLayout>
+
+		<LinearLayout
+			android:id="@+id/instructions_card"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/default_inner_elements_spacing"
+			android:background="@drawable/shape_rounded_background"
+			android:backgroundTint="@color/surface"
+			android:orientation="vertical"
+			android:padding="@dimen/default_card_padding"
+			android:visibility="gone"
+			tools:visibility="visible">
+
+			<TextView
+				android:id="@+id/instructions_title"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="8dp"
+				android:text="@string/medication_details_instructions_title"
+				android:textColor="@color/primaryDark"
+				android:textSize="18sp"
+				android:textStyle="bold" />
+
+			<TextView
+				android:id="@+id/custom_instructions_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textColor="@color/primaryDark"
+				android:textSize="14sp"
+				tools:text="Tomar após as refeições com água." />
+
+			<TextView
+				android:id="@+id/notes_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="6dp"
+				android:textColor="@color/primary"
+				android:textSize="14sp"
+				tools:text="Evitar consumo com leite." />
+		</LinearLayout>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:background="@drawable/shape_rounded_background"
+			android:layout_marginTop="@dimen/default_inner_elements_spacing">
+
+			<TextView
+				android:id="@+id/today_doses_title"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/medication_details_today_title"
+				android:textColor="@color/textLight"
+				android:textSize="24sp"
+				android:textStyle="bold" />
+
+			<TextView
+				android:id="@+id/today_dose_info_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textColor="@color/textLight"
+				android:textSize="16sp"
+				tools:text="500 mg por dose" />
+
+			<TextView
+				android:id="@+id/today_date_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textColor="@color/primaryLight"
+				android:textSize="14sp"
+				android:layout_marginTop="2dp"
+				tools:text="30/11/2026" />
+
+
+			<TextView
+				android:id="@+id/empty_doses_text"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textColor="@color/primaryLight"
+				android:textSize="14sp"
+				android:layout_marginTop="@dimen/default_inner_elements_spacing"
+				android:visibility="gone"
+				android:text="@string/medication_no_doses_today"
+				tools:visibility="visible" />
+
+			<androidx.recyclerview.widget.RecyclerView
+				android:id="@+id/doses_recyclerview"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/default_inner_elements_spacing"
+				android:nestedScrollingEnabled="false"
+				app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+				tools:listitem="@layout/item_dose"
+				tools:itemCount="3" />
+		</LinearLayout>
+
+	</LinearLayout>
+</androidx.core.widget.NestedScrollView>

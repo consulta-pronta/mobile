@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="horizontal"
+	android:gravity="center_vertical"
+	android:background="@drawable/shape_rounded_white_outline"
+	android:paddingStart="0dp"
+	android:paddingEnd="12dp"
+	android:paddingVertical="2dp"
+	android:layout_marginBottom="10dp">
+
+	<CheckBox
+		android:id="@+id/dose_checkbox"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:buttonTint="@color/textLight"
+		app:buttonIconTint="@color/textDark" />
+
+	<TextView
+		android:id="@+id/dose_time"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_weight="1"
+		android:layout_marginStart="8dp"
+		android:textColor="@color/primaryLight"
+		android:textSize="16sp"
+		android:textStyle="bold"
+		tools:text="14:00" />
+
+	<TextView
+		android:id="@+id/dose_badge"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:background="@drawable/shape_rounded_background"
+		android:backgroundTint="@color/accent"
+		android:paddingHorizontal="10dp"
+		android:paddingVertical="4dp"
+		android:textColor="@color/primaryDark"
+		android:textSize="12sp"
+		android:textStyle="bold"
+		android:visibility="gone"
+		tools:text="Próxima dose"
+		tools:visibility="visible" />
+
+</LinearLayout>
