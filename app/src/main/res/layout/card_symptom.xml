@@ -14,34 +14,11 @@
 	android:divider="@drawable/divider_default"
 	android:layout_marginBottom="16dp">
 
-	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:orientation="horizontal"
-		android:gravity="center_vertical" >
-		<com.unnebulous.consultapronta.views.IntensityView
-			android:id="@+id/intensity_view"
+	<com.unnebulous.consultapronta.views.IntensityView
+		android:id="@+id/intensity_view"
 
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content" />
-
-		<Space
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1" />
-
-		<TextView
-			android:id="@+id/edited_flag"
-
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="@string/edited"
-			android:textStyle="italic"
-			android:textColor="@color/primaryDark"
-			android:visibility="gone"
-
-			tools:visibility="visible" />
-	</LinearLayout>
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content" />
 
 	<TextView
 		android:id="@+id/title_text"
@@ -100,32 +77,9 @@
 
 	</LinearLayout>
 
-	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:orientation="horizontal" >
-		<com.unnebulous.consultapronta.views.LocationChipView
-			android:id="@+id/place_view"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content" />
-
-		<Space
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_weight="1" />
-
-		<Button
-			android:id="@+id/edit_button"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:background="@drawable/shape_rounded_background"
-			android:backgroundTint="@color/primary"
-			android:paddingLeft="15dp"
-			android:paddingRight="15dp"
-
-			android:text="@string/edit"
-			app:icon="@drawable/ic_edit_square" />
-
-	</LinearLayout>
+	<com.unnebulous.consultapronta.views.LocationChipView
+		android:id="@+id/place_view"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content" />
 
 </LinearLayout>

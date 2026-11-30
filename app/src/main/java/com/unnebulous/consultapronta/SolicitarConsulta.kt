@@ -7,9 +7,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.Consultation
@@ -18,6 +18,16 @@ import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
 import com.unnebulous.consultapronta.databinding.FragmentSolicitarConsultaBinding
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.getEnum
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.setupSelect
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.toFirestoreTimestamp
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import com.unnebulous.consultapronta.views.SelectOptionItemView
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -27,7 +37,6 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 class SolicitarConsulta : Fragment() {
-
 	private var _binding: FragmentSolicitarConsultaBinding? = null
 	private val binding get() = _binding!!
 
@@ -49,13 +58,16 @@ class SolicitarConsulta : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentSolicitarConsultaBinding.inflate(inflater, container, false)
+		_binding = FragmentSolicitarConsultaBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
 			setScreenTitle(getString(R.string.request_consultation))
@@ -65,217 +77,153 @@ class SolicitarConsulta : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		val motivations =  resources.getStringArray(R.array.motivations)
-
-		val adapter = ArrayAdapter(
-			requireContext(),
-			R.layout.item_spinner,
-			motivations
-		)
-
-		adapter.setDropDownViewResource(R.layout.item_spinner)
-
-		binding.motivationSelect.setAdapter(adapter)
-
-		binding.motivationSelect.setOnClickListener {
-			binding.motivationSelect.showDropDown()
-		}
-
-		binding.motivationDropdown.setEndIconOnClickListener {
-			binding.motivationSelect.showDropDown()
-		}
-
-		binding.consultationTimeInput.setOnClickListener {
-			Utils.showTimePicker(
-				this,
-				consultationTime ?: LocalTime.now()
-			) { time ->
-				consultationTime = time
-				binding.consultationTimeInput.text =
-					time.format(timeFormatter)
+			val motivations = resources.getStringArray(R.array.motivations)
+			setupSelect(motivationSelect, motivations)
+			motivationDropdown.setEndIconOnClickListener {
+				motivationSelect.showDropDown()
 			}
-		}
 
-		binding.consultationDateInput.setOnClickListener {
-			Utils.showDatePicker(
-				this,
-				false,
-				consultationDate ?: LocalDate.now()
-			) { date ->
-				consultationDate = date
-
-				val buttonText = if (LocalDate.now().isEqual(date)) {
-					getString(R.string.today)
-				} else {
-					date.format(dateFormatter)
+			consultationTimeInput.setOnClickListener {
+				Utils.showTimePicker(this@SolicitarConsulta,consultationTime) { time ->
+					consultationTime = time
+					consultationTimeInput.text = time.format(timeFormatter)
 				}
-
-				binding.consultationDateInput.text = buttonText
 			}
-		}
 
-		binding.professionalSelect.setOnClickListener {
-			binding.professionalSelect.isEnabled = false
+			consultationDateInput.setOnClickListener {
+				Utils.showDatePicker(this@SolicitarConsulta,false,consultationDate) { date ->
+					consultationDate = date
 
-			viewLifecycleOwner.lifecycleScope.launch {
-				try {
-					val professionals = getProfessionals()
+					val buttonText = if (LocalDate.now().isEqual(date)) {
+						getString(R.string.today)
+					} else {
+						date.format(dateFormatter)
+					}
 
-					configBottomSheet { dialogBinding, dialog ->
+					consultationDateInput.text = buttonText
+				}
+			}
 
-						dialogBinding.icon.visibility = View.GONE
-						dialogBinding.title.text =
-							getString(R.string.select_professional)
+			binding.professionalSelect.setOnClickListener {
+				professionalSelect.isEnabled = false
 
-						dialogBinding.body.apply {
-							for (professional in professionals) {
-								val option = SelectOptionItemView(
-									requireContext(),
-									type = Utils.SelectOptionItemType.RADIO
-								)
+				lifecycleScope.launch {
+					try {
+						val professionals = getProfessionals()
 
-								option.title = professional.value
-								option.itemId = professional.key
+						configBottomSheet { dialogBinding, dialog ->
+							dialogBinding.icon.isVisible = false
+							dialogBinding.title.text = getString(R.string.select_professional)
 
-								if (option.itemId == professionalSelected) {
-									option.checked = true
-								}
-
-								option.onRadioChangeListener = { itemId ->
-									handleRadioChange(dialogBinding, itemId)
-								}
-
-								addView(option)
-							}
-						}
-
-						dialogBinding.positiveButton.text =
-							getString(R.string.save)
-
-						dialogBinding.positiveButton.setOnClickListener {
-							val optionSelected =
-								catchProfessionalSelected(dialogBinding)
-
-							if (optionSelected.first != null) {
-								professionalSelected = optionSelected.first
-
-								binding.professionalSelect.setTextColor(
-									ContextCompat.getColor(
+							dialogBinding.body.apply {
+								for (professional in professionals) {
+									val option = SelectOptionItemView(
 										requireContext(),
-										R.color.textDark
+										type = Utils.SelectOptionItemType.RADIO
+									).apply {
+										title = professional.value
+										itemId = professional.key
+
+										if (itemId == professionalSelected) {
+											checked = true
+										}
+
+										onRadioChangeListener = { itemId ->
+											handleRadioChange(dialogBinding, itemId)
+										}
+									}
+
+									addView(option)
+								}
+							}
+
+							dialogBinding.positiveButton.text = getString(R.string.save)
+
+							dialogBinding.positiveButton.setOnClickListener {
+								val optionSelected = catchProfessionalSelected(dialogBinding)
+
+								if (optionSelected.first != null) {
+									professionalSelected = optionSelected.first
+
+									professionalSelect.setTextColor(
+										ContextCompat.getColor(requireContext(),R.color.textDark)
 									)
-								)
 
-								binding.professionalSelect.text =
-									optionSelected.second
+									professionalSelect.text = optionSelected.second
 
-								dialog.dismiss()
+									dialog.dismiss()
+								}
 							}
 						}
-					}
 
-				} catch (e: Exception) {
-					Log.e(
-						"CONSULTATION_DEBUG",
-						getString(R.string.failed_to_load_professionals),
-						e
-					)
-
-					showSnackbar(
-						getString(R.string.load_professionals_wasnt_possible),
-						Utils.SnackBarType.WARNING
-					)
-
-				} finally {
-					if (_binding != null) {
-						binding.professionalSelect.isEnabled = true
+					} catch (e: Exception) {
+						Log.e(Consultation.COLLECTION_NAME,"getProfessionals:failure",e)
+						showSnackbar(getString(R.string.load_professionals_wasnt_possible), Utils.SnackBarType.DANGER)
+					} finally {
+						if (_binding != null) {
+							professionalSelect.isEnabled = true
+						}
 					}
 				}
 			}
-		}
 
-		binding.requestConsultationButton.setOnClickListener {
+			requestConsultationButton.setOnClickListener {
+				val motivation = motivationSelect.text.toString().trim()
+				val details = symptomDetailsInput.text.toString().trim()
+				val hospital = hospital.text.toString().trim()
 
-			val motivation = binding.motivationSelect.text.toString()
-			val details = binding.symptomDetailsInput.text.toString()
-			val hospital = binding.hospital.text.toString()
+				if (
+					professionalSelected == null    ||
+					motivation.isBlank()            ||
+					consultationDate == null        ||
+					consultationTime == null        ||
+					hospital.isBlank()
+				) {
+					showSnackbar(getString(R.string.error_blank_input), Utils.SnackBarType.WARNING)
+					return@setOnClickListener
+				}
+				val patientId = AuthManager.uid
 
-			if (
-				professionalSelected == null ||
-				motivation.isBlank() ||
-				consultationDate == null ||
-				consultationTime == null ||
-				hospital.isBlank()
-			) {
-				showSnackbar(
-					getString(R.string.error_blank_input),
-					Utils.SnackBarType.WARNING
+				if (patientId == null) {
+					showSnackbar(getString(R.string.not_authenticated_reload), Utils.SnackBarType.WARNING)
+					return@setOnClickListener
+				}
+
+				val consultationDoc = Consultation.Companion.FormData(
+					professional_id = professionalSelected!!,
+					patient_id = patientId,
+					motivation = motivation,
+					details = details,
+					date_time = LocalDateTime
+						.of(consultationDate, consultationTime)
+						.toFirestoreTimestamp(),
+					hospital = hospital,
+					status = Consultation.Companion.ConsultationStatus.SOLICITADO_PACIENTE
 				)
-				return@setOnClickListener
-			}
 
-			val patientId = AuthManager.uid
+				lifecycleScope.launch {
+					try {
+						DatabaseManager
+							.userCollection(Consultation.COLLECTION_NAME,patientId)
+							.add(consultationDoc.toMap())
+							.await()
 
-			if (patientId == null) {
-				showSnackbar(
-					getString(R.string.not_authenticated_reload),
-					Utils.SnackBarType.WARNING
-				)
-				return@setOnClickListener
-			}
+						Log.i(Consultation.COLLECTION_NAME,"requestConsultation:success")
+						popBackStack()
 
-			val consultationDoc = Consultation.Companion.FormData(
-				professional_id = professionalSelected!!,
-				patient_id = patientId,
-				motivation = motivation,
-				details = details,
-				date_time = LocalDateTime.of(
-					consultationDate,
-					consultationTime
-				).toFirestoreTimestamp(),
-				hospital = hospital,
-				status = Consultation.Companion.ConsultationStatus.SOLICITADO_PACIENTE
-			)
-
-			viewLifecycleOwner.lifecycleScope.launch {
-				try {
-					DatabaseManager
-						.userCollection(
-							Consultation.COLLECTION_NAME,
-							patientId
-						)
-						.add(consultationDoc.toMap())
-						.await()
-
-					Log.d(
-						Consultation.COLLECTION_NAME,
-						getString(R.string.requestconsultation_success)
-					)
-
-					popBackStack()
-
-				} catch (e: Exception) {
-					Log.e(
-						Consultation.COLLECTION_NAME,
-						getString(R.string.requestconsultation_failure),
-						e
-					)
-
-					showSnackbar(
-						getString(R.string.failed_to_make_appointment),
-						Utils.SnackBarType.WARNING
-					)
+					} catch (e: Exception) {
+						Log.e(Consultation.COLLECTION_NAME,"requestConsultation:failure",e)
+						showSnackbar(getString(R.string.failed_to_make_appointment), Utils.SnackBarType.DANGER)
+					}
 				}
 			}
 		}
 	}
 
-	private fun catchProfessionalSelected(
-		dialog: BottomSheetBinding
-	): Pair<String?, String?> {
-
+	private fun catchProfessionalSelected(dialog: BottomSheetBinding): Pair<String?, String?> {
 		var professionalSelected: Pair<String?, String?> = null to null
 
 		dialog.body.children.forEach { view ->
@@ -299,14 +247,10 @@ class SolicitarConsulta : Fragment() {
 			.await()
 
 		medicalPermissions.forEach { doc ->
-
-			val medicalAccessStatus =
-				doc.getEnum<Utils.MedicalAccessStatus>("status")
+			val medicalAccessStatus = doc.getEnum<Utils.MedicalAccessStatus>(MedicalPermission.Fields.STATUS)
 
 			if (medicalAccessStatus == Utils.MedicalAccessStatus.ACTIVE) {
-
-				val professionalId = doc.getString("professional_id")
-					?: return@forEach
+				val professionalId = doc.getString(MedicalPermission.Fields.PROFESSIONAL_ID) ?: return@forEach
 
 				val professional = DatabaseManager
 					.db
@@ -315,8 +259,7 @@ class SolicitarConsulta : Fragment() {
 					.get()
 					.await()
 
-				val professionalName = professional.getString("name")
-
+				val professionalName = professional.getString(User.Fields.NAME)
 				if (professional.exists() && professionalName != null) {
 					professionals[professional.id] = professionalName
 				}
@@ -326,10 +269,7 @@ class SolicitarConsulta : Fragment() {
 		return professionals
 	}
 
-	private fun handleRadioChange(
-		dialog: BottomSheetBinding,
-		itemId: String
-	) {
+	private fun handleRadioChange(dialog: BottomSheetBinding, itemId: String) {
 		dialog.body.children.forEach { view ->
 			val option = view as SelectOptionItemView
 			option.checked = option.itemId == itemId

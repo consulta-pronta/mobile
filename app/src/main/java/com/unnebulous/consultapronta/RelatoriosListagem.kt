@@ -1,5 +1,6 @@
 package com.unnebulous.consultapronta
 
+import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.InputType
@@ -9,16 +10,27 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import androidx.core.content.ContextCompat
-import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.ListenerRegistration
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
+import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.Report
+import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentRelatoriosListagemBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.ReportListAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -27,8 +39,7 @@ class RelatoriosListagem : Fragment() {
 	private var _binding: FragmentRelatoriosListagemBinding? = null
 	private val binding get() = _binding!!
 
-	private var reportListener: ListenerRegistration? = null
-	private var isPatient = false
+	private lateinit var reportListener: ListenerRegistration
 
 	override fun onCreateView(
 		inflater: LayoutInflater,
@@ -46,7 +57,6 @@ class RelatoriosListagem : Fragment() {
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
 			setScreenTitle(getString(R.string.reports_screen_title))
@@ -54,115 +64,74 @@ class RelatoriosListagem : Fragment() {
 				popBackStack()
 			}
 		}
-
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		viewLifecycleOwner.lifecycleScope.launch {
-			try {
-				val user = AuthManager.getUserData()
-					?: throw Exception(getString(R.string.user_not_found))
+			lifecycleScope.launch {
+				try {
+					recyclerview.apply {
+						adapter = ReportListAdapter().apply {
+							onClick = { report ->
+								changeFragmentWithBackStack(
+									VisualizarRelatorio.newInstance(
+										report.id,
+										report.owner_id
+									)
+								)
+							}
 
-				isPatient = user.user_type == Utils.UserType.PACIENTE
+							renameReport = { report ->
+								showRenameDialog(report)
+							}
 
-				binding.addNewReport.visibility =
-					if (isPatient) View.VISIBLE else View.GONE
+							deleteReport = { report ->
+								showConfirmationDialog(
+									getString(R.string.wish_to_delete_report),
+									getString(R.string.on_confirm_delete_report)
+								) {
+									DatabaseManager.userDocument(
+										Report.COLLECTION_NAME,
+										report.id,
+										report.owner_id
+									).delete().await()
+								}
+							}
 
-				binding.recyclerview.adapter = ReportListAdapter().apply {
-					onClick = { report ->
-						changeFragmentWithBackStack(
-							VisualizarRelatorio.newInstance(
-								report.id,
-								report.owner_id
-							)
-						)
-					}
-
-					renameReport = { report ->
-						if (isPatient) {
-							showRenameDialog(report)
-						}
-					}
-
-					deleteReport = { report ->
-						if (isPatient) {
-							showConfirmationDialog(
-								getString(R.string.wish_to_delete_report),
-								getString(R.string.on_confirm_delete_report)
-							) {
-								DatabaseManager.userDocument(
-									Report.COLLECTION_NAME,
-									report.id,
-									report.owner_id
-								).delete().await()
+							allowedProfessionals = { report ->
+								showAllowedProfessionals(report)
 							}
 						}
+
+						addItemDecoration(recyclerviewSpacing)
 					}
 
-					allowedProfessionals = { report ->
-						showAllowedProfessionals(report)
-					}
-
-					userIsProfessional = !isPatient
-				}
-
-				binding.recyclerview.addItemDecoration(recyclerviewSpacing)
-
-				binding.addNewReport.setOnClickListener {
-					if (isPatient) {
+					addNewReport.setOnClickListener {
 						changeFragmentWithBackStack(GerarRelatorio())
 					}
+
+					loadReports()
+				} catch (e: Exception) {
+					Log.e(Report.COLLECTION_NAME, "getReports:failure", e)
+					showSnackbar(getString(R.string.error_to_load_reports), Utils.SnackBarType.DANGER)
 				}
-
-				loadReports()
-
-			} catch (e: Exception) {
-				Log.e("report", getString(R.string.onviewcreated_failure), e)
-
-				showSnackbar(
-					getString(R.string.error_to_load_reports),
-					Utils.SnackBarType.WARNING
-				)
 			}
 		}
 	}
 
 
 	private fun loadReports() {
-		viewLifecycleOwner.lifecycleScope.launch {
+		lifecycleScope.launch {
 			try {
-				val user = AuthManager.getUserData()
-					?: throw Exception(getString(R.string.user_not_found))
-
 				val uid = AuthManager.uid
 					?: throw Exception(getString(R.string.user_not_authenticated))
 
-				isPatient = user.user_type == Utils.UserType.PACIENTE
-
-				binding.addNewReport.visibility =
-					if (isPatient) View.VISIBLE else View.GONE
-
-				reportListener?.remove()
-
-				val query = if (isPatient) {
-					DatabaseManager.userCollection(
-						Report.COLLECTION_NAME,
-						uid
-					)
-				} else {
-					DatabaseManager.db
-						.collectionGroup(Report.COLLECTION_NAME)
-						.whereArrayContains("professionals", uid)
-				}
-
-				reportListener = query.addSnapshotListener { snapshots, error ->
-
-					if (error != null) {
-						Log.e(
-							"report",
-							getString(R.string.getreportslistener_failure),
-							error
-						)
+				reportListener = DatabaseManager.userCollection(
+					Report.COLLECTION_NAME,
+					uid
+				).addSnapshotListener { snapshots, e ->
+					if (e != null) {
+						Log.e(Report.COLLECTION_NAME, "getReportsListener:failure",e)
 						return@addSnapshotListener
 					}
 
@@ -181,22 +150,19 @@ class RelatoriosListagem : Fragment() {
 				}
 
 			} catch (e: Exception) {
-				Log.e("report", getString(R.string.loadreports_failure), e)
+				Log.e(Report.COLLECTION_NAME, "loadReports:failure", e)
 
-				if (isAdded) {
-					showSnackbar(
-						getString(R.string.error_to_load_reports),
-						Utils.SnackBarType.WARNING
-					)
+				if (_binding != null) {
+					showSnackbar(getString(R.string.error_to_load_reports), Utils.SnackBarType.DANGER)
 				}
 			}
 		}
 	}
 
+	@SuppressLint("UseCompatTextViewDrawableApis")
 	private fun showRenameDialog(report: Report) {
 		configBottomSheet { dialogBinding, dialog ->
-
-			dialogBinding.icon.visibility = View.GONE
+			dialogBinding.icon.isVisible = false
 			dialogBinding.title.text = getString(R.string.rename_report)
 
 			val input = EditText(requireContext()).apply {
@@ -239,36 +205,24 @@ class RelatoriosListagem : Fragment() {
 
 				setOnClickListener {
 					val newTitle = input.text.toString().trim()
-
 					if (newTitle.isBlank()) {
-						showSnackbar(
-							getString(R.string.type_valid_name),
-							Utils.SnackBarType.WARNING
-						)
+						showSnackbar(getString(R.string.type_valid_name), Utils.SnackBarType.WARNING)
 						return@setOnClickListener
 					}
 
-					viewLifecycleOwner.lifecycleScope.launch {
+					lifecycleScope.launch {
 						try {
 							DatabaseManager.userDocument(
 								Report.COLLECTION_NAME,
 								report.id,
 								report.owner_id
-							).update("title", newTitle).await()
+							).update(Report.Fields.TITLE, newTitle).await()
 
 							dialog.dismiss()
 
 						} catch (e: Exception) {
-							Log.e(
-								"report",
-								context.getString(R.string.renamereport_failure),
-								e
-							)
-
-							showSnackbar(
-								context.getString(R.string.failed_to_rename_report),
-								Utils.SnackBarType.WARNING
-							)
+							Log.e(Report.COLLECTION_NAME,"renameReport:failure",e)
+							showSnackbar(getString(R.string.failed_to_rename_report), Utils.SnackBarType.DANGER)
 						}
 					}
 				}
@@ -276,37 +230,19 @@ class RelatoriosListagem : Fragment() {
 		}
 	}
 
-	private fun showConfirmationDialog(
-		title: String,
-		message: String,
-		onConfirm: suspend () -> Unit
-	) {
+	private fun showConfirmationDialog(title: String, message: String, onConfirm: suspend () -> Unit) {
 		MaterialAlertDialogBuilder(requireContext())
 			.setTitle(title)
 			.setMessage(message)
 			.setNegativeButton(getString(R.string.cancel), null)
 			.setPositiveButton(getString(R.string.delete)) { _, _ ->
-
-				viewLifecycleOwner.lifecycleScope.launch {
+				lifecycleScope.launch {
 					try {
 						onConfirm()
-
-						showSnackbar(
-							getString(R.string.report_deleted),
-							Utils.SnackBarType.SUCCESS
-						)
-
+						showSnackbar(getString(R.string.report_deleted), Utils.SnackBarType.SUCCESS)
 					} catch (e: Exception) {
-						Log.e(
-							"report",
-							getString(R.string.deletereport_failure),
-							e
-						)
-
-						showSnackbar(
-							getString(R.string.failed_to_delete_report),
-							Utils.SnackBarType.WARNING
-						)
+						Log.e(Report.COLLECTION_NAME,"deleteReport:failure",e)
+						showSnackbar(getString(R.string.failed_to_delete_report), Utils.SnackBarType.DANGER)
 					}
 				}
 			}
@@ -314,18 +250,16 @@ class RelatoriosListagem : Fragment() {
 	}
 
 	private fun showAllowedProfessionals(report: Report) {
-		viewLifecycleOwner.lifecycleScope.launch {
+		lifecycleScope.launch {
 			try {
 				if (report.professionals.isEmpty()) {
-					showSnackbar(
-						getString(R.string.no_professional_allowed),
-						Utils.SnackBarType.INFO
-					)
+					showSnackbar(getString(R.string.no_professional_allowed))
 					return@launch
 				}
 
 				val professionals = report.professionals.mapNotNull { professionalId ->
-					val document = DatabaseManager.db
+					val document = DatabaseManager
+						.db
 						.collection("users")
 						.document(professionalId)
 						.get()
@@ -334,17 +268,15 @@ class RelatoriosListagem : Fragment() {
 					if (!document.exists()) {
 						null
 					} else {
-						document.getString("name")
+						document
+							.getString(User.Fields.NAME)
 							?.ifBlank { getString(R.string.nameless_professional) }
 							?: getString(R.string.nameless_professional)
 					}
 				}
 
 				if (professionals.isEmpty()) {
-					showSnackbar(
-						getString(R.string.failed_to_find_professionals),
-						Utils.SnackBarType.INFO
-					)
+					showSnackbar(getString(R.string.failed_to_find_professionals), Utils.SnackBarType.WARNING)
 					return@launch
 				}
 
@@ -355,24 +287,15 @@ class RelatoriosListagem : Fragment() {
 					.show()
 
 			} catch (e: Exception) {
-				Log.e(
-					"MedicalPermission",
-					getString(R.string.getallowedprofessionals_failure),
-					e
-				)
-
-				showSnackbar(
-					getString(R.string.failed_to_load_allowed_professionals),
-					Utils.SnackBarType.WARNING
-				)
+				Log.e(MedicalPermission.COLLECTION_NAME,"getAllowedProfessionals:failure",e)
+				showSnackbar(getString(R.string.failed_to_load_allowed_professionals), Utils.SnackBarType.DANGER)
 			}
 		}
 	}
 
 	override fun onDestroyView() {
-		reportListener?.remove()
-		reportListener = null
-		_binding = null
 		super.onDestroyView()
+		_binding = null
+		reportListener.remove()
 	}
 }

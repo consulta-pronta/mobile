@@ -3,20 +3,12 @@ package com.unnebulous.consultapronta.views
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
-import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.Toast
-import androidx.appcompat.view.menu.ListMenuItemView
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
-import androidx.core.view.forEach
 import androidx.core.view.isVisible
-import com.google.api.Distribution
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.Utils
 import com.unnebulous.consultapronta.databinding.ItemMapListViewBinding
 import com.unnebulous.consultapronta.databinding.ViewMapListBinding
 
@@ -28,7 +20,11 @@ class MapListView @JvmOverloads constructor(
 ): LinearLayout(context, attrs, defStyleAttr) {
 	enum class ViewType { KEY_VALUE, ONLY_VALUE }
 
-	private val binding: ViewMapListBinding
+	private val binding: ViewMapListBinding = ViewMapListBinding.inflate(
+		LayoutInflater.from(context),
+		this,
+		true
+	)
 	private var type: ViewType
 
 	lateinit var onDeleteClick: (Pair<String, String>) -> Unit
@@ -72,11 +68,6 @@ class MapListView @JvmOverloads constructor(
 		}
 
 	init {
-		binding = ViewMapListBinding.inflate(
-			LayoutInflater.from(context),
-			this,
-			true
-		)
 		this.type = type
 
 		itemColor = mapOf(

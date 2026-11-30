@@ -5,20 +5,21 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentAdicionarMedicamentoBinding
-import com.unnebulous.consultapronta.showSnackbar
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.setupSelect
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
-import kotlin.String
 
 class AdicionarMedicamento : Fragment() {
-
 	private var _binding: FragmentAdicionarMedicamentoBinding? = null
 	private val binding get() = _binding!!
 
@@ -27,7 +28,11 @@ class AdicionarMedicamento : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentAdicionarMedicamentoBinding.inflate(inflater, container, false)
+		_binding = FragmentAdicionarMedicamentoBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
@@ -41,36 +46,30 @@ class AdicionarMedicamento : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
-
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
 			val routes = Utils.MedicationRoute.entries.map { it.display }.toTypedArray()
 			setupSelect(medicationRouteSelect, routes)
 
 			val doseUnits = Utils.MedicationDoseUnit.entries.map { it.display }.toTypedArray()
-			setupSelect(medicationDoseUnit, doseUnits, resetOnClick = true)
+			setupSelect(medicationDoseUnit, doseUnits, true)
 
 			val frequencyUnits = Utils.MedicationFrequencyUnit.entries
 				.map { it.display }
 				.toTypedArray()
-			setupSelect(medicationFrequencyUnit, frequencyUnits, resetOnClick = true)
+			setupSelect(medicationFrequencyUnit, frequencyUnits, true)
 
 			registerMedicationButton.setOnClickListener {
-				val name = binding.medicationNameInput.text.toString()
+				val name = medicationNameInput.text.toString()
 
-				val route = Utils.MedicationRoute.fromDisplay( // tipo de consumo
-					medicationRouteSelect.text.toString()
-				)
+				val route = Utils.MedicationRoute.fromDisplay(medicationRouteSelect.text.toString())
 
 				val dose = binding.medicationDoseValue.text.toString().toDoubleOrNull()
-				val doseUnit = Utils.MedicationDoseUnit.fromDisplay(
-					medicationDoseUnit.text.toString()
-				)
+				val doseUnit = Utils.MedicationDoseUnit.fromDisplay(medicationDoseUnit.text.toString())
 
 				val frequency = medicationFrequencyValue.text.toString().toDoubleOrNull()
-				val frequencyUnit = Utils.MedicationFrequencyUnit.fromDisplay(
-					medicationFrequencyUnit.text.toString()
-				)
+				val frequencyUnit = Utils.MedicationFrequencyUnit.fromDisplay(medicationFrequencyUnit.text.toString())
 
 				val duration = medicationDuration.text.toString().toIntOrNull()
 				val customInstructions = medicationCustomInstructions.text.toString()
@@ -100,35 +99,15 @@ class AdicionarMedicamento : Fragment() {
 							notes = notes,
 						).toMap()).await()
 
-						Log.i(Medication.COLLECTION_NAME, getString(R.string.addmedication_success))
+						Log.i(Medication.COLLECTION_NAME, "addMedication:success")
 						popBackStack()
 					} catch (e: Exception) {
-						Log.e(Medication.COLLECTION_NAME,
-							getString(R.string.addmedication_failure), e)
+						Log.e(Medication.COLLECTION_NAME, "addMedication:failure", e)
 					}
 				}
 			}
 		}
 	}
-
-	private fun setupSelect(
-		select: MaterialAutoCompleteTextView,
-		array: Array<String>,
-		resetOnClick: Boolean = false
-	) {
-		select.apply {
-			setAdapter(createAdapter(array))
-			setOnClickListener {
-				if (resetOnClick) { setText("", false) }
-				showDropDown()
-			}
-		}
-	}
-
-	private fun createAdapter(array: Array<String>) =
-		ArrayAdapter(requireContext(), R.layout.item_spinner, array).apply {
-			setDropDownViewResource(R.layout.item_spinner)
-		}
 
 	override fun onDestroyView() {
 		super.onDestroyView()

@@ -13,9 +13,8 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.databinding.NavbarViewBinding
-import androidx.core.content.withStyledAttributes
-import com.unnebulous.consultapronta.Utils
-import com.unnebulous.consultapronta.getThemeColor
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.getThemeColor
 
 class NavbarView @JvmOverloads constructor(
 	context: Context,
@@ -23,7 +22,11 @@ class NavbarView @JvmOverloads constructor(
 	defStyleAttr: Int = 0
 ) : ConstraintLayout(context, attrs, defStyleAttr) {
 
-	private val binding: NavbarViewBinding
+	private val binding: NavbarViewBinding = NavbarViewBinding.inflate(
+		LayoutInflater.from(context),
+		this,
+		true
+	)
 	private var currentButton: Utils.NavbarButton = Utils.NavbarButton.FIRST
 		set(newButton) {
 			setActive(newButton)
@@ -35,11 +38,7 @@ class NavbarView @JvmOverloads constructor(
 		clipChildren = false
 		clipToPadding = false
 
-		binding = NavbarViewBinding.inflate(LayoutInflater.from(context), this, true)
-
-		attrs?.let {
-			applyAttributes(it)
-		}
+		applyAttributes()
 
 		currentButton = Utils.NavbarButton.FIRST
 	}
@@ -80,34 +79,16 @@ class NavbarView @JvmOverloads constructor(
 		}
 	}
 
-	private fun applyAttributes(attrs: AttributeSet) {
-		context.withStyledAttributes(attrs, R.styleable.NavbarView) {
+	private fun applyAttributes() {
+		binding.secondElementIcon.setImageResource(R.drawable.ic_history)
+		binding.secondElementText.text =
+			context.getString(R.string.navbar_second_element_patient_text)
 
-			val isProfessional = getBoolean(R.styleable.NavbarView_professional, false)
+		binding.mainButtonIcon.setImageResource(R.drawable.ic_add_circle)
 
-			if (isProfessional) {
-				binding.secondElementIcon.setImageResource(R.drawable.ic_group)
-				binding.secondElementText.text =
-					context.getString(R.string.navbar_second_element_professional_text)
-
-				binding.mainButtonIcon.setImageResource(R.drawable.ic_graphic)
-
-				binding.fourthElementIcon.setImageResource(R.drawable.ic_pill)
-				binding.fourthElementText.text =
-					context.getString(R.string.navbar_fourth_element_professional_text)
-			} else {
-				binding.secondElementIcon.setImageResource(R.drawable.ic_history)
-				binding.secondElementText.text =
-					context.getString(R.string.navbar_second_element_patient_text)
-
-				binding.mainButtonIcon.setImageResource(R.drawable.ic_add_circle)
-
-				binding.fourthElementIcon.setImageResource(R.drawable.ic_hospital)
-				binding.fourthElementText.text =
-					context.getString(R.string.navbar_fourth_element_patient_text)
-			}
-
-		}
+		binding.fourthElementIcon.setImageResource(R.drawable.ic_hospital)
+		binding.fourthElementText.text =
+			context.getString(R.string.navbar_fourth_element_patient_text)
 	}
 
 	private fun getButtonIconByEnum(button: Utils.NavbarButton): ImageView {

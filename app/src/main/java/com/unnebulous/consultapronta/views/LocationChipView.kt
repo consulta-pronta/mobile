@@ -11,7 +11,6 @@ class LocationChipView @JvmOverloads constructor(
 	attrs: AttributeSet? = null,
 	defStyleAttr: Int = 0
 ) : LinearLayout(context, attrs, defStyleAttr) {
-
 	private val binding: LocationChipViewBinding
 
 	init {

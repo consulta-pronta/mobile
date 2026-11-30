@@ -1,6 +1,4 @@
-package com.unnebulous.consultapronta
-
-import com.google.firebase.Timestamp
+package com.unnebulous.consultapronta.utils
 
 data class UserTemp(
 	val email: String,

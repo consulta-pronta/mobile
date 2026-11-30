@@ -1,10 +1,9 @@
 package com.unnebulous.consultapronta.database
 
-import android.util.Log
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
-import com.unnebulous.consultapronta.mergedHistoric
+import com.unnebulous.consultapronta.utils.extensions.mergedHistoric
 import kotlinx.coroutines.tasks.await
 
 data class Symptom(
@@ -16,6 +15,15 @@ data class Symptom(
 	val intensity: Int = 0,
 	val created_at: Timestamp? = null
 ): BaseDocument {
+	object Fields {
+		const val TITLE = "title"
+		const val DESCRIPTION = "description"
+		const val DATE_TIME = "date_time"
+		const val PLACE = "place"
+		const val INTENSITY = "intensity"
+		const val CREATED_AT = "created_at"
+	}
+
 	val historicCollection get() = collection.document(id).collection(HISTORIC_COLLECTION_NAME)
 
 	suspend fun getHistoric(): List<Symptom> {
@@ -38,12 +46,12 @@ data class Symptom(
 
 		fun fromDocument(doc: DocumentSnapshot) = Symptom(
 			id = doc.id,
-			title = doc["title"].toString(),
-			description = doc["description"].toString(),
-			date_time = doc.getTimestamp("date_time"),
-			place = doc["place"].toString(),
-			intensity = doc["intensity"].toString().toInt(),
-			created_at = doc.getTimestamp("created_at"),
+			title = doc[Fields.TITLE].toString(),
+			description = doc[Fields.DESCRIPTION].toString(),
+			date_time = doc.getTimestamp(Fields.DATE_TIME),
+			place = doc[Fields.PLACE].toString(),
+			intensity = doc[Fields.INTENSITY].toString().toInt(),
+			created_at = doc.getTimestamp(Fields.CREATED_AT),
 		)
 
 		suspend fun getBetweenDates(
@@ -52,8 +60,8 @@ data class Symptom(
 			deep: Boolean = false
 		): List<Symptom> {
 			val queryResult = collection
-				.whereGreaterThanOrEqualTo("date_time", start)
-				.whereLessThanOrEqualTo("date_time", end)
+				.whereGreaterThanOrEqualTo(Fields.DATE_TIME, start)
+				.whereLessThanOrEqualTo(Fields.DATE_TIME, end)
 				.get()
 				.await()
 
@@ -71,12 +79,12 @@ data class Symptom(
 			val intensity: Int,
 		) {
 			fun toMap(): Map<String, Any?> = mapOf(
-				"title" to title,
-				"description" to description,
-				"date_time" to date_time,
-				"place" to place,
-				"intensity" to intensity,
-				"created_at" to FieldValue.serverTimestamp(),
+				Fields.TITLE to title,
+				Fields.DESCRIPTION to description,
+				Fields.DATE_TIME to date_time,
+				Fields.PLACE to place,
+				Fields.INTENSITY to intensity,
+				Fields.CREATED_AT to FieldValue.serverTimestamp(),
 			)
 		}
 	}

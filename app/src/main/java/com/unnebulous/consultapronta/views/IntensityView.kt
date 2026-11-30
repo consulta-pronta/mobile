@@ -6,7 +6,7 @@ import android.graphics.PorterDuffColorFilter
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.LinearLayout
-import com.unnebulous.consultapronta.Utils
+import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.databinding.IntensityViewBinding
 
 class IntensityView @JvmOverloads constructor(
@@ -14,16 +14,11 @@ class IntensityView @JvmOverloads constructor(
 	attrs: AttributeSet? = null,
 	defStyleAttr: Int = 0
 ) : LinearLayout(context, attrs, defStyleAttr) {
-
 	private val binding: IntensityViewBinding = IntensityViewBinding.inflate(
 		LayoutInflater.from(context),
 		this,
 		true
 	)
-
-	fun setIntensity(intensity: String) {
-		setIntensity(intensity.toInt())
-	}
 
 	fun setIntensity(intensity: Int) {
 		val color = Utils.intensityToColor(context, intensity.toDouble())

@@ -1,6 +1,5 @@
 package com.unnebulous.consultapronta
 
-import android.content.res.ColorStateList
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -8,41 +7,29 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.ActionBar
 import androidx.core.content.ContextCompat
 import com.unnebulous.consultapronta.databinding.FragmentViewProfileBinding
 import android.graphics.Typeface
-import android.text.InputType
-import android.util.Log
-import android.view.Gravity
-import android.widget.Button
-import android.widget.EditText
 import android.widget.ImageButton
-import androidx.core.view.forEach
-import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.transition.TransitionManager
-import com.google.firebase.Firebase
-import com.google.firebase.Timestamp
-import com.google.firebase.auth.AuthResult
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.firestore
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
-import com.unnebulous.consultapronta.database.User
+import com.unnebulous.consultapronta.database.Patient
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import com.unnebulous.consultapronta.views.MapListView
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.Period
 import java.time.format.DateTimeFormatter
 
 class ViewProfile : Fragment() {
-
 	private var _binding: FragmentViewProfileBinding? = null
 	private val binding get() = _binding!!
 
@@ -55,7 +42,11 @@ class ViewProfile : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentViewProfileBinding.inflate(inflater, container, false)
+		_binding = FragmentViewProfileBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
@@ -79,50 +70,45 @@ class ViewProfile : Fragment() {
 				setPadding(10, 10, 10, 10)
 
 				setOnClickListener {
-					// changeFragmentWithBackStack(EditProfile())
+					changeFragmentWithBackStack(EditProfile())
 				}
 			}
 
 			addAside(button)
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
-
-		binding.minimizePersonalDataLayoutButton.setOnClickListener {
-			isPersonalDataMinimized = !isPersonalDataMinimized
-			minimizeSection(binding.personalDataCard, it, isPersonalDataMinimized)
-		}
-
-		binding.minimizeAditionalDataLayoutButton.setOnClickListener {
-			isAditionalDataMinimized = !isAditionalDataMinimized
-			minimizeSection(binding.aditionalDataCard, it, isAditionalDataMinimized)
-		}
-
-		val userData = AuthManager.userInFirestore
-
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
+			minimizePersonalDataLayoutButton.setOnClickListener {
+				isPersonalDataMinimized = !isPersonalDataMinimized
+				minimizeSection(binding.personalDataCard, it, isPersonalDataMinimized)
+			}
+
+			minimizeAditionalDataLayoutButton.setOnClickListener {
+				isAditionalDataMinimized = !isAditionalDataMinimized
+				minimizeSection(binding.aditionalDataCard, it, isAditionalDataMinimized)
+			}
+
+			val userData = AuthManager.userInFirestore
 			val birthDate = LocalDate.parse(userData.birth_date)
 
 			userName.text = userData.name
-			userEmail.setText(userData.email)
+			userEmail.text = userData.email
 			userCpf.text = Utils.applyMask(Utils.CPF_MASK, userData.cpf)
-			userPhoneNumber.setText(Utils.applyMask(Utils.PHONE_MASK, userData.phone))
+			userPhoneNumber.text = Utils.applyMask(Utils.PHONE_MASK, userData.phone)
 			userGender.text = userData.gender
 			userBirthDate.text = birthDate.format(DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)))
 			userAge.text = getString(R.string.user_age_label, Period.between(birthDate, LocalDate.now()).years)
 			userLocation.text = userData.address
-			setAditionalDataLayoutTitle(userData.user_type!!)
-		}
 
-		lifecycleScope.launch {
-			val user = DatabaseManager.userDocument.get().await()
+			@Suppress("UNCHECKED_CAST")
+			lifecycleScope.launch {
+				val user = DatabaseManager.userDocument.get().await()
 
-			if (userData.user_type == Utils.UserType.PACIENTE) {
-				val patientData = user["patient_data"] as Map<String, String>
-
-				addAditionalData(getString(R.string.bloodtype), patientData["blood_type"]!!)
-				addAditionalData(getString(R.string.height), "${patientData["height"].toString()} cm")
-				addAditionalData(getString(R.string.weight), "${patientData["weight"].toString()} kg")
+				addAditionalData(getString(R.string.bloodtype), user.get(Patient.Fields.BLOOD_TYPE).toString())
+				addAditionalData(getString(R.string.height), "${user.get(Patient.Fields.HEIGHT).toString()} cm")
+				addAditionalData(getString(R.string.weight), "${user.get(Patient.Fields.WEIGHT).toString()} kg")
 
 				addAditionalData {
 					val allergiesView = MapListView(requireContext(), type = MapListView.ViewType.ONLY_VALUE).apply {
@@ -136,8 +122,7 @@ class ViewProfile : Fragment() {
 								.get()
 								.await()
 
-							val allergiesData = user.get("patient_data.allergies")
-
+							val allergiesData = user.get(Patient.Fields.ALLERGIES)
 							if (allergiesData != null) {
 								val allergies = allergiesData as List<String>
 
@@ -159,8 +144,7 @@ class ViewProfile : Fragment() {
 								.get()
 								.await()
 
-							val familyHistoryData = user.get("patient_data.family_history")
-
+							val familyHistoryData = user.get(Patient.Fields.FAMILY_HISTORY)
 							if (familyHistoryData != null) {
 								view.setFullMap(familyHistoryData as Map<String, String>)
 							}
@@ -226,15 +210,6 @@ class ViewProfile : Fragment() {
 			.rotation(if (isMinimized) 270f else 90f)
 			.setDuration(250)
 			.start()
-	}
-
-	private fun setAditionalDataLayoutTitle(userType: Utils.UserType) {
-		val title = when (userType) {
-			Utils.UserType.PACIENTE -> getString(R.string.health_information)
-			Utils.UserType.PROFISSIONAL -> getString(R.string.professional_data)
-		}
-
-		binding.aditionalDataTitle.text = title
 	}
 
 	override fun onDestroyView() {

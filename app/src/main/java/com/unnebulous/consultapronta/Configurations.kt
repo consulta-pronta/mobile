@@ -7,12 +7,19 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.google.firebase.auth.AuthCredential
 import com.google.firebase.auth.EmailAuthProvider
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentConfigurationsBinding
 import com.unnebulous.consultapronta.databinding.LayoutBottomSheetChangePasswordBinding
+import com.unnebulous.consultapronta.utils.DataStore
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -44,11 +51,12 @@ class Configurations : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
-
-		val dataStore = DataStore(requireContext())
 
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
+			val dataStore = DataStore(requireContext())
+
 			lifecycleScope.launch {
 				val isBoldEnabled = dataStore.isBoldTextEnabled().first()
 				val isHighContrastEnabled = dataStore.isHighContrastEnabled().first()

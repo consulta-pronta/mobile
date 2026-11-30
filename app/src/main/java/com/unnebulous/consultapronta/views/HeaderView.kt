@@ -7,7 +7,7 @@ import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.Utils
+import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.databinding.HeaderAltViewBinding
 import com.unnebulous.consultapronta.databinding.HeaderViewBinding
 

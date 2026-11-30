@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.utils
 
 import android.content.Context
 import android.graphics.Typeface

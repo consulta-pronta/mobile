@@ -10,6 +10,11 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.databinding.FragmentHistoricoSintomaBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 
 class HistoricoSintoma : Fragment() {
 	private var _binding: FragmentHistoricoSintomaBinding? = null
@@ -22,60 +27,60 @@ class HistoricoSintoma : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentHistoricoSintomaBinding.inflate(layoutInflater, container, false)
-
+		_binding = FragmentHistoricoSintomaBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.COMPACT)
 		}
 		setNavbarEntryActive(Utils.NavbarButton.SECOND)
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		val adapter = SymptomAdapter().apply {
-			onClick = { symptom ->
-				changeFragmentWithBackStack(
-					HistoricoDoSintoma.newInstance(
-						symptom.id
-					))
-			}
-
-			submitList(
-				listOf(
-					Symptom(),
-					Symptom(),
-					Symptom()
-				)
-			)
-		}
-
-		binding.historicoSintomaRecyclerview.adapter = adapter
-
-		symptomListener = Symptom
-			.collection
-			.addSnapshotListener { snapshots, exception ->
-				if (exception != null) {
-					Log.e("firestore:getSymptoms",
-						getString(R.string.error_getting_documents), exception)
-					return@addSnapshotListener
+			val adapter = SymptomAdapter().apply {
+				onClick = { symptom ->
+					changeFragmentWithBackStack(HistoricoDoSintoma.newInstance(symptom.id))
 				}
 
-				if (snapshots != null) {
-					try {
-						val symptoms = snapshots.documents.mapNotNull {
-							Symptom.fromDocument(it)
-						}
+				submitList(
+					listOf(
+						Symptom(),
+						Symptom(),
+						Symptom()
+					)
+				)
+			}
 
-						adapter.submitList(symptoms)
-					} catch (error: Exception) {
-						Log.wtf("symptom", getString(R.string.getsymptoms_failure), error)
+			historicoSintomaRecyclerview.adapter = adapter
+
+			symptomListener = Symptom
+				.collection
+				.addSnapshotListener { snapshots, e ->
+					if (e != null) {
+						Log.e("firestore:getSymptoms","Error getting documents", e)
+						return@addSnapshotListener
+					}
+
+					if (snapshots != null) {
+						try {
+							val symptoms = snapshots.documents.mapNotNull {
+								Symptom.fromDocument(it)
+							}
+
+							adapter.submitList(symptoms)
+						} catch (e: Exception) {
+							Log.wtf(Symptom.COLLECTION_NAME, "getSymptoms:failure", e)
+						}
 					}
 				}
-			}
+		}
 	}
 
 	override fun onDestroyView() {
@@ -83,5 +88,4 @@ class HistoricoSintoma : Fragment() {
 		_binding = null
 		symptomListener.remove()
 	}
-
 }

@@ -10,6 +10,13 @@ import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.databinding.FragmentHistoricoDoSintomaBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomHistoryAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.mergedHistoric
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -48,29 +55,28 @@ class HistoricoDoSintoma : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
-
-		val adapter = SymptomHistoryAdapter()
-
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
+			val adapter = SymptomHistoryAdapter()
 			recyclerview.adapter = adapter
 			editSymptom.setOnClickListener {
 				changeFragmentWithBackStack(EditSymptom.newInstance(symptomId))
 			}
-		}
 
-		lifecycleScope.launch {
-			try {
-				val topLevelSymptom = Symptom.collection.document(symptomId).get().await()
-				val list = listOf(Symptom.fromDocument(topLevelSymptom))
-					.mergedHistoric()
-					.sortedByDescending { it.date_time }
+			lifecycleScope.launch {
+				try {
+					val topLevelSymptom = Symptom.collection.document(symptomId).get().await()
+					val list = listOf(Symptom.fromDocument(topLevelSymptom))
+						.mergedHistoric()
+						.sortedByDescending { it.date_time }
 
-				adapter.submitList(list)
+					adapter.submitList(list)
 
-				Log.i(Symptom.HISTORIC_COLLECTION_NAME, getString(R.string.gethistoric_success))
-			} catch (e: Exception) {
-				Log.e(Symptom.HISTORIC_COLLECTION_NAME, getString(R.string.gethistoric_failure), e)
+					Log.i(Symptom.HISTORIC_COLLECTION_NAME, "getHistoric:success")
+				} catch (e: Exception) {
+					Log.e(Symptom.HISTORIC_COLLECTION_NAME, "getHistoric:failure", e)
+				}
 			}
 		}
 	}

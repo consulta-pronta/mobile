@@ -8,7 +8,9 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.databinding.FragmentPasswordRecoveryBinding
-import kotlinx.coroutines.tasks.await
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
 
 class PasswordRecovery : Fragment() {
 	private var _binding: FragmentPasswordRecoveryBinding? = null
@@ -29,7 +31,6 @@ class PasswordRecovery : Fragment() {
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		binding.apply {
 			header.setGoBackButtonOnClickListener {
 				popBackStack()
@@ -40,21 +41,21 @@ class PasswordRecovery : Fragment() {
 
 				AuthManager.auth.sendPasswordResetEmail(email)
 					.addOnCompleteListener { task ->
-						if (task.isSuccessful) {
-							typeEmailLabel.isVisible = false
-							emailInput.isVisible = false
-
-							openEmailLabel.isVisible = true
-							gotoLoginLabel.isVisible = true
-
-							recoverEmailButton.apply {
-								this.text = getString(R.string.go_back)
-								this.setOnClickListener {
-									popBackStack()
-								}
-							}
-						} else {
+						if (!task.isSuccessful)  {
 							showSnackbar(getString(R.string.error_email_not_sent), Utils.SnackBarType.DANGER)
+						}
+
+						typeEmailLabel.isVisible = false
+						emailInput.isVisible = false
+
+						openEmailLabel.isVisible = true
+						gotoLoginLabel.isVisible = true
+
+						recoverEmailButton.apply {
+							this.text = getString(R.string.go_back)
+							this.setOnClickListener {
+								popBackStack()
+							}
 						}
 					}
 			}

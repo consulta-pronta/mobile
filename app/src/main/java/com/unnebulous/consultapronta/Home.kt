@@ -10,11 +10,15 @@ import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.database.Symptom.Companion.fromDocument
 import com.unnebulous.consultapronta.databinding.FragmentHomeBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
 const val NUMBER_OF_SYMPTOMS = 5
-
 class Home : Fragment() {
 	private var _binding: FragmentHomeBinding? = null
 	private val binding get() = _binding!!
@@ -24,13 +28,16 @@ class Home : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentHomeBinding.inflate(layoutInflater, container, false)
+		_binding = FragmentHomeBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.COMPACT)
 			setNotificationButtonOnClickListener {
@@ -38,23 +45,23 @@ class Home : Fragment() {
 			}
 		}
 		setNavbarEntryActive(Utils.NavbarButton.FIRST)
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		val adapter = SymptomAdapter().apply {
-			onClick = { symptom ->
-				changeFragmentWithBackStack(HistoricoDoSintoma.newInstance(symptom.id))
+			val adapter = SymptomAdapter().apply {
+				onClick = { symptom ->
+					changeFragmentWithBackStack(HistoricoDoSintoma.newInstance(symptom.id))
+				}
+
+				submitList(
+					listOf(
+						Symptom(),
+						Symptom(),
+						Symptom()
+					)
+				)
 			}
 
-			submitList(
-				listOf(
-					Symptom(),
-					Symptom(),
-					Symptom()
-				)
-			)
-		}
-
-		binding.apply {
 			firstButton.setOnClickListener {
 				changeFragmentWithBackStack(RelatoriosListagem())
 			}
@@ -72,14 +79,14 @@ class Home : Fragment() {
 			}
 
 			recentsRecycler.adapter = adapter
-		}
 
-		lifecycleScope.launch {
-			val queryResult = Symptom.collection.get().await()
-			val symptoms = queryResult.documents.mapNotNull { fromDocument(it) }
-				.take(NUMBER_OF_SYMPTOMS)
+			lifecycleScope.launch {
+				val queryResult = Symptom.collection.get().await()
+				val symptoms = queryResult.documents.mapNotNull { fromDocument(it) }
+					.take(NUMBER_OF_SYMPTOMS)
 
-			adapter.submitList(symptoms)
+				adapter.submitList(symptoms)
+			}
 		}
 	}
 

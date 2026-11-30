@@ -93,8 +93,6 @@
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
 		<LinearLayout
-			android:id="@+id/user_config_list"
-
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:orientation="vertical"
@@ -103,7 +101,61 @@
 			android:backgroundTint="@color/surface"
 			android:showDividers="middle"
 			android:divider="@drawable/divider_options_list"
-			android:dividerPadding="2dp" />
+			android:dividerPadding="2dp">
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/health_information_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_reports"
+				app:text="@string/health_information" />
+
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/medical_permissions_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_shield_switch"
+				app:text="@string/medical_permissions_title" />
+
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/reports_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_reports"
+				app:text="@string/reports_text" />
+
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/exams_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_exams"
+				app:text="@string/my_exams_text" />
+
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/medications_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_pill"
+				app:text="@string/my_medicines_text" />
+
+			<com.unnebulous.consultapronta.views.OptionItemView
+				android:id="@+id/appointments_option"
+
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+
+				app:iconSrc="@drawable/ic_appointment"
+				app:text="@string/appointments_text" />
+		</LinearLayout>
 
 		<LinearLayout
 			android:layout_width="match_parent"

@@ -1,30 +1,27 @@
 package com.unnebulous.consultapronta
 
-import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
-import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.ListenerRegistration
-import com.unnebulous.consultapronta.database.AuthManager
-import com.unnebulous.consultapronta.database.ExamModel
 import com.unnebulous.consultapronta.database.Notification
 import com.unnebulous.consultapronta.databinding.FragmentNotificationsBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.NotificationsAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
-import java.time.LocalDateTime
 
 class Notifications : Fragment() {
 
@@ -43,16 +40,11 @@ class Notifications : Fragment() {
 			container,
 			false
 		)
-
 		return binding.root
 	}
 
-	override fun onViewCreated(
-		view: View,
-		savedInstanceState: Bundle?
-	) {
+	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
 			setScreenTitle(getString(R.string.title_notifications_page))
@@ -61,66 +53,69 @@ class Notifications : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		binding.allAsRead.setOnClickListener { onReadAllClicked() }
-		binding.deleteAll.setOnClickListener { onDeleteAllClicked() }
+			allAsRead.setOnClickListener {
+				onReadAllClicked()
+			}
 
-		val adapter = NotificationsAdapter().apply {
-			deleteNotification = { notificationid ->
-				showConfirmationDialog(getString(R.string.wish_to_delete_notification),
-					getString(R.string.on_confirm_delete_notification)){
-					lifecycleScope.launch {
-						Notification.collection
-							.document(notificationid)
-							.delete()
+			deleteAll.setOnClickListener {
+				onDeleteAllClicked()
+			}
+
+			val adapter = NotificationsAdapter().apply {
+				deleteNotification = { notificationid ->
+					showConfirmationDialog(
+						getString(R.string.wish_to_delete_notification),
+						getString(R.string.on_confirm_delete_notification)
+					){
+						lifecycleScope.launch {
+							Notification
+								.collection
+								.document(notificationid)
+								.delete()
+						}
 					}
 				}
 			}
-		}
 
-		firestoreListener = Notification.collection
-			.addSnapshotListener { snapshots, exception ->
-				if (exception != null) {
-					Log.e(Notification.COLLECTION_NAME,
-						getString(R.string.getnotifications), exception)
-					return@addSnapshotListener
-				}
-
-				if (snapshots != null) {
-					val notificationList = snapshots.documents.mapNotNull { Notification.fromDocument(it) }
-					binding.emptyStateContainer.isVisible = notificationList.isEmpty()
-					binding.cardList.isVisible = notificationList.isNotEmpty()
-					adapter.submitList(notificationList)
-
-
-					binding.emptyStateContainer.isVisible = false
-					binding.cardList.isVisible = true
-
-					adapter.submitList(notificationList)
-				} else {
-					binding.emptyStateContainer.isVisible = true
-					binding.cardList.isVisible = false
-
-					return@addSnapshotListener
-				}
-
+			cardList.apply {
+				this.adapter = adapter
+				this.addItemDecoration(recyclerviewSpacing)
 			}
 
-		binding.cardList.adapter = adapter
-		binding.cardList.addItemDecoration(recyclerviewSpacing)
+			firestoreListener = Notification.collection
+				.addSnapshotListener { snapshots, e ->
+					if (e != null) {
+						Log.e(Notification.COLLECTION_NAME,"getNotifications:failure", e)
+						return@addSnapshotListener
+					}
+
+					if (snapshots != null) {
+						val notificationList = snapshots.documents.mapNotNull { Notification.fromDocument(it) }
+						val isListEmpty = notificationList.isEmpty()
+
+						emptyStateContainer.isVisible = isListEmpty
+						cardList.isVisible = !isListEmpty
+						adapter.submitList(notificationList)
+					} else {
+						emptyStateContainer.isVisible = true
+						cardList.isVisible = false
+					}
+				}
+		}
 	}
 
 	private fun onReadAllClicked() {
-
-		showSnackbar(getString(R.string.concluded))
-
 		lifecycleScope.launch {
 			Notification.collection.get().await().documents.forEach { documentSnapshot ->
-				if (!(documentSnapshot.getBoolean("accessed") ?: true)) {
-					documentSnapshot.reference.update("accessed", true)
+				if (!(documentSnapshot.getBoolean(Notification.Fields.ACCESSED) ?: true)) {
+					documentSnapshot.reference.update(Notification.Fields.ACCESSED, true)
 				}
 			}
+
+			showSnackbar(getString(R.string.concluded), Utils.SnackBarType.SUCCESS)
 		}
 	}
 
@@ -144,7 +139,7 @@ class Notifications : Fragment() {
 			.setNegativeButton(getString(R.string.cancel), null)
 			.setPositiveButton(getString(R.string.delete)) { _, _ ->
 				onConfirm()
-				showSnackbar(getString(R.string.deletion_completed))
+				showSnackbar(getString(R.string.deletion_completed), Utils.SnackBarType.SUCCESS)
 			}.show()
 	}
 

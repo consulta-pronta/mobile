@@ -1,9 +1,9 @@
 package com.unnebulous.consultapronta
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
 import android.content.res.ColorStateList
+import android.os.Build
 import android.text.InputType
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -11,28 +11,31 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
-import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.tasks.Task
-import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.AuthResult
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.firestore
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
+import com.unnebulous.consultapronta.database.Patient
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentCadastroFormaContatoBinding
-import com.unnebulous.consultapronta.views.SelectOptionItemView
+import com.unnebulous.consultapronta.utils.UserTemp
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.changeActivityWithBackStackCleared
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.toEditable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.time.format.DateTimeFormatter
 import java.util.Date
 
+@SuppressLint("UseCompatTextViewDrawableApis")
 class CadastroFormaContato : Fragment() {
 
 	private var _binding: FragmentCadastroFormaContatoBinding? = null
@@ -45,37 +48,43 @@ class CadastroFormaContato : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentCadastroFormaContatoBinding.inflate(inflater, container, false)
+		_binding = FragmentCadastroFormaContatoBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-		binding.header.setGoBackButtonOnClickListener {
-			popBackStack()
-		}
+		binding.apply {
+			header.setGoBackButtonOnClickListener {
+				popBackStack()
+			}
 
-		configEmailSwitch()
-		configSmsSwitch()
-		configWhatsappSwitch()
-		configTelegramSwitch()
+			configEmailSwitch()
+			configSmsSwitch()
+			configWhatsappSwitch()
+			configTelegramSwitch()
 
-		userTemp = (activity as AuthActivity).userTemp
+			userTemp = (activity as AuthActivity).userTemp
 
-		userTemp.apply {
-			binding.emailOption.setSubtitle(email)
-			contact_forms["email"] = email
+			userTemp.apply {
+				emailOption.subtitle = email
+				contact_forms["email"] = email
 
-			binding.smsOption.setSubtitle(phone)
-			contact_forms["sms"] = phone
-		}
+				smsOption.subtitle = phone
+				contact_forms["sms"] = phone
+			}
 
-		binding.createAccountButton.setOnClickListener {
-			if (userTemp.contact_forms.keys.isNotEmpty()) {
-				AuthManager.auth.createUserWithEmailAndPassword(userTemp.email, userTemp.password)
-					.addOnCompleteListener { task -> handlePostSignUp(task) }
-			} else {
-				showSnackbar(getString(R.string.error_no_contact_form_defined), Utils.SnackBarType.WARNING)
+			createAccountButton.setOnClickListener {
+				if (userTemp.contact_forms.keys.isNotEmpty()) {
+					AuthManager.auth.createUserWithEmailAndPassword(userTemp.email, userTemp.password)
+						.addOnCompleteListener { task -> handlePostSignUp(task) }
+				} else {
+					showSnackbar(getString(R.string.error_no_contact_form_defined), Utils.SnackBarType.WARNING)
+				}
 			}
 		}
 	}
@@ -139,16 +148,18 @@ class CadastroFormaContato : Fragment() {
 						.await()
 
 					Log.i("auth", "requestProfessional:success")
+					showSnackbar(getString(R.string.success_request_new_professional_account),
+						Utils.SnackBarType.SUCCESS)
+					binding.createAccountButton.isEnabled = false
 				} else {
 					DatabaseManager
 						.userDocument
-						.update("patient_data", userData)
+						.update(Patient.Fields.PATIENT_DATA, userData)
 						.await()
 
 					Log.i("auth", "updatePatientData:success")
+					changeActivityWithBackStackCleared(MainActivity::class.java)
 				}
-
-				changeActivityWithBackStackCleared(MainActivity::class.java)
 			} catch (e: Exception) {
 				Log.w("auth", "setUserDocument:failure", e)
 			}
@@ -159,7 +170,7 @@ class CadastroFormaContato : Fragment() {
 		binding.switchEmail.setOnCheckedChangeListener { button, isChecked ->
 			if (isChecked) {
 				configBottomSheet { dialogBinding, dialog ->
-					dialogBinding.icon.visibility = View.GONE
+					dialogBinding.icon.isVisible = false
 					dialogBinding.title.text = getString(R.string.register_contact_form)
 
 					val input = EditText(context).apply {
@@ -168,7 +179,7 @@ class CadastroFormaContato : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_EMAIL_ADDRESS)
 						}
 
@@ -200,7 +211,7 @@ class CadastroFormaContato : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.emailOption.setSubtitle(text)
+								binding.emailOption.subtitle = (text)
 								userTemp.contact_forms["email"] = text
 							}
 
@@ -219,7 +230,7 @@ class CadastroFormaContato : Fragment() {
 					}
 				}
 			} else {
-				binding.emailOption.setSubtitle("")
+				binding.emailOption.subtitle = ""
 				userTemp.contact_forms.remove("email")
 			}
 		}
@@ -238,7 +249,7 @@ class CadastroFormaContato : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -271,7 +282,7 @@ class CadastroFormaContato : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.smsOption.setSubtitle(text)
+								binding.smsOption.subtitle = text
 								userTemp.contact_forms["sms"] = text
 							}
 
@@ -290,7 +301,7 @@ class CadastroFormaContato : Fragment() {
 					}
 				}
 			} else {
-				binding.smsOption.setSubtitle("")
+				binding.smsOption.subtitle = ""
 				userTemp.contact_forms.remove("sms")
 			}
 		}
@@ -309,7 +320,7 @@ class CadastroFormaContato : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -342,7 +353,7 @@ class CadastroFormaContato : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.whatsappOption.setSubtitle(text)
+								binding.whatsappOption.subtitle = text
 								userTemp.contact_forms["whatsapp"] = text
 							}
 
@@ -361,7 +372,7 @@ class CadastroFormaContato : Fragment() {
 					}
 				}
 			} else {
-				binding.whatsappOption.setSubtitle("")
+				binding.whatsappOption.subtitle = ""
 				userTemp.contact_forms.remove("whatsapp")
 			}
 		}
@@ -380,7 +391,7 @@ class CadastroFormaContato : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -413,7 +424,7 @@ class CadastroFormaContato : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.telegramOption.setSubtitle(text)
+								binding.telegramOption.subtitle = text
 								userTemp.contact_forms["telegram"] = text
 							}
 
@@ -432,7 +443,7 @@ class CadastroFormaContato : Fragment() {
 					}
 				}
 			} else {
-				binding.telegramOption.setSubtitle("")
+				binding.telegramOption.subtitle = ""
 				userTemp.contact_forms.remove("telegram")
 			}
 		}

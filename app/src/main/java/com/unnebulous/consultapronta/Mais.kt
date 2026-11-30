@@ -1,6 +1,5 @@
 package com.unnebulous.consultapronta
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -8,26 +7,24 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.view.forEach
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentMaisBinding
-import com.unnebulous.consultapronta.views.OptionItemView
-import kotlinx.coroutines.launch
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.clearCache
+import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.changeActivityWithBackStackCleared
 
 class Mais : Fragment() {
-	
 	private var _binding: FragmentMaisBinding? = null
 	private val binding get() = _binding!!
-
-	private data class MenuOption(
-		val drawableResId: Int,
-		val textResId: Int,
-		val createFragment: () -> Fragment
-	)
 
 	override fun onCreateView(
 		inflater: LayoutInflater,
@@ -44,120 +41,76 @@ class Mais : Fragment() {
 			changeHeaderType(Utils.HeaderType.COMPACT)
 		}
 		setNavbarEntryActive(Utils.NavbarButton.FIFTH)
-		applyBoldTextIfEnabled(binding.root)
-
-		binding.viewProfileButton.setOnClickListener {
-			changeFragmentWithBackStack(ViewProfile())
-		}
-
-		binding.editProfileButton.setOnClickListener {
-			changeFragmentWithBackStack(EditProfile())
-		}
-
-		try {
-			val userData = AuthManager.userInFirestore
-
-			when (userData.user_type) {
-				Utils.UserType.PACIENTE -> setPatientOptions()
-				Utils.UserType.PROFISSIONAL -> setProfessionalOptions()
-				null -> {
-					throw Exception(getString(R.string.user_has_no_type_associated))
-				}
-			}
-
-			binding.apply {
-				userName.text = userData.name
-				userEmail.text = userData.email
-				userPhoneNumber.text = Utils.applyMask(Utils.PHONE_MASK, userData.phone)
-			}
-		}
-		catch (e: Exception) {
-			Log.wtf(User.COLLECTION_NAME, getString(R.string.getuserdata_failure), e)
-			showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
-		}
-
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
+			viewProfileButton.setOnClickListener {
+				changeFragmentWithBackStack(ViewProfile())
+			}
+
+			editProfileButton.setOnClickListener {
+				changeFragmentWithBackStack(EditProfile())
+			}
+
 			settingsButton.setOnClickListener {
 				changeFragmentWithBackStack(Configurations())
 			}
 
+			setUserOptions()
+
 			cleanCacheButton.setOnClickListener {
 				requireContext().clearCache()
-				showSnackbar(getString(R.string.succesfully_cache_deleted), Utils.SnackBarType.SUCCESS,
-					Snackbar.LENGTH_SHORT)
+				showSnackbar(
+					getString(R.string.succesfully_cache_deleted),
+					Utils.SnackBarType.SUCCESS,
+					Snackbar.LENGTH_SHORT
+				)
 			}
 
 			exitAccountButton.setOnClickListener {
 				onExitClicked()
 			}
+
+			try {
+				val userData = AuthManager.userInFirestore
+
+				userName.text = userData.name
+				userEmail.text = userData.email
+				userPhoneNumber.text = Utils.applyMask(Utils.PHONE_MASK, userData.phone)
+			} catch (e: Exception) {
+				Log.wtf(User.COLLECTION_NAME, "getUserData:failure", e)
+				showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
+			}
 		}
 	}
 
-	private fun setPatientOptions() {
-		val options = listOf(
-			MenuOption(R.drawable.ic_reports, R.string.health_information) {
-				HealthInformation()
-			},
-			MenuOption(R.drawable.ic_shield_switch, R.string.medical_permissions_title) {
-				PermissoesMedicas()
-			},
-			MenuOption(R.drawable.ic_reports, R.string.reports_text) {
-				RelatoriosListagem()
-			},
-			MenuOption(R.drawable.ic_exams, R.string.my_exams_text) {
-				Exam()
-			},
-			MenuOption(R.drawable.ic_pill, R.string.my_medicines_text) {
-				MedicamentosListagem()
-			},
-			MenuOption(R.drawable.ic_appointment, R.string.appointments_text) {
-				ListagemConsulta()
-			},
-		)
+	private fun setUserOptions() {
+		binding.apply {
+			binding.apply {
+				healthInformationOption.setOnClickListener {
+					changeFragmentWithBackStack(HealthInformation())
+				}
 
-		for (option in options) {
-			val option = OptionItemView(requireContext()).apply {
-				setIcon(option.drawableResId)
-				setText(option.textResId)
+				medicalPermissionsOption.setOnClickListener {
+					changeFragmentWithBackStack(PermissoesMedicas())
+				}
 
-				setOnClickListener {
-					changeFragmentWithBackStack(option.createFragment())
+				reportsOption.setOnClickListener {
+					changeFragmentWithBackStack(RelatoriosListagem())
+				}
+
+				examsOption.setOnClickListener {
+					changeFragmentWithBackStack(Exam())
+				}
+
+				medicationsOption.setOnClickListener {
+					changeFragmentWithBackStack(MedicamentosListagem())
+				}
+
+				appointmentsOption.setOnClickListener {
+					changeFragmentWithBackStack(ListagemConsulta())
 				}
 			}
-
-			binding.userConfigList.addView(option)
-		}
-
-		applyBoldTextIfEnabled(binding.root)
-	}
-
-	// TODO: incompleto
-	private fun setProfessionalOptions() {
-		// AVISO: DEVE ESTAR NA ORDEM QUE APARECE NO FIGMA
-		val options = listOf(
-			// opção de recursos
-			// opção de exames
-			MenuOption(R.drawable.ic_appointment, R.string.appointments_text) {
-				// TODO: INSTANCIAR TELA DE CONSULTAS
-				Home()
-			},
-			MenuOption(R.drawable.ic_reports, R.string.reports_text) {
-				// TODO: INSTANCIAR TELA DE RELATÓRIOS
-				Home()
-			}
-		)
-
-		for (option in options) {
-			val option = OptionItemView(requireContext()).apply {
-				setIcon(option.drawableResId)
-				setText(option.textResId)
-
-				setOnClickListener {
-					changeFragmentWithBackStack(option.createFragment())
-				}
-			}
-
-			binding.userConfigList.addView(option)
 		}
 	}
 
@@ -165,7 +118,6 @@ class Mais : Fragment() {
 		configBottomSheet { dialogBinding, _ ->
 			dialogBinding.apply {
 				icon.setImageResource(R.drawable.ic_logout)
-				icon.visibility = View.GONE
 				title.text = getString(R.string.exit_account)
 				body.apply {
 					val subtitle = TextView(context).apply {

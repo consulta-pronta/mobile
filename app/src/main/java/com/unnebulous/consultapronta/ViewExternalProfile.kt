@@ -1,9 +1,7 @@
 package com.unnebulous.consultapronta
 
 import android.graphics.Typeface
-import android.graphics.drawable.Drawable
 import android.os.Bundle
-import android.provider.ContactsContract
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -16,8 +14,16 @@ import androidx.lifecycle.lifecycleScope
 import androidx.transition.TransitionManager
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.unnebulous.consultapronta.database.DatabaseManager
+import com.unnebulous.consultapronta.database.Professional
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentViewExternalProfileBinding
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.getEnum
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import com.unnebulous.consultapronta.views.OptionItemView
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -43,7 +49,11 @@ class ViewExternalProfile : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentViewExternalProfileBinding.inflate(inflater, container, false)
+		_binding = FragmentViewExternalProfileBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
@@ -56,58 +66,57 @@ class ViewExternalProfile : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
+			lifecycleScope.launch {
+				try {
+					val user = DatabaseManager
+						.db
+						.collection(User.COLLECTION_NAME)
+						.document(userId)
+						.get()
+						.await()
 
-		configUserType(Utils.UserType.PROFISSIONAL)
+					val userType = user.getEnum<Utils.UserType>(User.Fields.USER_TYPE)
+						?: throw FirebaseAuthInvalidCredentialsException("Invalid user", "User not have an valid user_type value")
 
-		lifecycleScope.launch {
-			try {
-				val user = DatabaseManager
-					.db
-					.collection(User.COLLECTION_NAME)
-					.document(userId)
-					.get()
-					.await()
 
-				val userType = user.getEnum<Utils.UserType>("user_type")
-					?: throw FirebaseAuthInvalidCredentialsException("Invalid user", "User not have an valid user_type value")
+					// TODO: formas de contato: opção de ligar, SMS e mandar email e listagem das formas
+					if (userType == Utils.UserType.PROFISSIONAL) {
+						userName.text = user[User.Fields.NAME].toString()
+						userEmail.text = user[User.Fields.EMAIL].toString()
+						userPhoneNumber.text = Utils.applyMask(Utils.PHONE_MASK, user[User.Fields.PHONE].toString())
 
-				configUserType(userType)
-
-				// TODO: formas de contato: opção de ligar, SMS e mandar email e listagem das formas
-				// TODO: lógica para a tela de prontuário, caso tenha
-				if (userType == Utils.UserType.PROFISSIONAL) {
-					binding.apply {
-						userName.text = user["name"].toString()
-						userEmail.setText(user["email"].toString())
-						userPhoneNumber.setText(Utils.applyMask(Utils.PHONE_MASK, user["phone"].toString()))
-
-						gotoUserSpecificScreenButton.setOnClickListener {
-							changeFragmentWithBackStack(ListagemConsulta())
-						}
+						addExternalData(
+							getString(R.string.crm_profile),
+							getString(
+								R.string.crm_display,
+								user["professional_data.crm"].toString(),
+								user["professional_data.uf"].toString()
+							)
+						)
+						addExternalData(getString(R.string.operation_area_profile), user[Professional.Fields.OPERATION_AREA].toString())
+						addExternalData(getString(R.string.speciality_profile), user[Professional.Fields.SPECIALITY].toString())
+					} else {
+						showSnackbar(getString(R.string.easter_fetching_patient), Utils.SnackBarType.DANGER)
+						popBackStack()
 					}
-					addExternalData(getString(R.string.crm_profile), "CRM ${user["professional_data.crm"].toString()}/${user["professional_data.uf"].toString()}")
-					addExternalData(getString(R.string.operation_area_profile), user["professional_data.operation_area"].toString())
-					addExternalData(getString(R.string.speciality_profile), user["professional_data.speciality"].toString())
-				} else {
-					showSnackbar(getString(R.string.easter_fetching_patient))
-					popBackStack()
+				} catch (e: Exception) {
+					Log.wtf(User.COLLECTION_NAME, "getExternalUser:failure", e)
+					showSnackbar(getString(R.string.error_not_fetching_external_user), Utils.SnackBarType.DANGER)
 				}
-			} catch (e: Exception) {
-				Log.wtf("ErroPronto", getString(R.string.getexternaluser_failure), e)
-				showSnackbar(getString(R.string.error_not_fetching_external_user), Utils.SnackBarType.DANGER)
 			}
-		}
 
-		binding.minimizeExternalUserDataLayoutButton.setOnClickListener {
-			minimizeExternalUserDataLayout()
+			binding.minimizeExternalUserDataLayoutButton.setOnClickListener {
+				minimizeExternalUserDataLayout()
+			}
 		}
 	}
 
 	private fun addContactForm(drawableResId: Int, name: String, onClickListener: View.OnClickListener) {
 		val option = OptionItemView(requireContext()).apply {
-			setText(name)
-			setIcon(drawableResId)
+			text = name
+			icon = drawableResId
 
 			setOnClickListener(onClickListener)
 		}
@@ -151,14 +160,6 @@ class ViewExternalProfile : Fragment() {
 		binding.externalUserDataCard.addView(row)
 	}
 
-	private fun addExternalData(custom: () -> MutableList<View>) {
-		val views = custom()
-
-		for (view: View in views) {
-			binding.externalUserDataCard.addView(view)
-		}
-	}
-
 	private fun minimizeExternalUserDataLayout() {
 		isExternalDataMinimized = !isExternalDataMinimized
 
@@ -170,25 +171,6 @@ class ViewExternalProfile : Fragment() {
 			.rotation(if (isExternalDataMinimized) 270f else 90f)
 			.setDuration(250)
 			.start()
-	}
-
-	private fun configUserType(userType: Utils.UserType) {
-		var title: String
-		var specificScreenTitle: String
-
-		when (userType) {
-			Utils.UserType.PACIENTE -> {
-				title = getString(R.string.health_information)
-				specificScreenTitle = getString(R.string.reports_text)
-			}
-			Utils.UserType.PROFISSIONAL -> {
-				title = getString(R.string.professional_data)
-				specificScreenTitle = getString(R.string.appointments_text)
-			}
-		}
-
-		binding.externalUserDataTitle.text = title
-		binding.gotoUserSpecificScreenButton.text = specificScreenTitle
 	}
 
 	override fun onDestroyView() {

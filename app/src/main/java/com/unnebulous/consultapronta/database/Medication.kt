@@ -3,29 +3,36 @@ package com.unnebulous.consultapronta.database
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
-import com.unnebulous.consultapronta.Utils
-import com.unnebulous.consultapronta.getEnum
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.getEnum
 
 data class Medication(
 	override val id: String = "",
 	val name: String = "",
-
 	val route: Utils.MedicationRoute? = null,
 	val dose_value: Double = 0.0,
 	val dose_unit: Utils.MedicationDoseUnit? = null,
 	val frequency_value: Double = 0.0,
 	val frequency_unit: Utils.MedicationFrequencyUnit? = null,
 	val duration_days: Int = 0,
-
 	val custom_instructions: String = "",
 	val notes: String = "",
-
-	// criar data de comeco
 	val taken_dates: Map<String, Boolean> = emptyMap(),
 	val registered_in: Timestamp? = null,
 ): BaseDocument {
-	val dose get() = dose_value to dose_unit
-	val frequency get() = frequency_value to frequency_unit
+	object Fields {
+		const val NAME = "name"
+		const val ROUTE = "route"
+		const val DOSE_VALUE = "dose_value"
+		const val DOSE_UNIT = "dose_unit"
+		const val FREQUENCY_VALUE = "frequency_value"
+		const val FREQUENCY_UNIT = "frequency_unit"
+		const val DURATION_DAYS = "duration_days"
+		const val CUSTOM_INSTRUCTIONS = "custom_instructions"
+		const val NOTES = "notes"
+		const val TAKEN_DATES = "taken_dates"
+		const val REGISTERED_IN = "registered_in"
+	}
 
 	fun wasTakenOn(date: String) = taken_dates[date]?: false
 
@@ -36,46 +43,42 @@ data class Medication(
 		@Suppress("UNCHECKED_CAST")
 		fun fromDocument(doc: DocumentSnapshot) = Medication(
 			id = doc.id,
-			name = doc["name"].toString(),
+			name = doc[Fields.NAME].toString(),
 
-			route = doc.getEnum<Utils.MedicationRoute>("route"),
-			dose_value = doc["dose_value"].toString().toDouble(),
-			dose_unit = doc.getEnum<Utils.MedicationDoseUnit>("dose_unit"),
-			frequency_value = doc["frequency_value"].toString().toDouble(),
-			frequency_unit = doc.getEnum<Utils.MedicationFrequencyUnit>("frequency_unit"),
-			duration_days = doc["duration_days"].toString().toInt(),
+			route = doc.getEnum<Utils.MedicationRoute>(Fields.ROUTE),
+			dose_value = doc[Fields.DOSE_VALUE].toString().toDouble(),
+			dose_unit = doc.getEnum<Utils.MedicationDoseUnit>(Fields.DOSE_UNIT),
+			frequency_value = doc[Fields.FREQUENCY_VALUE].toString().toDouble(),
+			frequency_unit = doc.getEnum<Utils.MedicationFrequencyUnit>(Fields.FREQUENCY_UNIT),
+			duration_days = doc[Fields.DURATION_DAYS].toString().toInt(),
 
-			custom_instructions = doc["custom_instructions"].toString(),
-			notes = doc["notes"].toString(),
+			custom_instructions = doc[Fields.CUSTOM_INSTRUCTIONS].toString(),
+			notes = doc[Fields.NOTES].toString(),
 
-			taken_dates = (doc["taken_dates"] as? Map<String, Boolean>)?: emptyMap(),
-			registered_in = doc.getTimestamp("registered_in"),
+			taken_dates = (doc[Fields.TAKEN_DATES] as? Map<String, Boolean>)?: emptyMap(),
+			registered_in = doc.getTimestamp(Fields.REGISTERED_IN),
 		)
 
 		data class FormData(
 			val name: String,
-
 			val route: Utils.MedicationRoute,
 			val dose: Pair<Double, Utils.MedicationDoseUnit>,
 			val frequency: Pair<Double, Utils.MedicationFrequencyUnit>,
 			val duration_days: Int,
-
 			val custom_instructions: String,
 			val notes: String,
 		) {
 			fun toMap() = mapOf(
-				"name" to name,
-
-				"route" to route.toString().lowercase(),
-				"dose_value" to dose.first,
-				"dose_unit" to dose.second.toString().lowercase(),
-				"frequency_value" to frequency.first,
-				"frequency_unit" to frequency.second.toString().lowercase(),
-				"duration_days" to duration_days,
-
-				"custom_instructions" to custom_instructions,
-				"notes" to notes,
-				"registered_in" to FieldValue.serverTimestamp(),
+				Fields.NAME to name,
+				Fields.ROUTE to route.toString().lowercase(),
+				Fields.DOSE_VALUE to dose.first,
+				Fields.DOSE_UNIT to dose.second.toString().lowercase(),
+				Fields.FREQUENCY_VALUE to frequency.first,
+				Fields.FREQUENCY_UNIT to frequency.second.toString().lowercase(),
+				Fields.DURATION_DAYS to duration_days,
+				Fields.CUSTOM_INSTRUCTIONS to custom_instructions,
+				Fields.NOTES to notes,
+				Fields.REGISTERED_IN to FieldValue.serverTimestamp(),
 			)
 		}
 	}

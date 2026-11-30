@@ -1,38 +1,23 @@
 package com.unnebulous.consultapronta
 
-import android.content.Intent
-import android.content.res.ColorStateList
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
-import android.util.Log
 import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import br.com.colman.simplecpfvalidator.isCpf
-import com.google.android.gms.tasks.Task
-import com.google.android.material.textfield.MaterialAutoCompleteTextView
-import com.google.firebase.Timestamp
-import com.google.firebase.auth.AuthResult
-import com.unnebulous.consultapronta.database.AuthManager
-import com.unnebulous.consultapronta.database.DatabaseManager
-import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentCadastroBinding
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
+import com.unnebulous.consultapronta.utils.UserTemp
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.setupSelect
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Date
 import kotlin.properties.Delegates
 
 class Cadastro : Fragment() {
@@ -69,7 +54,6 @@ class Cadastro : Fragment() {
 	var email = ""
 	var phoneNumber = ""
 	var password = ""
-	var confirmPassword = ""
 	var isPasswordValid = false
 	var isPasswordCorrect = false
 	var name = ""
@@ -91,104 +75,109 @@ class Cadastro : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentCadastroBinding.inflate(layoutInflater, container, false)
+		_binding = FragmentCadastroBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
+		binding.apply {
+			userTypeSwitch.option = Utils.UserType.PACIENTE
 
-		binding.userTypeSwitch.option = Utils.UserType.PACIENTE
+			configSelects()
 
-		configSelects()
-
-		binding.header.setGoBackButtonOnClickListener {
-			popBackStack()
-		}
-
-		binding.userTypeSwitch.setOnClickListener {
-			userType = binding.userTypeSwitch.switch()
-
-			if (userType == Utils.UserType.PACIENTE) {
-				binding.apply {
-					professionalCrmInputs.visibility = View.GONE
-					specialityInput.visibility = View.GONE
-					operationAreaInput.visibility = View.GONE
-
-					patientDataInputs.visibility = View.VISIBLE
-					bloodtypeInputlayout.visibility = View.VISIBLE
-				}
-			} else {
-				binding.apply {
-					professionalCrmInputs.visibility = View.VISIBLE
-					specialityInput.visibility = View.VISIBLE
-					operationAreaInput.visibility = View.VISIBLE
-
-					patientDataInputs.visibility = View.GONE
-					bloodtypeInputlayout.visibility = View.GONE
-				}
+			header.setGoBackButtonOnClickListener {
+				popBackStack()
 			}
-		}
 
-		binding.signInButton.setOnClickListener {
-			changeFragmentWithBackStack(Login())
-		}
+			userTypeSwitch.setOnClickListener {
+				userType = userTypeSwitch.switch()
 
-		binding.nextButton.setOnClickListener {
-			if (part == 3) {
-				if (verifyInputs()) {
-					val userData = mutableMapOf<String, Any>().apply {
-						if (userType == Utils.UserType.PACIENTE) {
-							this["weight"] = weight!!
-							this["height"] = height!!
-							this["blood_type"] = bloodType
-						} else {
-							this["crm"] = crm
-							this["operation_area"] = operationArea
-							this["speciality"] = speciality
-							this["uf"] = uf
-						}
+				if (userType == Utils.UserType.PACIENTE) {
+					binding.apply {
+						professionalCrmInputs.visibility = View.GONE
+						specialityInput.visibility = View.GONE
+						operationAreaInput.visibility = View.GONE
+
+						patientDataInputs.visibility = View.VISIBLE
+						bloodtypeInputlayout.visibility = View.VISIBLE
 					}
+				} else {
+					binding.apply {
+						professionalCrmInputs.visibility = View.VISIBLE
+						specialityInput.visibility = View.VISIBLE
+						operationAreaInput.visibility = View.VISIBLE
 
-					(activity as AuthActivity).userTemp = UserTemp(
-						name = name,
-						email = email,
-						phone = phoneNumber,
-						password = password,
-						cpf = cpf,
-						address = address,
-						biological_sex = biologicalSex,
-						gender = genderIdentity,
-						user_type = userType,
-						birth_date = birthDate?.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"))!!,
-						user_data = userData
-					)
-
-					changeFragmentWithBackStack(CadastroFormaContato())
-					part = 1
+						patientDataInputs.visibility = View.GONE
+						bloodtypeInputlayout.visibility = View.GONE
+					}
 				}
-			} else if (verifyInputs()) {
-				part++
 			}
-		}
 
-		binding.previousButton.setOnClickListener {
-			part--
-		}
-
-		binding.birthDateInput.setOnClickListener {
-			Utils.showDatePicker(this, defaultDate = birthDate ?: LocalDate.now()) { date ->
-				birthDate = date
-
-				binding.birthDateInput.text = date.format(dateFormatter)
-				binding.birthDateInput.setTextColor(ContextCompat.getColor(requireContext(), R.color.textLight))
+			signInButton.setOnClickListener {
+				changeFragmentWithBackStack(Login())
 			}
+
+			nextButton.setOnClickListener {
+				if (part == 3) {
+					if (verifyInputs()) {
+						val userData = mutableMapOf<String, Any>().apply {
+							if (userType == Utils.UserType.PACIENTE) {
+								this["weight"] = weight!!
+								this["height"] = height!!
+								this["blood_type"] = bloodType
+							} else {
+								this["crm"] = crm
+								this["operation_area"] = operationArea
+								this["speciality"] = speciality
+								this["uf"] = uf
+							}
+						}
+
+						(activity as AuthActivity).userTemp = UserTemp(
+							name = name,
+							email = email,
+							phone = phoneNumber,
+							password = password,
+							cpf = cpf,
+							address = address,
+							biological_sex = biologicalSex,
+							gender = genderIdentity,
+							user_type = userType,
+							birth_date = birthDate?.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"))!!,
+							user_data = userData
+						)
+
+						changeFragmentWithBackStack(CadastroFormaContato())
+						part = 1
+					}
+				} else if (verifyInputs()) {
+					part++
+				}
+			}
+
+			previousButton.setOnClickListener {
+				part--
+			}
+
+			birthDateInput.setOnClickListener {
+				Utils.showDatePicker(this@Cadastro, defaultDate = birthDate ?: LocalDate.now()) { date ->
+					birthDate = date
+
+					binding.birthDateInput.text = date.format(dateFormatter)
+					binding.birthDateInput.setTextColor(ContextCompat.getColor(requireContext(), R.color.textLight))
+				}
+			}
+
+			configPasswordInputs()
+
+			cpfInput.addTextChangedListener(Utils.buildCpfMask())
+			phoneNumberInput.addTextChangedListener(Utils.buildPhoneMask())
 		}
-
-		configPasswordInputs()
-
-		binding.cpfInput.addTextChangedListener(Utils.buildCpfMask())
-		binding.phoneNumberInput.addTextChangedListener(Utils.buildPhoneMask())
 	}
 
 	private fun verifyInputs(): Boolean {
@@ -282,11 +271,6 @@ class Cadastro : Fragment() {
 		return isValid
 	}
 
-	override fun onDestroyView() {
-		super.onDestroyView()
-		_binding = null
-	}
-
 	private fun configPasswordInputs() {
 		binding.apply {
 			Utils.configPasswordValidation(
@@ -306,25 +290,34 @@ class Cadastro : Fragment() {
 	}
 
 	private fun configSelects() {
-		val ufs = Utils.UF.entries.map { it.name }.toTypedArray()
-		setupSelect(binding.crmUfInput, ufs)
+		binding.apply {
+			val ufs = Utils.UF.entries.map { it.name }.toTypedArray()
+			setupSelect(crmUfInput, ufs)
 
-		val bloodTypes = Utils.BLOODTYPE.entries.map { it.display }.toTypedArray()
-		setupSelect(binding.bloodtypeInput, bloodTypes)
+			val bloodTypes = Utils.BLOODTYPE.entries.map { it.display }.toTypedArray()
+			setupSelect(bloodtypeInput, bloodTypes)
 
-		val biologicalSexes = resources.getStringArray(R.array.biologicalSexes)
+			val biologicalSexes = resources.getStringArray(R.array.biologicalSexes)
 
-		setupSelect(binding.biologicalSexInput, biologicalSexes)
+			setupSelect(biologicalSexInput, biologicalSexes)
 
-		val genderIdentityArray = resources.getStringArray(R.array.genderIdentityArray)
-		setupSelect(binding.genderIdentityInput, genderIdentityArray)
+			val genderIdentityArray = resources.getStringArray(R.array.genderIdentityArray)
+			setupSelect(genderIdentityInput, genderIdentityArray)
+		}
 	}
 
 	override fun onResume() {
 		super.onResume()
-		birthDate?.let {
-			binding.birthDateInput.text = it.format(dateFormatter)
-			binding.birthDateInput.setTextColor(ContextCompat.getColor(requireContext(), R.color.textLight))
+		birthDate?.let { date ->
+			binding.apply {
+				birthDateInput.text = date.format(dateFormatter)
+				birthDateInput.setTextColor(ContextCompat.getColor(requireContext(), R.color.textLight))
+			}
 		}
+	}
+
+	override fun onDestroyView() {
+		super.onDestroyView()
+		_binding = null
 	}
 }

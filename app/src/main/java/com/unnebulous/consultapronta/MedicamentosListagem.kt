@@ -9,8 +9,14 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentMedicamentosListagemBinding
-import com.unnebulous.consultapronta.recyclerview.SpacingItemDecoration
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicationAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -24,7 +30,11 @@ class MedicamentosListagem : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentMedicamentosListagemBinding.inflate(inflater, container, false)
+		_binding = FragmentMedicamentosListagemBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
@@ -38,35 +48,38 @@ class MedicamentosListagem : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
+		binding.apply {
+			applyBoldTextIfEnabled(root)
 
-		val adapter = MedicationAdapter()
-		binding.recyclerview.apply {
-			this.adapter = adapter
-			this.addItemDecoration(recyclerviewSpacing)
-		}
-
-		adapter.submitList(
-			listOf(
-				Medication(),
-				Medication(),
-				Medication()
-			)
-		)
-
-		lifecycleScope.launch {
-			try {
-				val docs = Medication.collection.get().await()
-
-				adapter.submitList(docs.map { Medication.fromDocument(it) })
-				Log.i(Medication.COLLECTION_NAME, getString(R.string.getmedications_success))
-			} catch (e: Exception) {
-				Log.e(Medication.COLLECTION_NAME, getString(R.string.getmedications_failure), e)
+			val adapter = MedicationAdapter().apply {
+				submitList(
+					listOf(
+						Medication(),
+						Medication(),
+						Medication()
+					)
+				)
 			}
-		}
 
-		binding.addNewMedication.setOnClickListener {
-			changeFragmentWithBackStack(AdicionarMedicamento())
+			recyclerview.apply {
+				this.adapter = adapter
+				this.addItemDecoration(recyclerviewSpacing)
+			}
+
+			lifecycleScope.launch {
+				try {
+					val docs = Medication.collection.get().await()
+
+					adapter.submitList(docs.map { Medication.fromDocument(it) })
+					Log.i(Medication.COLLECTION_NAME, "getMedications:success")
+				} catch (e: Exception) {
+					Log.e(Medication.COLLECTION_NAME, "getMedications:failure", e)
+				}
+			}
+
+			addNewMedication.setOnClickListener {
+				changeFragmentWithBackStack(AdicionarMedicamento())
+			}
 		}
 	}
 

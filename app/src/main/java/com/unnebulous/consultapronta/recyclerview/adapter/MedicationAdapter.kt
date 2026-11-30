@@ -14,20 +14,22 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.Timestamp
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.Utils
+import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.CardMedicationBinding
-import com.unnebulous.consultapronta.toISODate
+import com.unnebulous.consultapronta.utils.extensions.toISODate
 import kotlinx.coroutines.launch
 
-class MedicationAdapter: ListAdapter<Medication, MedicationAdapter.MedicationViewHolder>(MedicationComparator()) {
+class   MedicationAdapter: ListAdapter<
+	Medication,
+	MedicationAdapter.MedicationViewHolder
+>(MedicationComparator()) {
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MedicationViewHolder {
 		val binding = CardMedicationBinding.inflate(
 			LayoutInflater.from(parent.context),
 			parent,
 			false
 		)
-
 		return MedicationViewHolder(binding)
 	}
 
@@ -37,7 +39,6 @@ class MedicationAdapter: ListAdapter<Medication, MedicationAdapter.MedicationVie
 
 	class MedicationComparator : DiffUtil.ItemCallback<Medication>() {
 		override fun areItemsTheSame(old: Medication, new: Medication) = old.id == new.id
-
 		override fun areContentsTheSame(old: Medication, new: Medication) = old == new
 	}
 
@@ -45,23 +46,32 @@ class MedicationAdapter: ListAdapter<Medication, MedicationAdapter.MedicationVie
 		private val binding: CardMedicationBinding
 	): RecyclerView.ViewHolder(binding.root) {
 		fun bind(medication: Medication) {
-			if (medication.id.isBlank()) {
-				binding.root.forEach { view ->
-					if (view is ImageView || view is CheckBox) return@forEach
-
-					view.clipToOutline = true
-					view.foreground = ContextCompat.getDrawable(binding.root.context, R.drawable.skeleton_gradient)
-					view.alpha = Utils.SKELETON_OPACITY
-				}
-				return
-			}
-
 			binding.apply {
+				val context = root.context
+
 				medication.apply {
+					if (medication.id.isBlank()) {
+						root.forEach { view ->
+							if (view is ImageView || view is CheckBox) return@forEach
+
+							view.clipToOutline = true
+							view.foreground = ContextCompat.getDrawable(context, R.drawable.skeleton_gradient)
+							view.alpha = Utils.SKELETON_OPACITY
+						}
+						return
+					} else {
+						root.forEach { view ->
+							if (view is ImageView || view is CheckBox) return@forEach
+
+							view.clipToOutline = false
+							view.foreground = null
+							view.alpha = 1f
+						}
+					}
+
 					if (route == null || frequency_unit == null || dose_unit == null) {
 						return
 					}
-
 					val context = itemView.context
 
 					medicationName.text = name
@@ -83,14 +93,14 @@ class MedicationAdapter: ListAdapter<Medication, MedicationAdapter.MedicationVie
 						route.display.lowercase(),
 					)
 
-					val today = Timestamp.now().toISODate(root.context)
+					val today = Timestamp.now().toISODate(context)
 					checkbox.isChecked = wasTakenOn(today)
 
 					checkbox.setOnCheckedChangeListener { _, bool ->
 						itemView.findViewTreeLifecycleOwner()?.lifecycleScope?.launch {
 							try {
 								Medication.collection.document(id)
-									.update("taken_dates.$today", bool)
+									.update("${Medication.Fields.TAKEN_DATES}.$today", bool)
 
 								Log.i(Medication.COLLECTION_NAME, "setMedicationChecked:success")
 							} catch (e: Exception) {

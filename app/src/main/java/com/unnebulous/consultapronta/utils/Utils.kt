@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.utils
 
 import android.content.Context
 import android.content.res.ColorStateList
@@ -19,17 +19,19 @@ import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
-import org.w3c.dom.Text
+import com.unnebulous.consultapronta.R
+import com.unnebulous.consultapronta.utils.extensions.capitalizeFix
+import com.unnebulous.consultapronta.utils.extensions.toEpochMilli
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.ZoneId
 import java.time.ZoneOffset
-import java.time.ZonedDateTime
 import kotlin.enums.enumEntries
 import kotlin.text.forEach
 
 object Utils {
+	// TODO: move enums to respective classes
+
 	const val CPF_MASK = "###.###.###-##"
 	const val PHONE_MASK = "(##) #####-####"
 	const val SKELETON_OPACITY = 0.6f
@@ -95,7 +97,7 @@ object Utils {
 
 		companion object {
 			fun fromDisplay(value: String) =
-				MedicationDoseUnit.entries.firstOrNull { it.display == value }
+				entries.firstOrNull { it.display == value }
 		}
 	}
 
@@ -117,7 +119,7 @@ object Utils {
 
 		companion object {
 			fun fromDisplay(value: String) =
-				MedicationFrequencyUnit.entries.firstOrNull { it.display == value }
+				entries.firstOrNull { it.display == value }
 		}
 	}
 
@@ -150,11 +152,17 @@ object Utils {
 
 	enum class MedicalAccessStatus { ACTIVE, REVOKED, PENDING }
 
-	fun showDatePicker(fragment: Fragment, isDateValidatorPointBackward: Boolean = true, defaultDate: LocalDate = LocalDate.now(), onDateSelected: (LocalDate) -> Unit) {
+	fun showDatePicker(fragment: Fragment, isDateValidatorPointBackward: Boolean = true, defaultDate: LocalDate? = LocalDate.now(), onDateSelected: (LocalDate) -> Unit) {
+		var defaultDate = defaultDate
+
 		val validator = if (isDateValidatorPointBackward) {
 			DateValidatorPointBackward.now()
 		} else {
 			DateValidatorPointForward.now()
+		}
+
+		if (defaultDate == null) {
+			defaultDate = LocalDate.now()
 		}
 
 		val constraintBuilder = CalendarConstraints.Builder()
@@ -183,11 +191,17 @@ object Utils {
 		datePicker.show(fragment.parentFragmentManager, "date_picker")
 	}
 
-	fun showTimePicker(fragment: Fragment, defaultTime: LocalTime = LocalTime.now(), onTimeSelected: (LocalTime) -> Unit) {
+	fun showTimePicker(fragment: Fragment, defaultTime: LocalTime? = LocalTime.now(), onTimeSelected: (LocalTime) -> Unit) {
+		var defaultTime = defaultTime
+
 		val clockFormat = if (DateFormat.is24HourFormat(fragment.requireContext())) {
 			TimeFormat.CLOCK_24H
 		} else {
 			TimeFormat.CLOCK_12H
+		}
+
+		if (defaultTime == null) {
+			defaultTime = LocalTime.now()
 		}
 
 		val timePicker = MaterialTimePicker.Builder()

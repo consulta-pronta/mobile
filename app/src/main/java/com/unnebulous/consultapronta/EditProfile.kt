@@ -1,6 +1,7 @@
 package com.unnebulous.consultapronta
 
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
@@ -18,10 +19,18 @@ import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentEditProfileBinding
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.setupSelect
+import com.unnebulous.consultapronta.utils.extensions.showSnackbar
+import com.unnebulous.consultapronta.utils.extensions.toEditable
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import kotlin.sequences.forEach
 import kotlin.text.isBlank
 
 class EditProfile : Fragment() {
@@ -83,7 +92,7 @@ class EditProfile : Fragment() {
 			}
 			applyBoldTextIfEnabled(binding.root)
 		} catch (e: Exception) {
-			Log.wtf(User.COLLECTION_NAME, getString(R.string.getuserdata_failure), e)
+			Log.wtf(User.COLLECTION_NAME, "getUserData:failure", e)
 			showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
 		}
 
@@ -109,28 +118,28 @@ class EditProfile : Fragment() {
 					updatedContactForms.forEach { (key, value) ->
 						DatabaseManager
 							.userDocument
-							.update("contact_forms.$key", value)
+							.update("${User.Fields.CONTACT_FORMS}.$key", value)
 					}
 					updatedContactForms.clear()
 
 					removedContactForms.forEach { contactForm ->
 						DatabaseManager
 							.userDocument
-							.update("contact_forms.$contactForm", FieldValue.delete())
+							.update("${User.Fields.CONTACT_FORMS}.$contactForm", FieldValue.delete())
 					}
 					removedContactForms.clear()
 
 					if (oldAddress != null && oldAddress != newAddress) {
 						DatabaseManager
 							.userDocument
-							.update("address", newAddress)
+							.update(User.Fields.ADDRESS, newAddress)
 						oldAddress = newAddress
 					}
 
 					if (oldGenderIdentity != null && oldGenderIdentity != newGenderIdentity) {
 						DatabaseManager
 							.userDocument
-							.update("gender", newGenderIdentity)
+							.update(User.Fields.GENDER, newGenderIdentity)
 						oldGenderIdentity = newGenderIdentity
 					}
 
@@ -141,7 +150,7 @@ class EditProfile : Fragment() {
 					) {
 						DatabaseManager
 							.userDocument
-							.update("birth_date", birthDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
+							.update(User.Fields.BIRTH_DATE, birthDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
 						oldBirthDate = birthDate
 					}
 
@@ -168,21 +177,21 @@ class EditProfile : Fragment() {
 		binding.apply {
 			email?.let {
 				emailOption.apply {
-					setSubtitle(email)
+					subtitle = email
 				}
 				switchEmail.isChecked = true
 			}
 
 			sms?.let {
 				smsOption.apply {
-					setSubtitle(Utils.applyMask(Utils.PHONE_MASK, sms))
+					subtitle = Utils.applyMask(Utils.PHONE_MASK, sms)
 				}
 				switchSms.isChecked = true
 			}
 
 			whatsapp?.let {
 				whatsappOption.apply {
-					setSubtitle(Utils.applyMask(Utils.PHONE_MASK, whatsapp))
+					subtitle = Utils.applyMask(Utils.PHONE_MASK, whatsapp)
 				}
 				switchWhatsapp.isChecked = true
 			}
@@ -190,7 +199,7 @@ class EditProfile : Fragment() {
 			telegram?.let {
 				telegramOption.apply {
 					checked = true
-					setSubtitle(Utils.applyMask(Utils.PHONE_MASK, telegram))
+					subtitle = Utils.applyMask(Utils.PHONE_MASK, telegram)
 				}
 				switchTelegram.isChecked = true
 			}
@@ -215,7 +224,7 @@ class EditProfile : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_EMAIL_ADDRESS)
 						}
 
@@ -252,7 +261,7 @@ class EditProfile : Fragment() {
 									return@forEach
 								}
 
-								binding.emailOption.setSubtitle(text)
+								binding.emailOption.subtitle = text
 								updatedContactForms["email"] = text
 								removedContactForms.remove("email")
 							}
@@ -272,7 +281,7 @@ class EditProfile : Fragment() {
 					}
 				}
 			} else {
-				binding.emailOption.setSubtitle("")
+				binding.emailOption.subtitle = ""
 				updatedContactForms.remove("email")
 				removedContactForms.add("email")
 			}
@@ -292,7 +301,7 @@ class EditProfile : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -326,7 +335,7 @@ class EditProfile : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.smsOption.setSubtitle(text)
+								binding.smsOption.subtitle = text
 								updatedContactForms["sms"] = unmaskedText
 								removedContactForms.remove("sms")
 							}
@@ -346,7 +355,7 @@ class EditProfile : Fragment() {
 					}
 				}
 			} else {
-				binding.smsOption.setSubtitle("")
+				binding.smsOption.subtitle = ""
 				updatedContactForms.remove("sms")
 				removedContactForms.add("sms")
 			}
@@ -366,7 +375,7 @@ class EditProfile : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -400,7 +409,7 @@ class EditProfile : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.whatsappOption.setSubtitle(text)
+								binding.whatsappOption.subtitle = text
 								updatedContactForms["whatsapp"] = unmaskedText
 								removedContactForms.remove("whatsapp")
 							}
@@ -420,7 +429,7 @@ class EditProfile : Fragment() {
 					}
 				}
 			} else {
-				binding.whatsappOption.setSubtitle("")
+				binding.whatsappOption.subtitle = ""
 				updatedContactForms.remove("whatsapp")
 				removedContactForms.add("whatsapp")
 			}
@@ -440,7 +449,7 @@ class EditProfile : Fragment() {
 							ViewGroup.LayoutParams.WRAP_CONTENT
 						)
 
-						if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+						if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 							setAutofillHints(View.AUTOFILL_HINT_PHONE)
 						}
 
@@ -474,7 +483,7 @@ class EditProfile : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								binding.telegramOption.setSubtitle(text)
+								binding.telegramOption.subtitle = text
 								updatedContactForms["telegram"] = unmaskedText
 								removedContactForms.remove("telegram")
 							}
@@ -494,7 +503,7 @@ class EditProfile : Fragment() {
 					}
 				}
 			} else {
-				binding.telegramOption.setSubtitle("")
+				binding.telegramOption.subtitle = ""
 				updatedContactForms.remove("telegram")
 				removedContactForms.add("telegram")
 			}

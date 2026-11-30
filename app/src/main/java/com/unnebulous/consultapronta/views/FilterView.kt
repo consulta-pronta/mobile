@@ -22,16 +22,14 @@ class FilterView @JvmOverloads constructor(
 
 	lateinit var onFilterSelected: (text: String) -> Unit
 
-	private val binding: FilterViewBinding
+	private val binding: FilterViewBinding = FilterViewBinding.inflate(
+		LayoutInflater.from(context),
+		this,
+		true
+	)
 	private var isMinimized = false
 
 	init {
-		binding = FilterViewBinding.inflate(
-			LayoutInflater.from(context),
-			this,
-			true
-		)
-
 		attrs?.let {
 			context.withStyledAttributes(attrs, R.styleable.FilterView) {
 				val isOrderBy = getBoolean(R.styleable.FilterView_isOrderByFilter, false)
@@ -95,7 +93,6 @@ class FilterView @JvmOverloads constructor(
 	fun getSelectedFilterText(): String? {
 		val checkedId = binding.filterList.checkedButtonId
 		if (checkedId != NO_ID) {
-			// sim, findViewById. Não achei outra opção
 			return binding.filterList.findViewById<MaterialButton>(checkedId).text.toString()
 		}
 		return null

@@ -1,5 +1,6 @@
 package com.unnebulous.consultapronta
 
+import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.InputType
@@ -7,20 +8,27 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
-import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.forEach
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FieldValue
 import com.unnebulous.consultapronta.database.DatabaseManager
+import com.unnebulous.consultapronta.database.Patient
 import com.unnebulous.consultapronta.databinding.FragmentHealthInformationBinding
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.setupSelect
+import com.unnebulous.consultapronta.utils.extensions.toEditable
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
+@SuppressLint("UseCompatTextViewDrawableApis")
 class HealthInformation : Fragment() {
 	private var _binding: FragmentHealthInformationBinding? = null
 	private val binding get() = _binding!!
@@ -50,18 +58,11 @@ class HealthInformation : Fragment() {
 			}
 		}
 		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
-
 		binding.apply {
+			applyBoldTextIfEnabled(root)
+
 			val bloodTypes = Utils.BLOODTYPE.entries.map { it.display }.toTypedArray()
-			bloodtypeInput.apply {
-				setAdapter(ArrayAdapter(requireContext(), R.layout.item_spinner, bloodTypes).apply {
-					setDropDownViewResource(R.layout.item_spinner)
-				})
-				setOnClickListener {
-					showDropDown()
-				}
-			}
+			setupSelect(bloodtypeInput, bloodTypes)
 
 			allergiesList.apply {
 				onAddClick = {
@@ -71,7 +72,7 @@ class HealthInformation : Fragment() {
 				onDeleteClick = { (key, value) ->
 					DatabaseManager
 						.userDocument
-						.update("patient_data.allergies", FieldValue.arrayRemove(value))
+						.update(Patient.Fields.ALLERGIES, FieldValue.arrayRemove(value))
 					removeItem(key)
 				}
 			}
@@ -85,7 +86,7 @@ class HealthInformation : Fragment() {
 					lifecycleScope.launch {
 						DatabaseManager
 							.userDocument
-							.update("patient_data.family_history.$key", FieldValue.delete())
+							.update("${Patient.Fields.FAMILY_HISTORY}.$key", FieldValue.delete())
 						removeItem(key)
 					}
 				}
@@ -105,7 +106,6 @@ class HealthInformation : Fragment() {
 				heightInput.text = user["patient_data.height"].toString().toEditable()
 
 				val allergiesData = user.get("patient_data.allergies")
-
 				if (allergiesData != null) {
 					val allergies = allergiesData as List<String>
 
@@ -115,7 +115,6 @@ class HealthInformation : Fragment() {
 				}
 
 				val familyHistoryData = user.get("patient_data.family_history")
-
 				if (familyHistoryData != null) {
 					familyHistoryList.setFullMap(familyHistoryData as Map<String, String>)
 				}
@@ -168,7 +167,7 @@ class HealthInformation : Fragment() {
 
 						DatabaseManager
 							.userDocument
-							.update("patient_data.allergies", FieldValue.arrayUnion(name))
+							.update(Patient.Fields.ALLERGIES, FieldValue.arrayUnion(name))
 
 						binding.allergiesList.addItem("${-allergiesKeyValue++}" to name)
 						dialog.dismiss()
@@ -258,7 +257,7 @@ class HealthInformation : Fragment() {
 
 						DatabaseManager
 							.userDocument
-							.update("patient_data.family_history.$relative", relativeProblem)
+							.update("${Patient.Fields.FAMILY_HISTORY}.$relative", relativeProblem)
 
 						binding.familyHistoryList.addItem(relative to relativeProblem)
 						dialog.dismiss()

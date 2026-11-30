@@ -2,7 +2,7 @@ package com.unnebulous.consultapronta.database
 
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
-import com.unnebulous.consultapronta.getEnum
+import com.unnebulous.consultapronta.utils.extensions.getEnum
 
 data class Consultation(
 	override val id: String = "",
@@ -14,17 +14,15 @@ data class Consultation(
 	val hospital: String = "",
 	val status: ConsultationStatus = ConsultationStatus.SOLICITADO_PACIENTE
 ): BaseDocument {
-
-	fun toFormData() = FormData(
-		professional_id = professional_id,
-		patient_id = patient_id,
-		motivation = motivation,
-		details = details,
-		date_time = date_time,
-		hospital = hospital,
-		status = status
-	)
-
+	object Fields {
+		const val PROFESSIONAL_ID = "professional_id"
+		const val PATIENT_ID = "patient_id"
+		const val MOTIVATION = "motivation"
+		const val DETAILS = "details"
+		const val DATE_TIME = "date_time"
+		const val HOSPITAL = "hospital"
+		const val STATUS = "status"
+	}
 	companion object {
 		const val COLLECTION_NAME = "consultation"
 		val collection get() = DatabaseManager.userCollection(COLLECTION_NAME)
@@ -35,13 +33,13 @@ data class Consultation(
 
 		fun fromDocument(doc: DocumentSnapshot) = Consultation(
 			id = doc.id,
-			professional_id = doc["professional_id"].toString(),
-			patient_id = doc["patient_id"].toString(),
-			motivation = doc["motivation"].toString(),
-			details = doc["details"].toString(),
-			date_time = doc.getTimestamp("date_time"),
-			hospital = doc["hospital"].toString(),
-			status = doc.getEnum<ConsultationStatus>("status")!!
+			professional_id = doc[Fields.PROFESSIONAL_ID].toString(),
+			patient_id = doc[Fields.PATIENT_ID].toString(),
+			motivation = doc[Fields.MOTIVATION].toString(),
+			details = doc[Fields.DETAILS].toString(),
+			date_time = doc.getTimestamp(Fields.DATE_TIME),
+			hospital = doc[Fields.HOSPITAL].toString(),
+			status = doc.getEnum<ConsultationStatus>(Fields.STATUS)!!
 		)
 
 		data class FormData(
@@ -54,13 +52,13 @@ data class Consultation(
 			val status: ConsultationStatus
 		) {
 			fun toMap(): Map<String, Any?> = mapOf(
-				"professional_id" to professional_id,
-				"patient_id" to patient_id,
-				"motivation" to motivation,
-				"details" to details,
-				"date_time" to date_time,
-				"hospital" to hospital,
-				"status" to status.toString().lowercase()
+				Fields.PROFESSIONAL_ID to professional_id,
+				Fields.PATIENT_ID to patient_id,
+				Fields.MOTIVATION to motivation,
+				Fields.DETAILS to details,
+				Fields.DATE_TIME to date_time,
+				Fields.HOSPITAL to hospital,
+				Fields.STATUS to status.toString().lowercase()
 			)
 		}
 	}
