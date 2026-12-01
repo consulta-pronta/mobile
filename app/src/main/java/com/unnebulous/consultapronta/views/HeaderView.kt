@@ -7,9 +7,9 @@ import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.Utils
-import com.unnebulous.consultapronta.databinding.HeaderAltViewBinding
-import com.unnebulous.consultapronta.databinding.HeaderViewBinding
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.databinding.ViewHeaderAltBinding
+import com.unnebulous.consultapronta.databinding.ViewHeaderBinding
 
 class HeaderView @JvmOverloads constructor(
 	context: Context,
@@ -17,8 +17,8 @@ class HeaderView @JvmOverloads constructor(
 	defStyleAttr: Int = 0
 ) : ConstraintLayout(context, attrs, defStyleAttr) {
 
-	private var _binding: HeaderViewBinding? = null
-	private var _bindingAlt: HeaderAltViewBinding? = null
+	private var _binding: ViewHeaderBinding? = null
+	private var _bindingAlt: ViewHeaderAltBinding? = null
 
 	private val binding get() = _binding!!
 	private val bindingAlt get() = _bindingAlt!!
@@ -89,7 +89,7 @@ class HeaderView @JvmOverloads constructor(
 
 		when (headerType) {
 			Utils.HeaderType.COMPACT -> {
-				_binding = HeaderViewBinding.inflate(
+				_binding = ViewHeaderBinding.inflate(
 					LayoutInflater.from(context),
 					this,
 					true
@@ -98,7 +98,7 @@ class HeaderView @JvmOverloads constructor(
 			}
 
 			Utils.HeaderType.TITLED -> {
-				_bindingAlt = HeaderAltViewBinding.inflate(
+				_bindingAlt = ViewHeaderAltBinding.inflate(
 					LayoutInflater.from(context),
 					this,
 					true

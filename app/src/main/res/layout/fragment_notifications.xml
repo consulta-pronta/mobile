@@ -2,11 +2,13 @@
 <ScrollView
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
 
     android:layout_width="match_parent"
     android:layout_height="match_parent"
 	android:fillViewport="true"
-    >
+
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
@@ -25,8 +27,7 @@
 			app:iconGravity="start"
 			app:iconTint="@color/primaryLight"
 			app:layout_constraintTop_toTopOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent" />
 
 		<Button
 			android:id="@+id/delete_all"
@@ -41,8 +42,7 @@
 			app:iconGravity="start"
 			app:iconTint="@color/primaryLight"
 			app:layout_constraintTop_toTopOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			/>
+			app:layout_constraintEnd_toEndOf="parent"/>
 
 		<LinearLayout
 			android:id="@+id/empty_state_container"
@@ -59,13 +59,12 @@
 			app:layout_constraintTop_toBottomOf="@id/delete_all"
 			app:layout_constraintBottom_toBottomOf="parent"
 
-			>
-
+			tools:ignore="UseCompoundDrawables">
 			<ImageView
 				android:layout_width="120dp"
 				android:layout_height="120dp"
 				android:src="@drawable/ic_check"
-				android:contentDescription="@null"
+				android:importantForAccessibility="no"
 
 				app:tint="@color/primaryLight" />
 
@@ -75,7 +74,6 @@
 				android:layout_marginTop="16dp"
 				android:text="@string/no_notifications"
 				android:textColor="@color/textLight" />
-
 		</LinearLayout>
 
 		<androidx.recyclerview.widget.RecyclerView
@@ -88,9 +86,8 @@
 			app:layout_constraintTop_toBottomOf="@id/empty_state_container"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-			/>
 
-
+			tools:listitem="@layout/card_notifications"
+			tools:itemCount="2"/>
 	</androidx.constraintlayout.widget.ConstraintLayout>
-
 </ScrollView>

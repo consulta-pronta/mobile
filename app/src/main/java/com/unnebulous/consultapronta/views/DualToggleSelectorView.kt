@@ -18,7 +18,11 @@ class DualToggleSelectorView @JvmOverloads constructor(
 	defStyleAttr: Int = 0
 ) : ConstraintLayout(context, attrs, defStyleAttr) {
 
-	private val binding: ViewDualToggleSelectorBinding
+	private val binding: ViewDualToggleSelectorBinding = ViewDualToggleSelectorBinding.inflate(
+		LayoutInflater.from(context),
+		this,
+		true
+	)
 
 	var optionSelected: Int = 0
 	private var enumConstants: Array<out Enum<*>>? = null
@@ -32,12 +36,6 @@ class DualToggleSelectorView @JvmOverloads constructor(
 		}
 
 	init {
-		binding = ViewDualToggleSelectorBinding.inflate(
-			LayoutInflater.from(context),
-			this,
-			true
-		)
-
 		attrs?.let {
 			applyAttributes(it)
 		}
@@ -155,16 +153,6 @@ class DualToggleSelectorView @JvmOverloads constructor(
 			(if (optionSelected == 0) secondText else firstText).alpha = 0.8f
 			firstText.isClickable = false
 			secondText.isClickable = false
-		}
-	}
-
-	fun removeAllOptionBlocks() {
-		binding.apply {
-			firstText.alpha = 1f
-			firstText.isClickable = true
-
-			secondText.alpha = 1f
-			secondText.isClickable = true
 		}
 	}
 

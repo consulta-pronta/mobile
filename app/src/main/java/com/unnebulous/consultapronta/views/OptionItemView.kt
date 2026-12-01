@@ -7,22 +7,36 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.databinding.OptionItemViewBinding
+import com.unnebulous.consultapronta.databinding.ViewOptionItemBinding
 
 class OptionItemView @JvmOverloads constructor(
 	context: Context,
 	attrs: AttributeSet? = null,
 	defStyleAttr: Int = 0
 ): LinearLayout(context, attrs, defStyleAttr) {
-	private val binding: OptionItemViewBinding
+	private val binding: ViewOptionItemBinding = ViewOptionItemBinding.inflate(
+		LayoutInflater.from(context),
+		this,
+		true
+	)
+
+	var text: String?
+		get() = binding.nameText.text.toString()
+		set(value) {
+			binding.nameText.text = value
+		}
+
+	var icon: Int = -1
+		set(value) {
+			if (value != 0) {
+				binding.icon.setImageResource(value)
+				field = value
+			} else {
+				field = -1
+			}
+		}
 
 	init {
-		binding = OptionItemViewBinding.inflate(
-			LayoutInflater.from(context),
-			this,
-			true
-		)
-
 		attrs?.let {
 			applyAttributes(it)
 		}
@@ -35,27 +49,8 @@ class OptionItemView @JvmOverloads constructor(
 		}
 	}
 
-	fun setColorResource(colorResId: Int) {
-		val color = ContextCompat.getColor(context, colorResId)
-		setColor(color)
-	}
-
 	fun setArrowVisibilityTo(isVisible: Boolean) {
 		binding.arrow.visibility = if (isVisible) VISIBLE else GONE
-	}
-
-	fun setText(text: String?) {
-		binding.nameText.text = text
-	}
-
-	fun setText(textResId: Int) {
-		setText(context.getString(textResId))
-	}
-
-	fun setIcon(drawableResId: Int) {
-		if (drawableResId != 0) {
-			binding.icon.setImageResource(drawableResId)
-		}
 	}
 
 	private fun applyAttributes(attrs: AttributeSet) {
@@ -64,8 +59,8 @@ class OptionItemView @JvmOverloads constructor(
 			val defaultColor = ContextCompat.getColor(context, R.color.primaryDark)
 			val color = getColor(R.styleable.OptionItemView_color, defaultColor)
 
-			setText(text ?: "")
-			setIcon(getResourceId(R.styleable.OptionItemView_iconSrc, 0))
+			this@OptionItemView.text = text ?: ""
+			this@OptionItemView.icon = getResourceId(R.styleable.OptionItemView_iconSrc, 0)
 			setArrowVisibilityTo(getBoolean(R.styleable.OptionItemView_hasArrow, true))
 			setColor(color)
 		}
