@@ -10,7 +10,7 @@
 	android:divider="@drawable/divider_default"
 	android:showDividers="middle"
 
-	tools:context=".Configurations">
+	tools:context=".Settings">
 
 	<TextView
 		android:layout_width="wrap_content"

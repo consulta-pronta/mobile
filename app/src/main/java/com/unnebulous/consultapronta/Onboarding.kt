@@ -33,7 +33,7 @@ class Onboarding : Fragment() {
 			}
 
 			start.setOnClickListener {
-				changeFragmentWithBackStack(Cadastro())
+				changeFragmentWithBackStack(SignUp())
 			}
 		}
 	}

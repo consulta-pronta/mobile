@@ -50,7 +50,7 @@ class Home : Fragment() {
 
 			val adapter = SymptomAdapter().apply {
 				onClick = { symptom ->
-					changeFragmentWithBackStack(HistoricoDoSintoma.newInstance(symptom.id))
+					changeFragmentWithBackStack(ViewSymptomHistory.newInstance(symptom.id))
 				}
 
 				submitList(
@@ -63,19 +63,19 @@ class Home : Fragment() {
 			}
 
 			firstButton.setOnClickListener {
-				changeFragmentWithBackStack(RelatoriosListagem())
+				changeFragmentWithBackStack(ReportListing())
 			}
 			secondButton.setOnClickListener {
 				changeFragmentWithBackStack(Exam())
 			}
 			thirdButton.setOnClickListener {
-				changeFragmentWithBackStack(MedicamentosListagem())
+				changeFragmentWithBackStack(MedicationListing())
 			}
 			fourthButton.setOnClickListener {
-				changeFragmentWithBackStack(ListagemConsulta())
+				changeFragmentWithBackStack(AppointmentListing())
 			}
 			seeAllButton.setOnClickListener {
-				changeFragmentWithBackStack(HistoricoSintoma())
+				changeFragmentWithBackStack(SymptomHistory())
 			}
 
 			recentsRecycler.adapter = adapter

@@ -17,7 +17,7 @@ import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
-import com.unnebulous.consultapronta.databinding.FragmentSolicitarConsultaBinding
+import com.unnebulous.consultapronta.databinding.FragmentRequestAppointmentBinding
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.getEnum
@@ -36,8 +36,8 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-class SolicitarConsulta : Fragment() {
-	private var _binding: FragmentSolicitarConsultaBinding? = null
+class RequestAppointment : Fragment() {
+	private var _binding: FragmentRequestAppointmentBinding? = null
 	private val binding get() = _binding!!
 
 	private val dateFormatter by lazy {
@@ -58,7 +58,7 @@ class SolicitarConsulta : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentSolicitarConsultaBinding.inflate(
+		_binding = FragmentRequestAppointmentBinding.inflate(
 			inflater,
 			container,
 			false
@@ -87,14 +87,14 @@ class SolicitarConsulta : Fragment() {
 			}
 
 			consultationTimeInput.setOnClickListener {
-				Utils.showTimePicker(this@SolicitarConsulta,consultationTime) { time ->
+				Utils.showTimePicker(this@RequestAppointment,consultationTime) { time ->
 					consultationTime = time
 					consultationTimeInput.text = time.format(timeFormatter)
 				}
 			}
 
 			consultationDateInput.setOnClickListener {
-				Utils.showDatePicker(this@SolicitarConsulta,false,consultationDate) { date ->
+				Utils.showDatePicker(this@RequestAppointment,false,consultationDate) { date ->
 					consultationDate = date
 
 					val buttonText = if (LocalDate.now().isEqual(date)) {

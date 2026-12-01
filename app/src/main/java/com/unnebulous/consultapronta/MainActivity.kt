@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
 			}
 
 			setOnClickListener(Utils.NavbarButton.SECOND) {
-				changeFragment(HistoricoSintoma(), fragmentId)
+				changeFragment(SymptomHistory(), fragmentId)
 			}
 
 			setOnClickListener(Utils.NavbarButton.MAIN) {
@@ -42,11 +42,11 @@ class MainActivity : AppCompatActivity() {
 			}
 
 			setOnClickListener(Utils.NavbarButton.FOURTH) {
-				changeFragment(MedicamentosListagem(), fragmentId)
+				changeFragment(MedicationListing(), fragmentId)
 			}
 
 			setOnClickListener(Utils.NavbarButton.FIFTH) {
-				changeFragment(Mais(), fragmentId)
+				changeFragment(More(), fragmentId)
 			}
 		}
 

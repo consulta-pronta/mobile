@@ -10,7 +10,7 @@
 	android:showDividers="middle"
 	android:divider="@drawable/divider_default"
 
-	tools:context=".RelatoriosListagem">
+	tools:context=".ReportListing">
 
 	<EditText
 		android:id="@+id/search"

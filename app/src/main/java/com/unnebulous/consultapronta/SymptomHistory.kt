@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.google.firebase.firestore.ListenerRegistration
 import com.unnebulous.consultapronta.database.Symptom
-import com.unnebulous.consultapronta.databinding.FragmentHistoricoSintomaBinding
+import com.unnebulous.consultapronta.databinding.FragmentSymptomHistoryBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
@@ -16,8 +16,8 @@ import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStac
 import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 
-class HistoricoSintoma : Fragment() {
-	private var _binding: FragmentHistoricoSintomaBinding? = null
+class SymptomHistory : Fragment() {
+	private var _binding: FragmentSymptomHistoryBinding? = null
 	private val binding get() = _binding!!
 
 	private lateinit var symptomListener: ListenerRegistration
@@ -27,7 +27,7 @@ class HistoricoSintoma : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentHistoricoSintomaBinding.inflate(
+		_binding = FragmentSymptomHistoryBinding.inflate(
 			inflater,
 			container,
 			false
@@ -46,7 +46,7 @@ class HistoricoSintoma : Fragment() {
 
 			val adapter = SymptomAdapter().apply {
 				onClick = { symptom ->
-					changeFragmentWithBackStack(HistoricoDoSintoma.newInstance(symptom.id))
+					changeFragmentWithBackStack(ViewSymptomHistory.newInstance(symptom.id))
 				}
 
 				submitList(

@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.Medication
-import com.unnebulous.consultapronta.databinding.FragmentMedicamentosListagemBinding
+import com.unnebulous.consultapronta.databinding.FragmentMedicationListingBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicationAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
@@ -20,9 +20,9 @@ import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-class MedicamentosListagem : Fragment() {
+class MedicationListing : Fragment() {
 
-	private var _binding: FragmentMedicamentosListagemBinding? = null
+	private var _binding: FragmentMedicationListingBinding? = null
 	private val binding get() = _binding!!
 
 	override fun onCreateView(
@@ -30,7 +30,7 @@ class MedicamentosListagem : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentMedicamentosListagemBinding.inflate(
+		_binding = FragmentMedicationListingBinding.inflate(
 			inflater,
 			container,
 			false
@@ -78,7 +78,7 @@ class MedicamentosListagem : Fragment() {
 			}
 
 			addNewMedication.setOnClickListener {
-				changeFragmentWithBackStack(AdicionarMedicamento())
+				changeFragmentWithBackStack(AddMedication())
 			}
 		}
 	}

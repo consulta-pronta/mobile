@@ -42,7 +42,7 @@ class Login : Fragment() {
 			}
 
 			signUpButton.setOnClickListener {
-				changeFragmentWithBackStack(Cadastro())
+				changeFragmentWithBackStack(SignUp())
 			}
 
 			forgotPasswordButton.setOnClickListener {

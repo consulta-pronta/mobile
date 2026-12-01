@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentMaisBinding
+import com.unnebulous.consultapronta.databinding.FragmentMoreBinding
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
@@ -22,8 +22,8 @@ import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
 import com.unnebulous.consultapronta.utils.extensions.changeActivityWithBackStackCleared
 
-class Mais : Fragment() {
-	private var _binding: FragmentMaisBinding? = null
+class More : Fragment() {
+	private var _binding: FragmentMoreBinding? = null
 	private val binding get() = _binding!!
 
 	override fun onCreateView(
@@ -31,7 +31,11 @@ class Mais : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentMaisBinding.inflate(layoutInflater, container, false)
+		_binding = FragmentMoreBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
@@ -53,7 +57,7 @@ class Mais : Fragment() {
 			}
 
 			settingsButton.setOnClickListener {
-				changeFragmentWithBackStack(Configurations())
+				changeFragmentWithBackStack(Settings())
 			}
 
 			setUserOptions()
@@ -92,11 +96,11 @@ class Mais : Fragment() {
 				}
 
 				medicalPermissionsOption.setOnClickListener {
-					changeFragmentWithBackStack(PermissoesMedicas())
+					changeFragmentWithBackStack(MedicalPermissions())
 				}
 
 				reportsOption.setOnClickListener {
-					changeFragmentWithBackStack(RelatoriosListagem())
+					changeFragmentWithBackStack(ReportListing())
 				}
 
 				examsOption.setOnClickListener {
@@ -104,11 +108,11 @@ class Mais : Fragment() {
 				}
 
 				medicationsOption.setOnClickListener {
-					changeFragmentWithBackStack(MedicamentosListagem())
+					changeFragmentWithBackStack(MedicationListing())
 				}
 
 				appointmentsOption.setOnClickListener {
-					changeFragmentWithBackStack(ListagemConsulta())
+					changeFragmentWithBackStack(AppointmentListing())
 				}
 			}
 		}

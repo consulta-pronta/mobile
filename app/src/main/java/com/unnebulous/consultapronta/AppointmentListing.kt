@@ -12,12 +12,12 @@ import com.unnebulous.consultapronta.database.Consultation
 import com.unnebulous.consultapronta.database.Consultation.Companion.ConsultationStatus
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentListagemConsultaBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.ConsultationAdapter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.Professional
+import com.unnebulous.consultapronta.databinding.FragmentAppointmentListingBinding
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
@@ -26,8 +26,8 @@ import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
 import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 
-class ListagemConsulta : Fragment() {
-	private var _binding: FragmentListagemConsultaBinding? = null
+class AppointmentListing : Fragment() {
+	private var _binding: FragmentAppointmentListingBinding? = null
 	private val binding get() = _binding!!
 
 	override fun onCreateView(
@@ -35,7 +35,7 @@ class ListagemConsulta : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentListagemConsultaBinding.inflate(
+		_binding = FragmentAppointmentListingBinding.inflate(
 			inflater,
 			container,
 			false
@@ -59,7 +59,7 @@ class ListagemConsulta : Fragment() {
 			applyBoldTextIfEnabled(root)
 
 			requestConsultation.setOnClickListener {
-				changeFragmentWithBackStack(SolicitarConsulta())
+				changeFragmentWithBackStack(RequestAppointment())
 			}
 
 			val uid = AuthManager.uid

@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import br.com.colman.simplecpfvalidator.isCpf
-import com.unnebulous.consultapronta.databinding.FragmentCadastroBinding
+import com.unnebulous.consultapronta.databinding.FragmentSignUpBinding
 import com.unnebulous.consultapronta.utils.UserTemp
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
@@ -20,8 +20,8 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.properties.Delegates
 
-class Cadastro : Fragment() {
-	private var _binding: FragmentCadastroBinding? = null
+class SignUp : Fragment() {
+	private var _binding: FragmentSignUpBinding? = null
 	private val binding get() = _binding!!
 
 	private val dateFormatter by lazy { DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)) }
@@ -75,7 +75,7 @@ class Cadastro : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentCadastroBinding.inflate(
+		_binding = FragmentSignUpBinding.inflate(
 			inflater,
 			container,
 			false
@@ -152,7 +152,7 @@ class Cadastro : Fragment() {
 							user_data = userData
 						)
 
-						changeFragmentWithBackStack(CadastroFormaContato())
+						changeFragmentWithBackStack(ContactFormsSIgnUp())
 						part = 1
 					}
 				} else if (verifyInputs()) {
@@ -165,7 +165,7 @@ class Cadastro : Fragment() {
 			}
 
 			birthDateInput.setOnClickListener {
-				Utils.showDatePicker(this@Cadastro, defaultDate = birthDate ?: LocalDate.now()) { date ->
+				Utils.showDatePicker(this@SignUp, defaultDate = birthDate ?: LocalDate.now()) { date ->
 					birthDate = date
 
 					binding.birthDateInput.text = date.format(dateFormatter)

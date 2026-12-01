@@ -20,7 +20,7 @@ import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.Report
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentRelatoriosListagemBinding
+import com.unnebulous.consultapronta.databinding.FragmentReportListingBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.ReportListAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
@@ -34,9 +34,9 @@ import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-class RelatoriosListagem : Fragment() {
+class ReportListing : Fragment() {
 
-	private var _binding: FragmentRelatoriosListagemBinding? = null
+	private var _binding: FragmentReportListingBinding? = null
 	private val binding get() = _binding!!
 
 	private lateinit var reportListener: ListenerRegistration
@@ -46,7 +46,7 @@ class RelatoriosListagem : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentRelatoriosListagemBinding.inflate(
+		_binding = FragmentReportListingBinding.inflate(
 			inflater,
 			container,
 			false
@@ -74,7 +74,7 @@ class RelatoriosListagem : Fragment() {
 						adapter = ReportListAdapter().apply {
 							onClick = { report ->
 								changeFragmentWithBackStack(
-									VisualizarRelatorio.newInstance(
+									ViewReport.newInstance(
 										report.id,
 										report.owner_id
 									)
@@ -107,7 +107,7 @@ class RelatoriosListagem : Fragment() {
 					}
 
 					addNewReport.setOnClickListener {
-						changeFragmentWithBackStack(GerarRelatorio())
+						changeFragmentWithBackStack(GenerateReport())
 					}
 
 					loadReports()

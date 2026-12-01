@@ -33,7 +33,7 @@ import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.Report
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentVisualizarRelatorioBinding
+import com.unnebulous.consultapronta.databinding.FragmentViewReportBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.ChronologyAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
@@ -51,8 +51,8 @@ import com.unnebulous.consultapronta.utils.extensions.toSimpleDate
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-class VisualizarRelatorio : Fragment() {
-	private var _binding: FragmentVisualizarRelatorioBinding? = null
+class ViewReport : Fragment() {
+	private var _binding: FragmentViewReportBinding? = null
 	private val binding get() = _binding!!
 
 	private lateinit var reportId: String
@@ -72,7 +72,7 @@ class VisualizarRelatorio : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentVisualizarRelatorioBinding.inflate(
+		_binding = FragmentViewReportBinding.inflate(
 			inflater,
 			container,
 			false
@@ -586,7 +586,7 @@ class VisualizarRelatorio : Fragment() {
 
 		@JvmStatic
 		fun newInstance(id: String, patientId: String? = null) =
-			VisualizarRelatorio().apply {
+			ViewReport().apply {
 				arguments = Bundle().apply {
 					putString(ARG_REPORT_ID, id)
 					putString(ARG_PATIENT_ID, patientId)

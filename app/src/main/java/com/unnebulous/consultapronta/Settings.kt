@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.EmailAuthProvider
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentConfigurationsBinding
+import com.unnebulous.consultapronta.databinding.FragmentSettingsBinding
 import com.unnebulous.consultapronta.databinding.LayoutBottomSheetChangePasswordBinding
 import com.unnebulous.consultapronta.utils.DataStore
 import com.unnebulous.consultapronta.utils.Utils
@@ -24,8 +24,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-class Configurations : Fragment() {
-	private var _binding: FragmentConfigurationsBinding? = null
+class Settings : Fragment() {
+	private var _binding: FragmentSettingsBinding? = null
 	private val binding get() = _binding!!
 
 	override fun onCreateView(
@@ -33,7 +33,7 @@ class Configurations : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentConfigurationsBinding.inflate(
+		_binding = FragmentSettingsBinding.inflate(
 			inflater,
 			container,
 			false

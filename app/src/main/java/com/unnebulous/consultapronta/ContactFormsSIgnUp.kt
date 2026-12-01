@@ -22,7 +22,7 @@ import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.Patient
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentCadastroFormaContatoBinding
+import com.unnebulous.consultapronta.databinding.FragmentContactFormSignUpBinding
 import com.unnebulous.consultapronta.utils.UserTemp
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.changeActivityWithBackStackCleared
@@ -36,9 +36,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 
 @SuppressLint("UseCompatTextViewDrawableApis")
-class CadastroFormaContato : Fragment() {
+class ContactFormsSIgnUp : Fragment() {
 
-	private var _binding: FragmentCadastroFormaContatoBinding? = null
+	private var _binding: FragmentContactFormSignUpBinding? = null
 	private val binding get() = _binding!!
 
 	private lateinit var userTemp: UserTemp
@@ -48,7 +48,7 @@ class CadastroFormaContato : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentCadastroFormaContatoBinding.inflate(
+		_binding = FragmentContactFormSignUpBinding.inflate(
 			inflater,
 			container,
 			false

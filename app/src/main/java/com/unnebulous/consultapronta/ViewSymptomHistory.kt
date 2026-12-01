@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.Symptom
-import com.unnebulous.consultapronta.databinding.FragmentHistoricoDoSintomaBinding
+import com.unnebulous.consultapronta.databinding.FragmentViewSymptomHistoryBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomHistoryAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
@@ -20,11 +20,11 @@ import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-class HistoricoDoSintoma : Fragment() {
+class ViewSymptomHistory : Fragment() {
 
 	private lateinit var symptomId: String
 
-	private var _binding: FragmentHistoricoDoSintomaBinding? = null
+	private var _binding: FragmentViewSymptomHistoryBinding? = null
 	private val binding get() = _binding!!
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,13 +40,15 @@ class HistoricoDoSintoma : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentHistoricoDoSintomaBinding.inflate(layoutInflater, container, false)
+		_binding = FragmentViewSymptomHistoryBinding.inflate(inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
 			setScreenTitle(getString(R.string.symptom_history_title))
@@ -91,7 +93,7 @@ class HistoricoDoSintoma : Fragment() {
 
 		@JvmStatic
 		fun newInstance(id: String) =
-			HistoricoDoSintoma().apply {
+			ViewSymptomHistory().apply {
 				arguments = Bundle().apply {
 					putString(ARG_SYMPTOM_ID, id)
 				}

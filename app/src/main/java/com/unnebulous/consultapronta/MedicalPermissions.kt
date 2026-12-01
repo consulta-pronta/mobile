@@ -22,7 +22,7 @@ import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.Professional
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
-import com.unnebulous.consultapronta.databinding.FragmentPermissoesMedicasBinding
+import com.unnebulous.consultapronta.databinding.FragmentMedicalPermissionsBinding
 import com.unnebulous.consultapronta.databinding.LayoutBottomSheetAddProfessionalBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicalPermissionsAdapter
 import com.unnebulous.consultapronta.utils.Utils
@@ -44,8 +44,8 @@ import kotlin.sequences.forEach
 const val PERMISSION_MEDICATIONS = "prescribe_medications"
 const val PERMISSION_EXAMS = "request_exam"
 const val PERMISSION_APPOINTMENTS = "request_appointments"
-class PermissoesMedicas : Fragment() {
-	private var _binding: FragmentPermissoesMedicasBinding? = null
+class MedicalPermissions : Fragment() {
+	private var _binding: FragmentMedicalPermissionsBinding? = null
 	private val binding get() = _binding!!
 
 	private val professionalMedicalPermissions = mutableMapOf<String, Map<String, Boolean>>()
@@ -58,7 +58,7 @@ class PermissoesMedicas : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentPermissoesMedicasBinding.inflate(
+		_binding = FragmentMedicalPermissionsBinding.inflate(
 			inflater,
 			container,
 			false

@@ -21,7 +21,7 @@ import com.unnebulous.consultapronta.database.Report
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.BottomSheetBinding
-import com.unnebulous.consultapronta.databinding.FragmentGerarRelatorioBinding
+import com.unnebulous.consultapronta.databinding.FragmentGenerateReportBinding
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
@@ -40,8 +40,8 @@ import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-class GerarRelatorio : Fragment() {
-	private var _binding: FragmentGerarRelatorioBinding? = null
+class GenerateReport : Fragment() {
+	private var _binding: FragmentGenerateReportBinding? = null
 	private val binding get() = _binding!!
 
 	private val dateFormatter: DateTimeFormatter by lazy {
@@ -60,7 +60,7 @@ class GerarRelatorio : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentGerarRelatorioBinding.inflate(
+		_binding = FragmentGenerateReportBinding.inflate(
 			inflater,
 			container,
 			false
@@ -84,7 +84,7 @@ class GerarRelatorio : Fragment() {
 
 			selectDateStart.setOnClickListener {
 				Utils.showDatePicker(
-					this@GerarRelatorio,
+					this@GenerateReport,
 					defaultDate = periodStartDate
 						.toLocalDateTime()
 						.toLocalDate()
@@ -104,7 +104,7 @@ class GerarRelatorio : Fragment() {
 
 			selectDateEnd.setOnClickListener {
 				Utils.showDatePicker(
-					this@GerarRelatorio,
+					this@GenerateReport,
 					defaultDate = periodEndDate
 						.toLocalDateTime()
 						.toLocalDate()
