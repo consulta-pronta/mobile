@@ -6,10 +6,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.unnebulous.consultapronta.appointment.AppointmentListing
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.database.Symptom.Companion.fromDocument
 import com.unnebulous.consultapronta.databinding.FragmentHomeBinding
+import com.unnebulous.consultapronta.medication.MedicationListing
 import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
+import com.unnebulous.consultapronta.report.ReportListing
+import com.unnebulous.consultapronta.symptoms.SymptomHistory
+import com.unnebulous.consultapronta.symptoms.ViewSymptomHistory
+import com.unnebulous.consultapronta.userdata.Notifications
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack

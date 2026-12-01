@@ -9,9 +9,17 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
+import com.unnebulous.consultapronta.appointment.AppointmentListing
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentMoreBinding
+import com.unnebulous.consultapronta.medication.MedicationListing
+import com.unnebulous.consultapronta.report.ReportListing
+import com.unnebulous.consultapronta.userdata.EditProfile
+import com.unnebulous.consultapronta.userdata.HealthInformation
+import com.unnebulous.consultapronta.userdata.MedicalPermissions
+import com.unnebulous.consultapronta.userdata.Settings
+import com.unnebulous.consultapronta.userdata.ViewProfile
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack

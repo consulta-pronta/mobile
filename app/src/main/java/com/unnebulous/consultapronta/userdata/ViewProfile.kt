@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -13,6 +13,7 @@ import android.graphics.Typeface
 import android.widget.ImageButton
 import androidx.lifecycle.lifecycleScope
 import androidx.transition.TransitionManager
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.Patient

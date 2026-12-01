@@ -12,7 +12,7 @@ import androidx.annotation.ColorInt
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.databinding.NavbarViewBinding
+import com.unnebulous.consultapronta.databinding.ViewNavbarBinding
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.getThemeColor
 
@@ -22,7 +22,7 @@ class NavbarView @JvmOverloads constructor(
 	defStyleAttr: Int = 0
 ) : ConstraintLayout(context, attrs, defStyleAttr) {
 
-	private val binding: NavbarViewBinding = NavbarViewBinding.inflate(
+	private val binding: ViewNavbarBinding = ViewNavbarBinding.inflate(
 		LayoutInflater.from(context),
 		this,
 		true

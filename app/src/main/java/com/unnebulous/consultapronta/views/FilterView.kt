@@ -12,7 +12,7 @@ import androidx.core.content.withStyledAttributes
 import androidx.transition.TransitionManager
 import com.google.android.material.button.MaterialButton
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.databinding.FilterViewBinding
+import com.unnebulous.consultapronta.databinding.ViewFilterBinding
 
 class FilterView @JvmOverloads constructor(
 	context: Context,
@@ -22,7 +22,7 @@ class FilterView @JvmOverloads constructor(
 
 	lateinit var onFilterSelected: (text: String) -> Unit
 
-	private val binding: FilterViewBinding = FilterViewBinding.inflate(
+	private val binding: ViewFilterBinding = ViewFilterBinding.inflate(
 		LayoutInflater.from(context),
 		this,
 		true

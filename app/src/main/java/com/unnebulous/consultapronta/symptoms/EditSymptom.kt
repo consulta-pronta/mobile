@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.symptoms
 
 import android.content.res.ColorStateList
 import android.os.Bundle
@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.DocumentReference
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.Symptom
 import com.unnebulous.consultapronta.databinding.FragmentEditSymptomBinding
 import com.unnebulous.consultapronta.utils.Utils

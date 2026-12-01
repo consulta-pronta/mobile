@@ -1,5 +1,4 @@
-
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.appointment
 
 import android.os.Bundle
 import android.util.Log
@@ -11,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.Consultation
 import com.unnebulous.consultapronta.database.DatabaseManager
@@ -35,6 +35,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import kotlin.collections.iterator
 
 class RequestAppointment : Fragment() {
 	private var _binding: FragmentRequestAppointmentBinding? = null
@@ -149,7 +150,7 @@ class RequestAppointment : Fragment() {
 									professionalSelected = optionSelected.first
 
 									professionalSelect.setTextColor(
-										ContextCompat.getColor(requireContext(),R.color.textDark)
+										ContextCompat.getColor(requireContext(), R.color.textDark)
 									)
 
 									professionalSelect.text = optionSelected.second

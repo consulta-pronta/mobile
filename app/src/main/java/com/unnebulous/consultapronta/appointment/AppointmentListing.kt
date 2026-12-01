@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.appointment
 
 import android.os.Bundle
 import android.util.Log
@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ListAdapter
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.Consultation
 import com.unnebulous.consultapronta.database.Consultation.Companion.ConsultationStatus
 import com.unnebulous.consultapronta.database.DatabaseManager
@@ -18,6 +19,7 @@ import kotlinx.coroutines.tasks.await
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.Professional
 import com.unnebulous.consultapronta.databinding.FragmentAppointmentListingBinding
+import com.unnebulous.consultapronta.userdata.ViewExternalProfile
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack

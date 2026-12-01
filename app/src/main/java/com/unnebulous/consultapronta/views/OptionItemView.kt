@@ -7,14 +7,14 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.databinding.OptionItemViewBinding
+import com.unnebulous.consultapronta.databinding.ViewOptionItemBinding
 
 class OptionItemView @JvmOverloads constructor(
 	context: Context,
 	attrs: AttributeSet? = null,
 	defStyleAttr: Int = 0
 ): LinearLayout(context, attrs, defStyleAttr) {
-	private val binding: OptionItemViewBinding = OptionItemViewBinding.inflate(
+	private val binding: ViewOptionItemBinding = ViewOptionItemBinding.inflate(
 		LayoutInflater.from(context),
 		this,
 		true

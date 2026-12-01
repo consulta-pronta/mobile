@@ -1,5 +1,4 @@
-
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.report
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
@@ -27,6 +26,7 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.SetOptions
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.MedicalPermission
@@ -115,7 +115,7 @@ class ViewReport : Fragment() {
 			}
 
 			button.setOnClickListener {
-				val contextThemeWrapper = ContextThemeWrapper(requireContext(),R.style.PopupMenuTheme)
+				val contextThemeWrapper = ContextThemeWrapper(requireContext(), R.style.PopupMenuTheme)
 				PopupMenu(contextThemeWrapper, button).apply {
 					menuInflater.inflate(R.menu.menu_reports, menu)
 					setOnMenuItemClickListener { menuItem ->

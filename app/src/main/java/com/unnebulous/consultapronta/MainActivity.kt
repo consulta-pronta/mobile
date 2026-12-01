@@ -6,6 +6,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.databinding.ActivityMainBinding
+import com.unnebulous.consultapronta.medication.MedicationListing
+import com.unnebulous.consultapronta.symptoms.SymptomHistory
+import com.unnebulous.consultapronta.symptoms.SymptomRegister
 import com.unnebulous.consultapronta.utils.DataStore
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.changeFragment

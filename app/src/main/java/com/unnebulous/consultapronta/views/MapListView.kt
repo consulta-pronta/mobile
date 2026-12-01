@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import androidx.core.view.isVisible
 import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.databinding.ItemMapListViewBinding
+import com.unnebulous.consultapronta.databinding.ViewItemMapListBinding
 import com.unnebulous.consultapronta.databinding.ViewMapListBinding
 
 class MapListView @JvmOverloads constructor(
@@ -111,7 +111,7 @@ class MapListView @JvmOverloads constructor(
 		val hasKeyFrame = type == ViewType.KEY_VALUE
 		map.forEach { (mapKey, mapValue) ->
 			if (mapKey !in displayedItemsKey) {
-				binding.itemList.addView(ItemMapListViewBinding.inflate(
+				binding.itemList.addView(ViewItemMapListBinding.inflate(
 					LayoutInflater.from(context),
 					binding.itemList,
 					false

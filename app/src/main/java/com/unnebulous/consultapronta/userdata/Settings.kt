@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.os.Bundle
 import android.util.Log
@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.EmailAuthProvider
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.User
 import com.unnebulous.consultapronta.databinding.FragmentSettingsBinding

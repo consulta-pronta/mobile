@@ -1,11 +1,11 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.auth
 
+import android.annotation.SuppressLint
+import android.os.Bundle
 import android.content.res.ColorStateList
 import android.os.Build
-import android.os.Bundle
 import android.text.InputType
 import android.util.Log
-import android.util.Patterns
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -13,44 +13,45 @@ import android.view.ViewGroup
 import android.widget.EditText
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.google.firebase.firestore.FieldValue
+import com.google.android.gms.tasks.Task
+import com.google.firebase.Timestamp
+import com.google.firebase.auth.AuthResult
+import com.unnebulous.consultapronta.AuthActivity
+import com.unnebulous.consultapronta.MainActivity
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
+import com.unnebulous.consultapronta.database.Patient
 import com.unnebulous.consultapronta.database.User
-import com.unnebulous.consultapronta.databinding.FragmentEditProfileBinding
+import com.unnebulous.consultapronta.databinding.FragmentContactFormSignUpBinding
+import com.unnebulous.consultapronta.utils.UserTemp
 import com.unnebulous.consultapronta.utils.Utils
-import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.changeActivityWithBackStackCleared
 import com.unnebulous.consultapronta.utils.extensions.configBottomSheet
 import com.unnebulous.consultapronta.utils.extensions.popBackStack
-import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
-import com.unnebulous.consultapronta.utils.extensions.setupSelect
 import com.unnebulous.consultapronta.utils.extensions.showSnackbar
 import com.unnebulous.consultapronta.utils.extensions.toEditable
-import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
-import java.time.LocalDate
+import kotlinx.coroutines.tasks.await
 import java.time.format.DateTimeFormatter
-import kotlin.text.isBlank
+import java.util.Date
 
-class EditProfile : Fragment() {
-	private var _binding: FragmentEditProfileBinding? = null
+@SuppressLint("UseCompatTextViewDrawableApis")
+class ContactFormsSignUp : Fragment() {
+
+	private var _binding: FragmentContactFormSignUpBinding? = null
 	private val binding get() = _binding!!
 
-	private var oldAddress: String? = null
-	private var oldGenderIdentity: String? = null
-	private var oldBirthDate = LocalDate.MIN
-	private var birthDate: LocalDate = LocalDate.MIN
-
-	private val updatedContactForms = mutableMapOf<String, String>()
-	private val removedContactForms = mutableListOf<String>()
+	private lateinit var userTemp: UserTemp
 
 	override fun onCreateView(
 		inflater: LayoutInflater,
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentEditProfileBinding.inflate(
+		_binding = FragmentContactFormSignUpBinding.inflate(
 			inflater,
 			container,
 			false
@@ -60,162 +61,119 @@ class EditProfile : Fragment() {
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
-		updateHeader {
-			changeHeaderType(Utils.HeaderType.TITLED)
-			setGoBackButtonOnClickListener {
+		binding.apply {
+			header.setGoBackButtonOnClickListener {
 				popBackStack()
 			}
-		}
-		resetNavbarEntryActive()
-		applyBoldTextIfEnabled(binding.root)
 
-		try {
-			val userData = AuthManager.userInFirestore
+			configEmailSwitch()
+			configSmsSwitch()
+			configWhatsappSwitch()
+			configTelegramSwitch()
 
-			binding.apply {
-				setupSelect(genderIdentityInput, resources.getStringArray(R.array.genderIdentityArray))
+			userTemp = (activity as AuthActivity).userTemp
 
-				userData.apply {
-					val birthDate = LocalDate.parse(userData.birth_date)
-					oldBirthDate = birthDate
-					this@EditProfile.birthDate = birthDate
+			userTemp.apply {
+				emailOption.subtitle = email
+				contact_forms["email"] = email
 
-					userName.text = name
-					getContactForms(contact_forms)
-
-					birthDateInput.text = birthDate.format(DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)))
-					genderIdentityInput.text = gender.toEditable()
-					oldGenderIdentity = gender
-					addressInput.text = address.toEditable()
-					oldAddress = address
-				}
-			}
-			applyBoldTextIfEnabled(binding.root)
-		} catch (e: Exception) {
-			Log.wtf(User.COLLECTION_NAME, "getUserData:failure", e)
-			showSnackbar(getString(R.string.error_generic), Utils.SnackBarType.DANGER)
-		}
-
-		binding.apply {
-			birthDateInput.setOnClickListener {
-				Utils.showDatePicker(this@EditProfile, defaultDate = birthDate) { date ->
-					birthDate = date
-					birthDateInput.text = date.format(DateTimeFormatter.ofPattern(getString(R.string.DATE_FORMAT)))
-				}
+				smsOption.subtitle = phone
+				contact_forms["sms"] = phone
 			}
 
-			saveButton.setOnClickListener {
-				lifecycleScope.launch {
-					val newAddress = addressInput.text.toString().trim()
-					val newGenderIdentity = genderIdentityInput.text.toString().trim()
-
-					birthDateInput.isClickable = false
-					switchEmail.isClickable = false
-					switchSms.isClickable = false
-					switchWhatsapp.isClickable = false
-					switchTelegram.isClickable = false
-
-					updatedContactForms.forEach { (key, value) ->
-						DatabaseManager
-							.userDocument
-							.update("${User.Fields.CONTACT_FORMS}.$key", value)
-					}
-					updatedContactForms.clear()
-
-					removedContactForms.forEach { contactForm ->
-						DatabaseManager
-							.userDocument
-							.update("${User.Fields.CONTACT_FORMS}.$contactForm", FieldValue.delete())
-					}
-					removedContactForms.clear()
-
-					if (oldAddress != null && oldAddress != newAddress) {
-						DatabaseManager
-							.userDocument
-							.update(User.Fields.ADDRESS, newAddress)
-						oldAddress = newAddress
-					}
-
-					if (oldGenderIdentity != null && oldGenderIdentity != newGenderIdentity) {
-						DatabaseManager
-							.userDocument
-							.update(User.Fields.GENDER, newGenderIdentity)
-						oldGenderIdentity = newGenderIdentity
-					}
-
-					if (
-						oldBirthDate != LocalDate.MIN &&
-						birthDate != LocalDate.MIN &&
-						!birthDate.isEqual(oldBirthDate)
-					) {
-						DatabaseManager
-							.userDocument
-							.update(User.Fields.BIRTH_DATE, birthDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
-						oldBirthDate = birthDate
-					}
-
-					AuthManager.userInFirestore = AuthManager.getUserData()!!
-
-					birthDateInput.isClickable = true
-					switchEmail.isClickable = true
-					switchSms.isClickable = true
-					switchWhatsapp.isClickable = true
-					switchTelegram.isClickable = true
-
-					showSnackbar(getString(R.string.success_edit_profile), Utils.SnackBarType.SUCCESS)
+			createAccountButton.setOnClickListener {
+				if (userTemp.contact_forms.keys.isNotEmpty()) {
+					AuthManager.auth.createUserWithEmailAndPassword(userTemp.email, userTemp.password)
+						.addOnCompleteListener { task -> handlePostSignUp(task) }
+				} else {
+					showSnackbar(getString(R.string.error_no_contact_form_defined), Utils.SnackBarType.WARNING)
 				}
 			}
 		}
 	}
 
-	private fun getContactForms(contactForms: Map<String, String>) {
-		val email = contactForms["email"]
-		val sms = contactForms["sms"]
-		val whatsapp = contactForms["whatsapp"]
-		val telegram = contactForms["telegram"]
+	private fun handlePostSignUp(task: Task<AuthResult>) {
+		if (!task.isSuccessful) {
+			Log.w("auth", "signUpWithEmail:failure", task.exception)
+			return
+		}
+		Log.i("auth", "signUpWithEmail:success")
 
-		binding.apply {
-			email?.let {
-				emailOption.apply {
-					subtitle = email
-				}
-				switchEmail.isChecked = true
-			}
+		val user = task.result.user!!
+		val creationTime = user.metadata?.creationTimestamp!!
 
-			sms?.let {
-				smsOption.apply {
-					subtitle = Utils.applyMask(Utils.PHONE_MASK, sms)
-				}
-				switchSms.isChecked = true
-			}
+		var userFormData: User.Companion.FormData
 
-			whatsapp?.let {
-				whatsappOption.apply {
-					subtitle = Utils.applyMask(Utils.PHONE_MASK, whatsapp)
-				}
-				switchWhatsapp.isChecked = true
-			}
-
-			telegram?.let {
-				telegramOption.apply {
-					checked = true
-					subtitle = Utils.applyMask(Utils.PHONE_MASK, telegram)
-				}
-				switchTelegram.isChecked = true
-			}
+		userTemp.apply {
+			userFormData = User.Companion.FormData(
+				name = name,
+				email = user.email!!,
+				phone = phone,
+				cpf = cpf,
+				address = address,
+				biological_sex = biological_sex,
+				gender = gender,
+				user_type = user_type!!,
+				birth_date = birth_date.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")),
+				contact_forms = contact_forms,
+				created_at = Timestamp(Date(creationTime))
+			)
 		}
 
-		configEmailSwitch(email)
-		configSmsSwitch(sms)
-		configWhatsappSwitch(whatsapp)
-		configTelegramSwitch(telegram)
+		lifecycleScope.launch {
+			try {
+				DatabaseManager
+					.userDocument
+					.set(userFormData.toMap())
+					.await()
+
+				Log.i("auth", "setUserDocument:success")
+
+				val userData = mutableMapOf<String, Any>().apply {
+					if (userTemp.user_type == Utils.UserType.PACIENTE) {
+						this["weight"] = userTemp.user_data["weight"]!!
+						this["height"] = userTemp.user_data["height"]!!
+						this["blood_type"] = userTemp.user_data["blood_type"]!!
+					} else {
+						this["crm"] = userTemp.user_data["crm"]!!
+						this["operation_area"] = userTemp.user_data["operation_area"]!!
+						this["speciality"] = userTemp.user_data["speciality"]!!
+						this["uf"] = userTemp.user_data["uf"]!!
+					}
+				}
+
+				if (userTemp.user_type == Utils.UserType.PROFISSIONAL) {
+					DatabaseManager
+						.db
+						.collection("signupRequests")
+						.document(user.uid)
+						.set(userData)
+						.await()
+
+					Log.i("auth", "requestProfessional:success")
+					showSnackbar(getString(R.string.success_request_new_professional_account),
+						Utils.SnackBarType.SUCCESS)
+					binding.createAccountButton.isEnabled = false
+				} else {
+					DatabaseManager
+						.userDocument
+						.update(Patient.Fields.PATIENT_DATA, userData)
+						.await()
+
+					Log.i("auth", "updatePatientData:success")
+					changeActivityWithBackStackCleared(MainActivity::class.java)
+				}
+			} catch (e: Exception) {
+				Log.w("auth", "setUserDocument:failure", e)
+			}
+		}
 	}
 
-	private fun configEmailSwitch(email: String?) {
+	private fun configEmailSwitch() {
 		binding.switchEmail.setOnCheckedChangeListener { button, isChecked ->
 			if (isChecked) {
 				configBottomSheet { dialogBinding, dialog ->
-					dialogBinding.icon.visibility = View.GONE
+					dialogBinding.icon.isVisible = false
 					dialogBinding.title.text = getString(R.string.register_contact_form)
 
 					val input = EditText(context).apply {
@@ -238,7 +196,7 @@ class EditProfile : Fragment() {
 						)
 						compoundDrawablePadding = 20
 						hint = getString(R.string.type_contact_form)
-						text = email?.toEditable()
+						text = userTemp.contact_forms["email"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
 						setHintTextColor(ContextCompat.getColor(context, R.color.textLight60))
@@ -256,14 +214,8 @@ class EditProfile : Fragment() {
 
 								if (text.isEmpty()) return@forEach
 
-								if (!Patterns.EMAIL_ADDRESS.matcher(text).matches()) {
-									showSnackbar(getString(R.string.error_invalid_email), Utils.SnackBarType.WARNING)
-									return@forEach
-								}
-
-								binding.emailOption.subtitle = text
-								updatedContactForms["email"] = text
-								removedContactForms.remove("email")
+								binding.emailOption.subtitle = (text)
+								userTemp.contact_forms["email"] = text
 							}
 
 							dialog.dismiss()
@@ -275,20 +227,19 @@ class EditProfile : Fragment() {
 					}
 
 					dialog.setOnDismissListener {
-						if (updatedContactForms["email"]?.isBlank() ?: true) {
+						if (userTemp.contact_forms["email"]?.isBlank() ?: true) {
 							button.isChecked = false
 						}
 					}
 				}
 			} else {
 				binding.emailOption.subtitle = ""
-				updatedContactForms.remove("email")
-				removedContactForms.add("email")
+				userTemp.contact_forms.remove("email")
 			}
 		}
 	}
 
-	private fun configSmsSwitch(sms: String?) {
+	private fun configSmsSwitch() {
 		binding.switchSms.setOnCheckedChangeListener { button, isChecked ->
 			if (isChecked) {
 				configBottomSheet { dialogBinding, dialog ->
@@ -315,7 +266,7 @@ class EditProfile : Fragment() {
 						)
 						compoundDrawablePadding = 20
 						hint = getString(R.string.type_contact_form)
-						text = sms?.toEditable()
+						text = userTemp.contact_forms["sms"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
 						setHintTextColor(ContextCompat.getColor(context, R.color.textLight60))
@@ -331,13 +282,11 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
-								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.smsOption.subtitle = text
-								updatedContactForms["sms"] = unmaskedText
-								removedContactForms.remove("sms")
+								userTemp.contact_forms["sms"] = text
 							}
 
 							dialog.dismiss()
@@ -349,20 +298,19 @@ class EditProfile : Fragment() {
 					}
 
 					dialog.setOnDismissListener {
-						if (updatedContactForms["sms"]?.isBlank() ?: true) {
+						if (userTemp.contact_forms["sms"]?.isBlank() ?: true) {
 							button.isChecked = false
 						}
 					}
 				}
 			} else {
 				binding.smsOption.subtitle = ""
-				updatedContactForms.remove("sms")
-				removedContactForms.add("sms")
+				userTemp.contact_forms.remove("sms")
 			}
 		}
 	}
 
-	private fun configWhatsappSwitch(whatsapp: String?) {
+	private fun configWhatsappSwitch() {
 		binding.switchWhatsapp.setOnCheckedChangeListener { button, isChecked ->
 			if (isChecked) {
 				configBottomSheet { dialogBinding, dialog ->
@@ -389,7 +337,7 @@ class EditProfile : Fragment() {
 						)
 						compoundDrawablePadding = 20
 						hint = getString(R.string.type_contact_form)
-						text = whatsapp?.toEditable()
+						text = userTemp.contact_forms["whatsapp"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
 						setHintTextColor(ContextCompat.getColor(context, R.color.textLight60))
@@ -405,13 +353,11 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
-								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.whatsappOption.subtitle = text
-								updatedContactForms["whatsapp"] = unmaskedText
-								removedContactForms.remove("whatsapp")
+								userTemp.contact_forms["whatsapp"] = text
 							}
 
 							dialog.dismiss()
@@ -423,20 +369,19 @@ class EditProfile : Fragment() {
 					}
 
 					dialog.setOnDismissListener {
-						if (updatedContactForms["whatsapp"]?.isBlank() ?: true) {
+						if (userTemp.contact_forms["whatsapp"]?.isBlank() ?: true) {
 							button.isChecked = false
 						}
 					}
 				}
 			} else {
 				binding.whatsappOption.subtitle = ""
-				updatedContactForms.remove("whatsapp")
-				removedContactForms.add("whatsapp")
+				userTemp.contact_forms.remove("whatsapp")
 			}
 		}
 	}
 
-	private fun configTelegramSwitch(telegram: String?) {
+	private fun configTelegramSwitch() {
 		binding.switchTelegram.setOnCheckedChangeListener { button, isChecked ->
 			if (isChecked) {
 				configBottomSheet { dialogBinding, dialog ->
@@ -463,7 +408,7 @@ class EditProfile : Fragment() {
 						)
 						compoundDrawablePadding = 20
 						hint = getString(R.string.type_contact_form)
-						text = telegram?.toEditable()
+						text = userTemp.contact_forms["telegram"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
 						setHintTextColor(ContextCompat.getColor(context, R.color.textLight60))
@@ -479,13 +424,11 @@ class EditProfile : Fragment() {
 							dialogBinding.body.children.forEach { view ->
 								val input = view as EditText
 								val text = input.text.toString().trim()
-								val unmaskedText = Utils.unmask(text)
 
 								if (text.isEmpty()) return@forEach
 
 								binding.telegramOption.subtitle = text
-								updatedContactForms["telegram"] = unmaskedText
-								removedContactForms.remove("telegram")
+								userTemp.contact_forms["telegram"] = text
 							}
 
 							dialog.dismiss()
@@ -497,15 +440,14 @@ class EditProfile : Fragment() {
 					}
 
 					dialog.setOnDismissListener {
-						if (updatedContactForms["telegram"]?.isBlank() ?: true) {
+						if (userTemp.contact_forms["telegram"]?.isBlank() ?: true) {
 							button.isChecked = false
 						}
 					}
 				}
 			} else {
 				binding.telegramOption.subtitle = ""
-				updatedContactForms.remove("telegram")
-				removedContactForms.add("telegram")
+				userTemp.contact_forms.remove("telegram")
 			}
 		}
 	}

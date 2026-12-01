@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.auth
 
 import android.os.Bundle
 import android.util.Patterns
@@ -9,6 +9,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import br.com.colman.simplecpfvalidator.isCpf
+import com.unnebulous.consultapronta.AuthActivity
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.databinding.FragmentSignUpBinding
 import com.unnebulous.consultapronta.utils.UserTemp
 import com.unnebulous.consultapronta.utils.Utils

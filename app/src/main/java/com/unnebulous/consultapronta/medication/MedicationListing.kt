@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.medication
 
 import android.os.Bundle
 import android.util.Log
@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentMedicationListingBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.MedicationAdapter
@@ -15,7 +16,6 @@ import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
 import com.unnebulous.consultapronta.utils.extensions.popBackStack
 import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
-import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch

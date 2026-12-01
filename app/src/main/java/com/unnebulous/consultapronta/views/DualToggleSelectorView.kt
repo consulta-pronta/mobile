@@ -156,16 +156,6 @@ class DualToggleSelectorView @JvmOverloads constructor(
 		}
 	}
 
-	fun removeAllOptionBlocks() {
-		binding.apply {
-			firstText.alpha = 1f
-			firstText.isClickable = true
-
-			secondText.alpha = 1f
-			secondText.isClickable = true
-		}
-	}
-
 	private fun applyAttributes(attrs: AttributeSet) {
 		context.withStyledAttributes(attrs, R.styleable.DualToggleSelectorView) {
 			val firstOptionText = getString(R.styleable.DualToggleSelectorView_firstOptionText) ?: ContextCompat.getString(context, R.string.not_available)

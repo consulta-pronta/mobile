@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.graphics.Typeface
 import android.os.Bundle
@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.transition.TransitionManager
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.Professional
 import com.unnebulous.consultapronta.database.User

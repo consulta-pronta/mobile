@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.symptoms
 
 import android.os.Bundle
 import android.util.Log

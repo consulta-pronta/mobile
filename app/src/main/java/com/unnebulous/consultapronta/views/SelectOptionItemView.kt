@@ -10,7 +10,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.content.withStyledAttributes
 import com.unnebulous.consultapronta.utils.Utils
-import com.unnebulous.consultapronta.databinding.SelectOptionItemViewBinding
+import com.unnebulous.consultapronta.databinding.ViewSelectOptionItemBinding
 import androidx.core.view.isNotEmpty
 import androidx.core.view.isVisible
 import com.unnebulous.consultapronta.R
@@ -21,7 +21,7 @@ class SelectOptionItemView @JvmOverloads constructor(
 	defStyleAttr: Int = 0,
 	private var type: Utils.SelectOptionItemType = Utils.SelectOptionItemType.CHECKBOX
 ): LinearLayout(context, attrs, defStyleAttr) {
-	private val binding: SelectOptionItemViewBinding = SelectOptionItemViewBinding.inflate(
+	private val binding: ViewSelectOptionItemBinding = ViewSelectOptionItemBinding.inflate(
 		LayoutInflater.from(context),
 		this,
 		true

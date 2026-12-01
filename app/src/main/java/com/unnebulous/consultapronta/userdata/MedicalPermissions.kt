@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.graphics.Typeface
 import android.os.Bundle
@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.QuerySnapshot
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.MedicalPermission
 import com.unnebulous.consultapronta.database.Professional
@@ -39,6 +40,7 @@ import com.unnebulous.consultapronta.views.DualToggleSelectorView
 import com.unnebulous.consultapronta.views.SelectOptionItemView
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlin.collections.iterator
 import kotlin.sequences.forEach
 
 const val PERMISSION_MEDICATIONS = "prescribe_medications"

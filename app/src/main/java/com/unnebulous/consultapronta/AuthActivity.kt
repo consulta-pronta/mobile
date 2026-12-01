@@ -3,6 +3,7 @@ package com.unnebulous.consultapronta
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.unnebulous.consultapronta.auth.Onboarding
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.databinding.ActivityAuthBinding
 import com.unnebulous.consultapronta.utils.UserTemp

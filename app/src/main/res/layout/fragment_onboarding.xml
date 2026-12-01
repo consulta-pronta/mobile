@@ -7,7 +7,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".Onboarding">
+	tools:context=".auth.Onboarding">
 
 	<LinearLayout
 		android:id="@+id/logo_and_text"

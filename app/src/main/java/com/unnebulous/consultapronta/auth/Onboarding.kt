@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.auth
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

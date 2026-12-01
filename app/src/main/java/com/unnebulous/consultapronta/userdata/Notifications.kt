@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.os.Bundle
 import android.util.Log
@@ -10,6 +10,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.ListenerRegistration
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.Notification
 import com.unnebulous.consultapronta.databinding.FragmentNotificationsBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.NotificationsAdapter

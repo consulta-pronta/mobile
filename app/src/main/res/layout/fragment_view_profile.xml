@@ -7,7 +7,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".ViewProfile"
+	tools:context=".userdata.ViewProfile"
 	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"

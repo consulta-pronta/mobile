@@ -8,7 +8,7 @@
 	android:layout_height="match_parent"
 	android:fillViewport="true"
 
-	tools:context=".ViewReport"
+	tools:context=".report.ViewReport"
 	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<LinearLayout

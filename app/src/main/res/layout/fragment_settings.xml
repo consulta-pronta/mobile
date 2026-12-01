@@ -10,7 +10,7 @@
 	android:divider="@drawable/divider_default"
 	android:showDividers="middle"
 
-	tools:context=".Settings"
+	tools:context=".userdata.Settings"
 	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<TextView

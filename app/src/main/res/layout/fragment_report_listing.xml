@@ -10,7 +10,7 @@
 	android:showDividers="middle"
 	android:divider="@drawable/divider_default"
 
-	tools:context=".ReportListing"
+	tools:context=".report.ReportListing"
 	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<EditText

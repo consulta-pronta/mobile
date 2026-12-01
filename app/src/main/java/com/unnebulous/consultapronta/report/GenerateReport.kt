@@ -1,5 +1,4 @@
-
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.report
 
 import android.content.res.ColorStateList
 import android.os.Bundle
@@ -14,6 +13,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Timestamp
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.MedicalPermission
@@ -166,7 +166,7 @@ class GenerateReport : Fragment() {
 							subtitle = symptom.created_at?.toBrazilianLocale(requireContext()) ?: ""
 							setIcon(R.drawable.ic_document)
 							val checkbox = CheckBox(requireContext()).apply {
-								buttonTintList = ContextCompat.getColorStateList(context,R.color.light_checkbox_color)
+								buttonTintList = ContextCompat.getColorStateList(context, R.color.light_checkbox_color)
 								isChecked = !removedSymptomsList.contains(symptom.id)
 								setOnCheckedChangeListener { _, isChecked ->
 									if (isChecked) {

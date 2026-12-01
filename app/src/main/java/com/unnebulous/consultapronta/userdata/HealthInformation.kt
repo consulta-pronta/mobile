@@ -1,4 +1,4 @@
-package com.unnebulous.consultapronta
+package com.unnebulous.consultapronta.userdata
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
@@ -14,6 +14,7 @@ import androidx.core.view.forEach
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.firestore.FieldValue
+import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.DatabaseManager
 import com.unnebulous.consultapronta.database.Patient
 import com.unnebulous.consultapronta.databinding.FragmentHealthInformationBinding
