@@ -49,7 +49,7 @@ class AppointmentListing : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.my_consultations))
+			setScreenTitle(getString(R.string.screentitle_my_consultations))
 
 			setGoBackButtonOnClickListener {
 				popBackStack()

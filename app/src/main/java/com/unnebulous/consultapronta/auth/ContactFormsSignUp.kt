@@ -195,7 +195,7 @@ class ContactFormsSignUp : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = userTemp.contact_forms["email"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -265,7 +265,7 @@ class ContactFormsSignUp : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = userTemp.contact_forms["sms"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -336,7 +336,7 @@ class ContactFormsSignUp : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = userTemp.contact_forms["whatsapp"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -407,7 +407,7 @@ class ContactFormsSignUp : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = userTemp.contact_forms["telegram"]?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))

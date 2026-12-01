@@ -52,7 +52,7 @@ class ViewSymptomHistory : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.symptom_history_title))
+			setScreenTitle(getString(R.string.screentitle_symptom_history_title))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}

@@ -48,7 +48,7 @@
 			app:selectOptionType="complete"
 			app:textColor="@color/textLight"
 			app:completeLayoutIcon="@drawable/ic_email"
-			app:selectText="@string/input_email">
+			app:selectText="@string/hint_input_email">
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_email"
 
@@ -213,7 +213,7 @@
 			android:drawableStart="@drawable/ic_location"
 			android:drawablePadding="10dp"
 			android:drawableTint="@color/textDark"
-			android:hint="@string/location_input"
+			android:hint="@string/hint_location_input"
 			android:inputType="text"
 			android:textColor="@color/textDark"
 			android:textColorHint="@color/textDark60" />

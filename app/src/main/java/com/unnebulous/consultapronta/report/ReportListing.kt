@@ -60,7 +60,7 @@ class ReportListing : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.reports_screen_title))
+			setScreenTitle(getString(R.string.screentitle_reports_screen_title))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}
@@ -189,7 +189,7 @@ class ReportListing : Fragment() {
 				)
 
 				compoundDrawablePadding = 20
-				hint = getString(R.string.type_new_name)
+				hint = getString(R.string.hint_type_new_name)
 				setText(report.title)
 
 				setTextColor(ContextCompat.getColor(context, R.color.textLight))

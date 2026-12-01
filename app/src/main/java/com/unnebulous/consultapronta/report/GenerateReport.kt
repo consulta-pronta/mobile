@@ -72,7 +72,7 @@ class GenerateReport : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.gen_reports_screen_title))
+			setScreenTitle(getString(R.string.screentitle_gen_reports_screen_title))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}

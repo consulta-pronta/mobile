@@ -117,7 +117,7 @@ class RequestAppointment : Fragment() {
 
 						configBottomSheet { dialogBinding, dialog ->
 							dialogBinding.icon.isVisible = false
-							dialogBinding.title.text = getString(R.string.select_professional)
+							dialogBinding.title.text = getString(R.string.hint_search_professionals)
 
 							dialogBinding.body.apply {
 								for (professional in professionals) {

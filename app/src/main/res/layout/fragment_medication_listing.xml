@@ -15,7 +15,7 @@
 
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:hint="@string/search_medications_hint"
+		android:hint="@string/hint_search_medications"
 		android:textColorHint="@color/textDark60"
 		android:background="@drawable/shape_search_background"
 		android:drawableStart="@drawable/ic_search"

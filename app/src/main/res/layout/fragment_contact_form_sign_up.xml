@@ -55,7 +55,7 @@
 			app:selectOptionType="complete"
 			app:textColor="@color/textLight"
 			app:completeLayoutIcon="@drawable/ic_email"
-			app:selectText="@string/input_email"
+			app:selectText="@string/hint_input_email"
 			app:isChecked="true" >
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_email"

@@ -41,7 +41,7 @@ class AddMedication : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.register_medications_screen_title))
+			setScreenTitle(getString(R.string.screentitle_register_medications_screen_title))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="hint_medication_name">Escreva o nome do medicamento</string>
+	<string name="hint_type_consumption">Selecione o consumo</string>
+	<string name="hint_medication_dose_unit">Escreva a dose</string>
+	<string name="hint_unit">unidade</string>
+	<string name="hint_medication_frequency_unit">Escreva a frequencia</string>
+	<string name="hint_medication_duration">Escreva a duração em dias</string>
+	<string name="hint_medication_extra_instructions">Escreva instruções extras da dosagem</string>
+	<string name="hint_medication_notes">Outras informações (opcional)</string>
+	<string name="hint_location_input">Seu endereço</string>
+	<string name="hint_detail_symptom_area">Descreva seus sintomas com detalhes</string>
+	<string name="hint_detailed_explanation">Explicação detalhada</string>
+	<string name="hint_select_place">Selecione o local</string>
+	<string name="hint_exam_search">Buscar exames</string>
+	<string name="hint_reports_title_input">Título do relatório</string>
+	<string name="hint_input_email">Email</string>
+	<string name="hint_input_password">Senha</string>
+	<string name="hint_search_professionals">Pesquisar profissionais</string>
+	<string name="hint_search_medications">Buscar medicamentos</string>
+	<string name="hint_reports_search">Buscar relatórios</string>
+	<string name="hint_select_motivation">Selecione a motivação</string>
+	<string name="hint_give_more_symptom_details">Descreva seus sintomas com detalhes</string>
+	<string name="hint_type_hospital_name">Digite o nome do hospital</string>
+	<string name="hint_input_phone_number">Número de telefone</string>
+	<string name="hint_input_password_confirm">Confirmar senha</string>
+	<string name="hint_input_name">Nome</string>
+	<string name="hint_input_cpf">CPF</string>
+	<string name="hint_speciality">Especialidade</string>
+	<string name="hint_search">Pesquisar sintoma</string>
+	<string name="hint_question_symptom_area">Resuma seus sintomas</string>
+	<string name="hint_date">dd/mm/yyyy</string>
+	<string name="hint_hour">--:--</string>
+	<string name="hint_change_password_old_password">Senha atual</string>
+	<string name="hint_change_password_new_password">Nova senha</string>
+	<string name="hint_change_password_confirm_new_password">Confirmar nova senha</string>
+	<string name="hint_type_contact_form">Digite a forma de contato</string>
+	<string name="hint_type_new_name">Digite o novo nome</string>
+	<string name="hint_allergy_input">Nome da alergia</string>
+	<string name="hint_relative_input">Grau de parentesco</string>
+	<string name="hint_relative_problem_input">Condição do familiar</string>
+	<string name="hint_search_professionals_email">Pesquise o profissional pelo e-mail e envie uma solicitação de acesso</string>
+</resources>

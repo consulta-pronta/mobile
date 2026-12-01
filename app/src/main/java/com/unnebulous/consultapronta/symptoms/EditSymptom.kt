@@ -69,7 +69,7 @@ class EditSymptom : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.title_edit_page))
+			setScreenTitle(getString(R.string.screentitle_title_edit_page))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}

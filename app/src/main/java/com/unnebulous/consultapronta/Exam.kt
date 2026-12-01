@@ -40,7 +40,7 @@ class Exam : Fragment() {
 		super.onViewCreated(view, savedInstanceState)
 		updateHeader {
 			changeHeaderType(Utils.HeaderType.TITLED, true)
-			setScreenTitle(getString(R.string.title_exam_page))
+			setScreenTitle(getString(R.string.screentitle_title_exam_page))
 			setGoBackButtonOnClickListener {
 				popBackStack()
 			}

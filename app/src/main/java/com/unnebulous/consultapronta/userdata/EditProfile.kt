@@ -238,7 +238,7 @@ class EditProfile : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = email?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -315,7 +315,7 @@ class EditProfile : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = sms?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -389,7 +389,7 @@ class EditProfile : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = whatsapp?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))
@@ -463,7 +463,7 @@ class EditProfile : Fragment() {
 							null
 						)
 						compoundDrawablePadding = 20
-						hint = getString(R.string.type_contact_form)
+						hint = getString(R.string.hint_type_contact_form)
 						text = telegram?.toEditable()
 
 						setTextColor(ContextCompat.getColor(context, R.color.textLight))

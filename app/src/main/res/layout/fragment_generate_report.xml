@@ -33,7 +33,7 @@
 			android:drawableStart="@drawable/ic_reports"
 			android:drawablePadding="10dp"
 			android:drawableTint="@color/primaryDark"
-			android:hint="@string/reports_title_input_hint"
+			android:hint="@string/hint_reports_title_input"
 			android:inputType="text"
 			android:autofillHints="name"
 

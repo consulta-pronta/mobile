@@ -189,7 +189,7 @@ class ViewReport : Fragment() {
 									null
 								)
 								compoundDrawablePadding = 20
-								hint = getString(R.string.type_new_name)
+								hint = getString(R.string.hint_type_new_name)
 
 								setText(report.title)
 								setTextColor(ContextCompat.getColor(requireContext(), R.color.textLight))

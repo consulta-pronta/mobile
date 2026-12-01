@@ -13,7 +13,7 @@
 
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:text="@string/search_professionals_email"
+		android:text="@string/hint_search_professionals_email"
 		android:textColor="@color/textDark"
 
 		app:layout_constraintTop_toTopOf="parent"
@@ -29,7 +29,7 @@
 		android:drawableStart="@drawable/ic_email"
 		android:drawablePadding="10dp"
 		android:drawableTint="@color/textLight"
-		android:hint="@string/input_email"
+		android:hint="@string/hint_input_email"
 		android:inputType="textEmailAddress"
 		android:textColor="@color/textLight"
 		android:textColorHint="@color/textLight60"
