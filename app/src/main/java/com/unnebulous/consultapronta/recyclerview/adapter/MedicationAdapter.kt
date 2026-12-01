@@ -24,6 +24,8 @@ class   MedicationAdapter: ListAdapter<
 	Medication,
 	MedicationAdapter.MedicationViewHolder
 >(MedicationComparator()) {
+	var onMedicationClickListener: ((Medication) -> Unit)? = null
+
 	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MedicationViewHolder {
 		val binding = CardMedicationBinding.inflate(
 			LayoutInflater.from(parent.context),
@@ -76,25 +78,32 @@ class   MedicationAdapter: ListAdapter<
 
 					medicationName.text = name
 
-					val frequencyUnitString = (
-						if (frequency_value.toInt() > 1) frequency_unit.plural
-						else frequency_unit.display
-					).lowercase()
-					useTime.text = context.getString(
-						R.string.medication_card_use_time,
-						dose_value.toInt(),
-						dose_unit.unit,
-						frequency_value.toInt(),
-						frequencyUnitString,
-					)
+					useTime.text = "${getDoseString()} (${context.getString(R.string.medication_details_every_format, getFrequencyString())})"
 
-					typeUsage.text = context.getString(
-						R.string.medication_card_type_usage,
-						route.display.lowercase(),
-					)
+					val todayStr = Timestamp.now().toISODate(root.context)
+
+					(itemView.getTag(R.id.checkbox) as? com.google.firebase.firestore.ListenerRegistration)?.remove()
 
 					val today = Timestamp.now().toISODate(context)
 					checkbox.isChecked = wasTakenOn(today)
+					val listener = medication.listenDoseLogs(todayStr, onSuccess = { doseStatuses ->
+						val schedule = medication.getSchedule(todayStr, doseStatuses)
+						val highlightedKey = medication.getHighlightedDoseKey(schedule)
+						val nextDoseItem = schedule.firstOrNull { it.key == highlightedKey }
+
+						checkbox.setOnCheckedChangeListener(null)
+						if (nextDoseItem == null) {
+							checkbox.visibility = android.view.View.INVISIBLE
+							nextDose.text = context.getString(R.string.medication_card_no_dose)
+						} else {
+							checkbox.visibility = android.view.View.VISIBLE
+							checkbox.isChecked = nextDoseItem.taken
+							val label = medication.getDoseHighlightLabel(nextDoseItem)
+							nextDose.text = when (label) {
+								"Próxima dose" -> context.getString(R.string.medication_card_next_dose, nextDoseItem.time)
+								"Dose pendente" -> context.getString(R.string.medication_card_pending_dose, nextDoseItem.time)
+								else -> context.getString(R.string.medication_card_last_checked, nextDoseItem.time)
+							}
 
 					checkbox.setOnCheckedChangeListener { _, bool ->
 						itemView.findViewTreeLifecycleOwner()?.lifecycleScope?.launch {
@@ -105,8 +114,23 @@ class   MedicationAdapter: ListAdapter<
 								Log.i(Medication.COLLECTION_NAME, "setMedicationChecked:success")
 							} catch (e: Exception) {
 								Log.e(Medication.COLLECTION_NAME, "setMedicationChecked:failure", e)
+							checkbox.setOnCheckedChangeListener { _, bool ->
+								itemView.findViewTreeLifecycleOwner()?.lifecycleScope?.launch {
+									try {
+										medication.updateDoseLog(nextDoseItem.key, bool)
+										Log.i(Medication.COLLECTION_NAME, "updateDoseLogCard:success")
+									} catch (e: Exception) {
+										Log.e(Medication.COLLECTION_NAME, "updateDoseLogCard:failure", e)
+									}
+								}
 							}
 						}
+					})
+
+					itemView.setTag(R.id.checkbox, listener)
+
+					root.setOnClickListener {
+						onItemClick?.invoke(medication)
 					}
 				}
 			}

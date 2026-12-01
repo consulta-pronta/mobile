@@ -64,7 +64,9 @@ class AddMedication : Fragment() {
 			registerMedicationButton.setOnClickListener {
 				val name = medicationNameInput.text.toString()
 
-				val route = Utils.MedicationRoute.fromDisplay(medicationRouteSelect.text.toString())
+				val route = Utils.MedicationRoute.fromDisplay( // tipo de consumo
+					medicationRouteSelect.text.toString()
+				)
 
 				val dose = binding.medicationDoseValue.text.toString().toDoubleOrNull()
 				val doseUnit = Utils.MedicationDoseUnit.fromDisplay(medicationDoseUnit.text.toString())
@@ -96,6 +98,7 @@ class AddMedication : Fragment() {
 							dose = Pair(dose, doseUnit),
 							frequency = Pair(frequency, frequencyUnit),
 							duration_days = duration ?: 0,
+							start_at = com.google.firebase.Timestamp.now(),
 							custom_instructions = customInstructions,
 							notes = notes,
 						).toMap()).await()

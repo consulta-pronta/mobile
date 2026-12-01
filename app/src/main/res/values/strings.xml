@@ -132,6 +132,10 @@
 	<string name="medication_notes_title">Anotações</string>
 	<string name="medication_card_use_time">%1$d %2$s a cada %3$d %4$s</string>
 	<string name="medication_card_type_usage">Consumo %1$s</string>
+	<string name="medication_card_last_checked">Última vez: %1$s</string>
+	<string name="medication_card_next_dose">Próxima dose: %1$s</string>
+	<string name="medication_card_no_dose">Sem dose hoje</string>
+	<string name="medication_card_pending_dose">Dose pendente: %1$s</string>
 	<string name="close">Fechar</string>
 	<string name="type_valid_name">Digite um nome válido</string>
 	<string name="days">dias</string>
@@ -304,9 +308,22 @@
 	<string name="content_desc_show_options">Mostrar opções</string>
 	<string name="content_desc_notifications">Ir para notificações</string>
 	<string name="content_desc_add_medication">Adicionar medicamento</string>
-
 	<string name="placeholder_date">1 de jan. de 1970</string>
 	<string name="placeholder_number">10</string>
 	<string name="easter_fetching_patient">Como que tá pegando paciente???</string>
 	<string name="DATE_FORMAT">dd/MM/yyyy</string>
+	<string name="medication_details_screen_title">Detalhes do medicamento</string>
+	<string name="medication_details_dose_label">Dosagem</string>
+	<string name="medication_details_route_label">Via</string>
+	<string name="medication_details_frequency_label">Frequência</string>
+	<string name="medication_details_duration_label">Duração</string>
+	<string name="medication_details_period_label">Período</string>
+	<string name="medication_details_every_format">A cada %1$s</string>
+	<string name="medication_details_days_format">%1$d dias</string>
+	<string name="medication_details_today_title">Doses de hoje</string>
+	<string name="medication_details_today_check">Marcar como tomado</string>
+	<string name="medication_details_per_dose_format">%1$s por dose</string>
+	<string name="medication_no_doses_today">Nenhuma dose programada para esta data.</string>
+	<string name="medication_details_instructions_title">Orientações</string>
+	<string name="medication_details_prescribed_by">Prescrito por: %1$s</string>
 </resources>
