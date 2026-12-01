@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".MedicalPermissions">
+	tools:context=".MedicalPermissions"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
@@ -66,6 +67,7 @@
 				android:layout_width="35dp"
 				android:layout_height="35dp"
 				android:src="@drawable/ic_shield"
+				android:importantForAccessibility="no"
 
 				app:tint="@color/textLight"
 				app:layout_constraintStart_toStartOf="parent"
@@ -79,7 +81,6 @@
 				android:text="@string/medical_permissions_screen_text" />
 
 		</LinearLayout>
-
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
@@ -94,7 +95,9 @@
 			android:layout_height="wrap_content"
 			android:nestedScrollingEnabled="false"
 
-			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
 
+			tools:listitem="@layout/card_professional_medical_permissions"
+			tools:itemCount="2" />
 	</LinearLayout>
 </androidx.core.widget.NestedScrollView>

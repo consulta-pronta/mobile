@@ -7,8 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".ViewSymptomHistory">
-
+	tools:context=".ViewSymptomHistory"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<Button
 		android:id="@+id/edit_symptom"
 
@@ -25,7 +25,6 @@
 		app:iconGravity="textStart"
 		app:iconTint="@color/primaryDark"
 		app:iconSize="30dp"
-
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintLeft_toLeftOf="parent"/>
 
@@ -43,6 +42,4 @@
 
 		tools:itemCount="2"
 		tools:listitem="@layout/card_symptom_history"/>
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -10,7 +10,8 @@
 	android:divider="@drawable/divider_default"
 	android:showDividers="middle"
 
-	tools:context=".Settings">
+	tools:context=".Settings"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<TextView
 		android:layout_width="wrap_content"
@@ -47,7 +48,6 @@
 				app:thumbTint="@color/textLight"
 				app:track="@drawable/shape_switch_background"
 				app:trackTint="@color/switch_color" />
-
 		</com.unnebulous.consultapronta.views.SelectOptionItemView>
 
 		<com.unnebulous.consultapronta.views.SelectOptionItemView
@@ -68,7 +68,6 @@
 				app:thumbTint="@color/textLight"
 				app:track="@drawable/shape_switch_background"
 				app:trackTint="@color/switch_color" />
-
 		</com.unnebulous.consultapronta.views.SelectOptionItemView>
 
 	</LinearLayout>
@@ -89,7 +88,6 @@
 		android:divider="@drawable/divider_options_list"
 		android:padding="@dimen/default_card_padding"
 		android:orientation="vertical">
-
 		<com.unnebulous.consultapronta.views.OptionItemView
 			android:id="@+id/alter_password_option"
 

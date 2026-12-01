@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".More">
+	tools:context=".More"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -15,8 +16,7 @@
 		android:orientation="vertical"
 		android:showDividers="middle"
 		android:divider="@drawable/divider_default"
-		android:gravity="center_horizontal"
-		android:paddingTop="@dimen/default_header_screen_content_spacing">
+		android:gravity="center_horizontal">
 
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="match_parent"
@@ -176,28 +176,6 @@
 
 				app:text="@string/settings"
 				app:iconSrc="@drawable/ic_cog" />
-
-			<!-- TODO: Readicionar Politica de Privacidade -->
-			<com.unnebulous.consultapronta.views.OptionItemView
-				android:id="@+id/privacy_policy_button"
-				android:visibility="gone"
-
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-
-				app:text="@string/privacy_policy"
-				app:iconSrc="@drawable/ic_shield_person" />
-
-			<!-- TODO: Readicionar Termos de Uso -->
-			<com.unnebulous.consultapronta.views.OptionItemView
-				android:id="@+id/terms_of_use_button"
-				android:visibility="gone"
-
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-
-				app:text="@string/terms_of_use"
-				app:iconSrc="@drawable/ic_password_lock" />
 		</LinearLayout>
 
 		<LinearLayout
@@ -220,18 +198,6 @@
 				app:text="@string/clean_cache"
 				app:iconSrc="@drawable/ic_bin" />
 
-			<!-- TODO: Readicionar exclusão de dados -->
-			<com.unnebulous.consultapronta.views.OptionItemView
-				android:id="@+id/delete_account_button"
-				android:visibility="gone"
-
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-
-				app:text="@string/delete_account"
-				app:iconSrc="@drawable/ic_bin"
-				app:color="@color/error" />
-
 			<com.unnebulous.consultapronta.views.OptionItemView
 				android:id="@+id/exit_account_button"
 
@@ -242,15 +208,5 @@
 				app:iconSrc="@drawable/ic_logout"
 				app:color="@color/error" />
 		</LinearLayout>
-
-		<TextView
-			android:id="@+id/last_time_syncronized"
-
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-
-			tools:text="@string/placeholder" />
-
 	</LinearLayout>
-
 </ScrollView>

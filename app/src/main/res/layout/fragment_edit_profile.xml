@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".EditProfile">
+	tools:context=".EditProfile"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -48,7 +49,6 @@
 			app:textColor="@color/textLight"
 			app:completeLayoutIcon="@drawable/ic_email"
 			app:selectText="@string/input_email">
-
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_email"
 
@@ -71,7 +71,6 @@
 			app:textColor="@color/textLight"
 			app:completeLayoutIcon="@drawable/ic_sms"
 			app:selectText="@string/sms_contact_form">
-
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_sms"
 
@@ -95,7 +94,6 @@
 			app:completeLayoutIcon="@drawable/ic_whatsapp_app"
 			app:selectText="@string/whatsapp_contact_form"
 			app:showIconAsRaw="true">
-
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_whatsapp"
 
@@ -119,7 +117,6 @@
 			app:completeLayoutIcon="@drawable/ic_telegram_app"
 			app:selectText="@string/telegram_contact_form"
 			app:showIconAsRaw="true">
-
 			<androidx.appcompat.widget.SwitchCompat
 				android:id="@+id/switch_telegram"
 
@@ -188,7 +185,6 @@
 			app:startIconDrawable="@drawable/ic_transgender"
 			app:startIconTint="@color/textDark"
 			app:hintEnabled="false">
-
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
 				android:id="@+id/gender_identity_input"
 
@@ -199,7 +195,6 @@
 				android:padding="@dimen/default_card_padding"
 				android:textColor="@color/textDark"
 				android:textColorHint="@color/textDark60" />
-
 		</com.google.android.material.textfield.TextInputLayout>
 
 		<TextView

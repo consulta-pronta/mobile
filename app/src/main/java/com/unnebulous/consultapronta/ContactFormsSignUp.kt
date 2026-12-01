@@ -36,7 +36,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 
 @SuppressLint("UseCompatTextViewDrawableApis")
-class ContactFormsSIgnUp : Fragment() {
+class ContactFormsSignUp : Fragment() {
 
 	private var _binding: FragmentContactFormSignUpBinding? = null
 	private val binding get() = _binding!!

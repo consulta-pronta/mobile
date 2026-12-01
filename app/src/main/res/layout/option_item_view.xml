@@ -10,7 +10,9 @@
 	android:paddingBottom="8dp"
 	android:paddingEnd="6dp"
 	android:paddingStart="6dp"
-	android:background="?attr/selectableItemBackground">
+	android:background="?attr/selectableItemBackground"
+
+	tools:background="@color/surface">
 
 	<androidx.appcompat.widget.AppCompatImageView
 		android:id="@+id/icon"
@@ -29,7 +31,7 @@
 		android:layout_height="wrap_content"
 		android:textColor="@color/primaryDark"
 
-		tools:text="@string/placeholder" />
+		tools:text="@tools:sample/lorem[1]" />
 
 	<Space
 		android:layout_width="0dp"

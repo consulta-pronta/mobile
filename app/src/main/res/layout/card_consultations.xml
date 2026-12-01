@@ -4,9 +4,9 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 
-	android:orientation="vertical"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
+	android:orientation="vertical"
 	android:background="@drawable/shape_rounded_background"
 	android:backgroundTint="@color/surface"
 	android:padding="@dimen/default_card_padding"
@@ -79,7 +79,9 @@
 			android:text="@string/accept"
 
 			app:cornerRadius="@dimen/big_button_corner_radius"
-			app:backgroundTint="@color/accent" />
+			app:backgroundTint="@color/accent"
+
+			tools:ignore="ButtonStyle" />
 
 		<Button
 			android:id="@+id/negative_button"
@@ -92,7 +94,9 @@
 			android:textColor="@color/textLight"
 
 			app:cornerRadius="@dimen/big_button_corner_radius"
-			app:backgroundTint="@color/primary" />
+			app:backgroundTint="@color/primary"
+
+			tools:ignore="ButtonStyle" />
 	</LinearLayout>
 
 </LinearLayout>

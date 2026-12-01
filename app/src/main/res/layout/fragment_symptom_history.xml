@@ -7,8 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".SymptomHistory">
-
+	tools:context=".SymptomHistory"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<EditText
 		android:id="@+id/search"
 
@@ -27,8 +27,7 @@
 
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		/>
+		app:layout_constraintTop_toTopOf="parent"/>
 
 	<com.unnebulous.consultapronta.views.FilterView
 		android:id="@+id/filter"
@@ -52,7 +51,7 @@
 		app:isOrderByFilter="true" />
 
 	<androidx.recyclerview.widget.RecyclerView
-		android:id="@+id/historico_sintoma_recyclerview"
+		android:id="@+id/recyclerview"
 
 		android:layout_width="match_parent"
 		android:layout_height="0dp"
@@ -64,6 +63,7 @@
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
-		/>
 
+		tools:listitem="@layout/card_symptom"
+		tools:itemCount="1"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

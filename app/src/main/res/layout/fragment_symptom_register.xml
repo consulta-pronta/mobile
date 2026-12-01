@@ -2,10 +2,12 @@
 <ScrollView
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
 
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	>
+
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
@@ -24,8 +26,7 @@
 			app:drawableStartCompat="@drawable/ic_asterisk"
 			app:drawableTint="@color/error"
 			app:layout_constraintTop_toTopOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent"/>
 
 		<EditText
 			android:id="@+id/question_symptom_area"
@@ -36,12 +37,11 @@
 			android:layout_marginTop="@dimen/default_card_padding"
 			android:hint="@string/question_symptom_area"
 			android:inputType="text"
-			android:autofillHints="symptons"
+			android:importantForAutofill="no"
 
 			app:layout_constraintTop_toBottomOf="@id/question_symptom"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			/>
+			app:layout_constraintEnd_toEndOf="parent"/>
 
 		<TextView
 			android:id="@+id/detail_symptom"
@@ -55,8 +55,7 @@
 			app:drawableStartCompat="@drawable/ic_asterisk"
 			app:drawableTint="@color/error"
 			app:layout_constraintTop_toBottomOf="@id/question_symptom_area"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent"/>
 
 		<EditText
 			android:id="@+id/detail_symptom_area"
@@ -68,12 +67,11 @@
 			android:hint="@string/detail_symptom_area"
 			android:gravity="start"
 			android:inputType="textMultiLine"
-			android:autofillHints="description"
+			android:importantForAutofill="no"
 
 			app:layout_constraintTop_toBottomOf="@id/detail_symptom"
 			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			/>
+			app:layout_constraintEnd_toEndOf="parent" />
 
 		<TextView
 			android:id="@+id/symptom_event"
@@ -87,8 +85,7 @@
 			app:drawableStartCompat="@drawable/ic_asterisk"
 			app:drawableTint="@color/error"
 			app:layout_constraintTop_toBottomOf="@id/detail_symptom_area"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent" />
 
 		<TextView
 			android:id="@+id/date"
@@ -100,8 +97,7 @@
 			android:textSize="14sp"
 
 			app:layout_constraintTop_toBottomOf="@+id/symptom_event"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent" />
 
 		<Button
 			android:id="@+id/date_select"
@@ -128,11 +124,9 @@
 			android:layout_marginTop="@dimen/default_card_padding"
 			android:text="@string/hour_title"
 			android:textSize="14sp"
-			android:autofillHints="hour"
 
 			app:layout_constraintTop_toBottomOf="@+id/symptom_event"
-			app:layout_constraintStart_toStartOf="@id/time_select"
-			/>
+			app:layout_constraintStart_toStartOf="@id/time_select"/>
 
 		<Button
 			android:id="@+id/time_select"
@@ -148,8 +142,7 @@
 
 			app:backgroundTint="@color/white"
 			app:layout_constraintTop_toBottomOf="@id/time"
-			app:layout_constraintEnd_toEndOf="parent"
-			/>
+			app:layout_constraintEnd_toEndOf="parent" />
 
 		<TextView
 			android:id="@+id/symptom_body_part"
@@ -163,8 +156,7 @@
 			app:drawableStartCompat="@drawable/ic_asterisk"
 			app:drawableTint="@color/error"
 			app:layout_constraintTop_toBottomOf="@id/date_select"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent" />
 
 		<com.google.android.material.textfield.TextInputLayout
 			style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -189,7 +181,6 @@
 			app:layout_constraintTop_toBottomOf="@id/symptom_body_part"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintEnd_toEndOf="parent">
-
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
 				android:id="@+id/body_part_spinner"
 
@@ -205,9 +196,7 @@
 				android:drawablePadding="12dp"
 				android:drawableTint="@color/primary"
 				android:paddingStart="16dp"
-				android:paddingEnd="16dp"
-				/>
-
+				android:paddingEnd="16dp"/>
 		</com.google.android.material.textfield.TextInputLayout>
 
 		<TextView
@@ -222,8 +211,7 @@
 			app:drawableStartCompat="@drawable/ic_asterisk"
 			app:drawableTint="@color/error"
 			app:layout_constraintTop_toBottomOf="@id/body_part_dropdown"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
+			app:layout_constraintStart_toStartOf="parent"/>
 
 		<com.google.android.material.slider.Slider
 			android:id="@+id/intensity_slider"
@@ -291,58 +279,6 @@
 
 		</LinearLayout>
 
-		<TextView
-			android:id="@+id/image"
-
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/default_card_padding"
-			android:text="@string/picture"
-			android:visibility="gone"
-
-			app:layout_constraintTop_toBottomOf="@+id/intensity_labels"
-			app:layout_constraintStart_toStartOf="parent"
-			/>
-
-		<LinearLayout
-			android:id="@+id/image_upload"
-
-			android:layout_width="0dp"
-			android:layout_height="100dp"
-			android:layout_marginTop="8dp"
-			android:background="@drawable/img_upload_area"
-			android:clickable="true"
-			android:focusable="true"
-			android:gravity="center"
-			android:orientation="vertical"
-			android:padding="8dp"
-			android:visibility="gone"
-
-			app:layout_constraintTop_toBottomOf="@id/image"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintEnd_toEndOf="parent">
-
-			<ImageView
-				android:id="@+id/camera_icon"
-
-				android:layout_width="28dp"
-				android:layout_height="28dp"
-				android:src="@drawable/ic_camera"
-
-				app:tint="@android:color/white" />
-
-			<TextView
-				android:id="@+id/image_upload_text"
-
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="5dp"
-				android:text="@string/img_instructions"
-				android:textColor="@android:color/white"
-				android:textSize="12sp" />
-
-		</LinearLayout>
-
 		<Button
 			android:id="@+id/symptom_register"
 
@@ -354,7 +290,7 @@
 			android:insetBottom="0dp"
 
 			app:backgroundTint="@color/accent"
-			app:layout_constraintTop_toBottomOf="@id/image_upload"
+			app:layout_constraintTop_toBottomOf="@id/intensity_labels"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:cornerRadius="@dimen/big_button_corner_radius"

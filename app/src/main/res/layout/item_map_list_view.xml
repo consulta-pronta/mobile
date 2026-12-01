@@ -10,7 +10,6 @@
 	android:divider="@drawable/divider_list"
 	android:showDividers="middle"
 	android:baselineAligned="false">
-
 	<FrameLayout
 		android:id="@+id/key_frame"
 
@@ -43,7 +42,6 @@
 		android:paddingHorizontal="10dp"
 		android:paddingVertical="5dp"
 		android:orientation="horizontal">
-
 		<TextView
 			android:id="@+id/value"
 
@@ -75,7 +73,5 @@
 
 				app:tint="@color/textDark" />
 		</FrameLayout>
-
 	</androidx.constraintlayout.widget.ConstraintLayout>
-
 </LinearLayout>

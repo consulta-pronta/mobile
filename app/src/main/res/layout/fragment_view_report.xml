@@ -8,7 +8,8 @@
 	android:layout_height="match_parent"
 	android:fillViewport="true"
 
-	tools:context=".ViewReport">
+	tools:context=".ViewReport"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -89,7 +90,7 @@
 					android:textStyle="bold"
 					android:textColor="@color/primaryDark"
 
-					tools:text="@string/placeholder" />
+					tools:text="@tools:sample/lorem[1]" />
 
 				<TextView
 					android:id="@+id/most_affected_area_num_register"
@@ -128,13 +129,11 @@
 				android:layout_columnWeight="1"
 				android:layout_gravity="fill"
 				android:padding="@dimen/default_card_padding">
-
 				<com.github.mikephil.charting.charts.LineChart
 					android:id="@+id/chart"
 
 					android:layout_width="match_parent"
 					android:layout_height="match_parent" />
-
 			</LinearLayout>
 		</GridLayout>
 

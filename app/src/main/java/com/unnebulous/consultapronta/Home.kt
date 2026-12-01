@@ -13,6 +13,7 @@ import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
 import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
@@ -78,7 +79,10 @@ class Home : Fragment() {
 				changeFragmentWithBackStack(SymptomHistory())
 			}
 
-			recentsRecycler.adapter = adapter
+			recentsRecycler.apply {
+				this.adapter = adapter
+				this.addItemDecoration(recyclerviewSpacing)
+			}
 
 			lifecycleScope.launch {
 				val queryResult = Symptom.collection.get().await()

@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".MedicationListing">
+	tools:context=".MedicationListing"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<EditText
 		android:id="@+id/search"
@@ -46,6 +47,7 @@
 			android:layout_width="35dp"
 			android:layout_height="35dp"
 			android:src="@drawable/ic_clock"
+			android:importantForAccessibility="no"
 
 			app:tint="@color/textLight"
 			app:layout_constraintStart_toStartOf="parent"
@@ -57,7 +59,6 @@
 			android:textSize="14sp"
 			android:layout_marginStart="@dimen/default_inner_elements_spacing"
 			android:text="@string/medications_check_advice" />
-
 	</LinearLayout>
 
 	<LinearLayout
@@ -93,6 +94,8 @@
 			android:insetBottom="0dp"
 			android:insetLeft="0dp"
 			android:insetRight="0dp"
+			android:importantForAccessibility="yes"
+			android:contentDescription="@string/content_desc_add_medication"
 
 			app:icon="@drawable/ic_add_circle"
 			app:iconSize="34dp"
@@ -106,13 +109,15 @@
 
 		android:layout_width="match_parent"
 		android:layout_height="0dp"
-		android:orientation="vertical"
 		android:layout_marginTop="@dimen/default_inner_elements_spacing"
 
 		app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
 		app:layout_constraintTop_toBottomOf="@+id/medications_title_layout"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent" />
+		app:layout_constraintEnd_toEndOf="parent"
+
+		tools:listitem="@layout/card_medication"
+		tools:itemCount="3" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -38,8 +38,6 @@ class NavbarView @JvmOverloads constructor(
 		clipChildren = false
 		clipToPadding = false
 
-		applyAttributes()
-
 		currentButton = Utils.NavbarButton.FIRST
 	}
 
@@ -77,18 +75,6 @@ class NavbarView @JvmOverloads constructor(
 				setColor(button, textDark)
 			}
 		}
-	}
-
-	private fun applyAttributes() {
-		binding.secondElementIcon.setImageResource(R.drawable.ic_history)
-		binding.secondElementText.text =
-			context.getString(R.string.navbar_second_element_patient_text)
-
-		binding.mainButtonIcon.setImageResource(R.drawable.ic_add_circle)
-
-		binding.fourthElementIcon.setImageResource(R.drawable.ic_hospital)
-		binding.fourthElementText.text =
-			context.getString(R.string.navbar_fourth_element_patient_text)
 	}
 
 	private fun getButtonIconByEnum(button: Utils.NavbarButton): ImageView {

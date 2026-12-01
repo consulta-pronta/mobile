@@ -9,7 +9,6 @@
 	android:paddingEnd="@dimen/default_header_side_padding"
 	android:background="?colorPrimary"
 	android:elevation="50dp" >
-
 	<ImageView
 		android:layout_width="158dp"
 		android:layout_height="wrap_content"
@@ -29,11 +28,12 @@
 
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
+		android:importantForAccessibility="yes"
+		android:contentDescription="@string/content_desc_notifications"
 
 		app:icon="@drawable/ic_notification"
 		app:iconSize="24dp"
 		app:iconTint="@color/textLight"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintEnd_toEndOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

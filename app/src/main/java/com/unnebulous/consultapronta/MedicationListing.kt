@@ -16,6 +16,7 @@ import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStac
 import com.unnebulous.consultapronta.utils.extensions.popBackStack
 import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
 import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -47,7 +48,7 @@ class MedicationListing : Fragment() {
 				popBackStack()
 			}
 		}
-		resetNavbarEntryActive()
+		setNavbarEntryActive(Utils.NavbarButton.FOURTH)
 		binding.apply {
 			applyBoldTextIfEnabled(root)
 

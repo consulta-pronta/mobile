@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".ViewExternalProfile">
+	tools:context=".ViewExternalProfile"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
@@ -144,6 +145,7 @@
 				android:layout_height="wrap_content"
 				android:padding="10dp"
 				android:rotation="90"
+				android:importantForAccessibility="no"
 
 				app:icon="@drawable/ic_chevron_generic"
 				app:iconSize="30dp"
@@ -161,8 +163,7 @@
 
 				app:layout_constraintStart_toEndOf="@id/minimize_external_user_data_layout_button"
 				app:layout_constraintTop_toTopOf="@id/minimize_external_user_data_layout_button"
-				app:layout_constraintBottom_toBottomOf="@id/minimize_external_user_data_layout_button"
-				/>
+				app:layout_constraintBottom_toBottomOf="@id/minimize_external_user_data_layout_button" />
 
 			<LinearLayout
 				android:id="@+id/external_user_data_card"
@@ -177,9 +178,6 @@
 				android:padding="@dimen/default_card_padding"
 
 				app:layout_constraintTop_toBottomOf="@id/minimize_external_user_data_layout_button" />
-
 		</androidx.constraintlayout.widget.ConstraintLayout>
-
 	</androidx.constraintlayout.widget.ConstraintLayout>
-
 </ScrollView>

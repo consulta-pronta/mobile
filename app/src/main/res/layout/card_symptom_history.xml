@@ -51,7 +51,7 @@
 			android:textStyle="bold"
 			android:textSize="20sp"
 
-			tools:text="@string/placeholder" />
+			tools:text="@tools:sample/lorem[1]" />
 
 		<TextView
 			android:id="@+id/description_text"
@@ -63,13 +63,12 @@
 			android:maxLines="3"
 			android:ellipsize="end"
 
-			tools:text="@string/very_long_placeholder"/>
+			tools:text="@tools:sample/lorem[30]"/>
 
 		<com.unnebulous.consultapronta.views.LocationChipView
 			android:id="@+id/locationChip"
+
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content" />
-
 	</LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

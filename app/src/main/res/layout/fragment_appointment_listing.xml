@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".AppointmentListing">
+	tools:context=".AppointmentListing"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -15,7 +16,6 @@
 		android:orientation="vertical"
 		android:divider="@drawable/divider_default"
 		android:showDividers="middle">
-
 		<Button
 			android:id="@+id/request_consultation"
 
@@ -42,7 +42,10 @@
 			android:layout_height="wrap_content"
 			android:nestedScrollingEnabled="false"
 
-			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+			tools:listitem="@layout/card_consultations"
+			tools:itemCount="1" />
 
 		<TextView
 			android:layout_width="wrap_content"
@@ -58,7 +61,10 @@
 			android:layout_height="wrap_content"
 			android:nestedScrollingEnabled="false"
 
-			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+			tools:listitem="@layout/card_consultations"
+			tools:itemCount="1"/>
 
 		<TextView
 			android:layout_width="wrap_content"
@@ -74,7 +80,10 @@
 			android:layout_height="wrap_content"
 			android:nestedScrollingEnabled="false"
 
-			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+			tools:listitem="@layout/card_consultations"
+			tools:itemCount="1"/>
 
 	</LinearLayout>
 

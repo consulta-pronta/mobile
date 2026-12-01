@@ -24,10 +24,10 @@
 
 	<LinearLayout
 		android:id="@+id/medication_main"
+
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
 		android:layout_marginStart="@dimen/default_drawable_icon_padding"
-
 		android:layout_marginEnd="@dimen/default_drawable_icon_padding"
 		android:orientation="vertical"
 
@@ -43,7 +43,7 @@
 			android:textColor="@color/primaryDark"
 			android:textStyle="bold"
 
-			tools:text="@string/placeholder" />
+			tools:text="@tools:sample/lorem[1]" />
 
 		<TextView
 			android:id="@+id/use_time"
@@ -75,8 +75,8 @@
 
 		app:buttonIconTint="@color/dark_checkbox_color"
 		app:buttonTint="@color/textDark"
-		app:layout_constraintBottom_toBottomOf="@+id/medication_main"
 		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintTop_toTopOf="@+id/medication_main" />
+		app:layout_constraintTop_toTopOf="@+id/medication_main"
+		app:layout_constraintBottom_toBottomOf="@+id/medication_main" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

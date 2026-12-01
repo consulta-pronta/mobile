@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
@@ -18,12 +17,13 @@
 
 		android:layout_width="44dp"
 		android:layout_height="44dp"
+		android:importantForAccessibility="no"
 
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintTop_toTopOf="parent"
 		app:tint="@color/primaryDark"
 
-		tools:src="@drawable/ic_info"/>
+		tools:src="@drawable/ic_info" />
 
 	<ImageView
 		android:id="@+id/exam_state_icon"
@@ -32,25 +32,26 @@
 		android:layout_height="20dp"
 		android:background="@drawable/shape_circular_button"
 		android:backgroundTint="@color/accent"
+		android:importantForAccessibility="no"
 
 		app:layout_constraintEnd_toEndOf="@+id/exam_icon"
 		app:layout_constraintBottom_toBottomOf="@+id/exam_icon"
 		app:tint="@color/primaryDark"
 
-		tools:src="@drawable/ic_info"/>
+		tools:src="@drawable/ic_info" />
 
 	<LinearLayout
 		android:id="@+id/exam_main"
+
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
 		android:orientation="vertical"
+		android:layout_marginStart="@dimen/default_drawable_icon_padding"
+		android:layout_marginEnd="@dimen/default_drawable_icon_padding"
 
 		app:layout_constraintTop_toTopOf="@id/exam_icon"
 		app:layout_constraintStart_toEndOf="@id/exam_icon"
-		app:layout_constraintEnd_toStartOf="@id/view_more"
-		android:layout_marginStart="@dimen/default_drawable_icon_padding"
-		android:layout_marginEnd="@dimen/default_drawable_icon_padding" >
-
+		app:layout_constraintEnd_toStartOf="@id/view_more" >
 		<TextView
 			android:id="@+id/exam_info"
 
@@ -62,7 +63,7 @@
 			app:layout_constraintStart_toEndOf="@id/exam_icon"
 			app:layout_constraintTop_toTopOf="@+id/exam_icon"
 
-			tools:text="@string/placeholder"/>
+			tools:text="@tools:sample/lorem[1]"/>
 
 
 		<TextView
@@ -72,7 +73,7 @@
 			android:layout_height="wrap_content"
 			android:textColor="@color/primary"
 
-			tools:text="@string/placeholder" />
+			tools:text="@tools:sample/lorem[1]" />
 	</LinearLayout>
 
 
@@ -83,8 +84,8 @@
 		android:layout_height="48dp"
 		android:background="@null"
 		android:padding="10dp"
-		android:rotation="0"
 		android:src="@drawable/ic_arrow_down"
+		android:contentDescription="@string/content_desc_show_more"
 
 		app:layout_constraintTop_toTopOf="@+id/exam_icon"
 		app:layout_constraintBottom_toBottomOf="@+id/exam_icon"
@@ -98,12 +99,12 @@
 		android:layout_height="wrap_content"
 		android:orientation="vertical"
 		android:visibility="gone"
+		android:layout_marginTop="@dimen/default_inner_elements_spacing"
 
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@+id/exam_main"
-		android:layout_marginTop="@dimen/default_inner_elements_spacing">
+		app:layout_constraintTop_toBottomOf="@+id/exam_main">
 
 		<LinearLayout
 			android:layout_width="wrap_content"
@@ -115,15 +116,16 @@
 				android:layout_height="wrap_content"
 				android:text="@string/exam_card_category_label"
 				android:textColor="@color/textDark"
-				android:layout_marginEnd="4sp"/>
+				android:layout_marginEnd="4sp" />
 
 			<TextView
 				android:id="@+id/exam_category"
 
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="@string/placeholder"
-				android:textColor="@color/primary" />
+				android:textColor="@color/primary"
+
+				tools:text="@tools:sample/lorem[1]" />
 
 		</LinearLayout>
 
@@ -132,8 +134,9 @@
 
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:text="@string/date_hint"
-			android:textColor="@color/primary" />
+			android:textColor="@color/primary"
+
+			tools:text="@tools:sample/date/ddmmyy" />
 
 		<TextView
 			android:id="@+id/exam_hospital"
@@ -141,7 +144,9 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:text="@string/placeholder"
-			android:textColor="@color/primary" />
+			android:textColor="@color/primary"
+
+			tools:text="@tools:sample/cities" />
 
 	</LinearLayout>
 

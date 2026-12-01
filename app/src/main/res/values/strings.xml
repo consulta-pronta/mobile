@@ -30,7 +30,7 @@
 	<string name="home">Home</string>
 	<string name="more">Mais</string>
 	<string name="navbar_second_element_patient_text">Histórico</string>
-	<string name="navbar_fourth_element_patient_text">Hospitais</string>
+	<string name="navbar_fourth_element_patient_text">Remédios</string>
 	<string name="navbar_second_element_professional_text">Pacientes</string>
 	<string name="navbar_fourth_element_professional_text">Farmácia</string>
 	<string name="screentitle_symptom_history">Histórico do Sintoma</string>
@@ -431,4 +431,9 @@
 	<string name="exam_result_released">Resultado liberado</string>
 	<string name="exam_pending">Ação pendente</string>
 	<string name="unknown">Desconhecido</string>
+	<string name="content_desc_show_more">Mostrar mais</string>
+	<string name="content_desc_delete">Apagar</string>
+	<string name="content_desc_show_options">Mostrar opções</string>
+	<string name="content_desc_notifications">Ir para notificações</string>
+	<string name="content_desc_add_medication">Adicionar medicamento</string>
 </resources>

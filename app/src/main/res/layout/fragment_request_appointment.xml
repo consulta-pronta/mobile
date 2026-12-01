@@ -7,8 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".RequestAppointment">
-
+	tools:context=".RequestAppointment"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="0dp"
@@ -74,7 +74,6 @@
 			app:endIconMode="custom"
 			app:endIconDrawable="@drawable/ic_arrow_down"
 			app:endIconTint="@color/primaryDark">
-
 			<com.google.android.material.textfield.MaterialAutoCompleteTextView
 				android:id="@+id/motivation_select"
 
@@ -88,7 +87,6 @@
 				android:drawableStart="@drawable/ic_medication"
 				android:drawableTint="@color/textDark"
 				android:drawablePadding="@dimen/default_drawable_icon_padding"/>
-
 		</com.google.android.material.textfield.TextInputLayout>
 
 		<TextView
@@ -105,8 +103,8 @@
 			android:background="@drawable/shape_input"
 			android:backgroundTint="@color/surface"
 			android:hint="@string/give_more_symptom_details_hint"
-			android:inputType="text|textMultiLine"
-			android:autofillHints="name"
+			android:inputType="textMultiLine"
+			android:importantForAutofill="no"
 			android:textColor="@color/textDark"
 			android:textColorHint="@color/textDark60"
 			android:gravity="top"/>
@@ -139,8 +137,8 @@
 				app:iconGravity="end"
 				app:iconTint="@color/textDark"
 				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/space"/>
+				app:layout_constraintEnd_toStartOf="@id/space"
+				app:layout_constraintBottom_toBottomOf="parent" />
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -206,7 +204,7 @@
 			android:backgroundTint="@color/surface"
 			android:hint="@string/type_hospital_name"
 			android:inputType="text"
-			android:autofillHints="name"
+			android:autofillHints="postalAddress"
 			android:textColor="@color/textDark"
 			android:textColorHint="@color/textDark60"
 			android:drawableStart="@drawable/ic_location"
@@ -224,7 +222,5 @@
 
 			app:backgroundTint="@color/accent"
 			app:cornerRadius="@dimen/big_button_corner_radius" />
-
 	</LinearLayout>
-
 </ScrollView>

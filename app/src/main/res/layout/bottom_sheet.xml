@@ -18,6 +18,7 @@
 		android:layout_height="2dp"
 		android:src="@drawable/shape_bottom_sheet_top_bar"
 		android:layout_marginBottom="12dp"
+		android:importantForAccessibility="no"
 
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
@@ -34,13 +35,16 @@
 
 		app:layout_constraintTop_toBottomOf="@id/top_bar"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="parent">
+		app:layout_constraintEnd_toEndOf="parent"
+
+		tools:ignore="UseCompoundDrawables">
 		<ImageView
 			android:id="@+id/icon"
 
 			android:layout_width="40dp"
 			android:layout_height="40dp"
 			app:tint="@color/textDark"
+			android:importantForAccessibility="no"
 
 			tools:src="@drawable/ic_info" />
 
@@ -53,7 +57,7 @@
 			android:textColor="@color/primary"
 			android:textStyle="bold"
 
-			tools:text="@string/placeholder" />
+			tools:text="@tools:sample/lorem[1]" />
 	</LinearLayout>
 
 	<LinearLayout
@@ -91,7 +95,8 @@
 			app:cornerRadius="@dimen/big_button_corner_radius"
 			app:backgroundTint="@color/accent"
 
-			tools:text="@string/placeholder"/>
+			tools:text="@tools:sample/lorem[1]"
+			tools:ignore="ButtonStyle" />
 
 		<Button
 			android:id="@+id/negative_button"
@@ -104,6 +109,8 @@
 			android:textColor="@color/textLight"
 
 			app:cornerRadius="@dimen/big_button_corner_radius"
-			app:backgroundTint="@color/primary" />
+			app:backgroundTint="@color/primary"
+
+			tools:ignore="ButtonStyle"/>
 	</LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -13,6 +13,7 @@ import com.unnebulous.consultapronta.recyclerview.adapter.SymptomAdapter
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
 import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
+import com.unnebulous.consultapronta.utils.extensions.recyclerviewSpacing
 import com.unnebulous.consultapronta.utils.extensions.setNavbarEntryActive
 import com.unnebulous.consultapronta.utils.extensions.updateHeader
 
@@ -58,7 +59,11 @@ class SymptomHistory : Fragment() {
 				)
 			}
 
-			historicoSintomaRecyclerview.adapter = adapter
+			recyclerview.apply {
+				this.adapter = adapter
+				this.addItemDecoration(recyclerviewSpacing)
+			}
+
 
 			symptomListener = Symptom
 				.collection

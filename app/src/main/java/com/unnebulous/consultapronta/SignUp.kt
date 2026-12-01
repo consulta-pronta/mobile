@@ -19,7 +19,6 @@ import com.unnebulous.consultapronta.utils.extensions.showSnackbar
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.properties.Delegates
-
 class SignUp : Fragment() {
 	private var _binding: FragmentSignUpBinding? = null
 	private val binding get() = _binding!!
@@ -152,7 +151,7 @@ class SignUp : Fragment() {
 							user_data = userData
 						)
 
-						changeFragmentWithBackStack(ContactFormsSIgnUp())
+						changeFragmentWithBackStack(ContactFormsSignUp())
 						part = 1
 					}
 				} else if (verifyInputs()) {

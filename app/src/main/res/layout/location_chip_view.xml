@@ -10,12 +10,12 @@
 	android:backgroundTint="?colorAccent"
 	android:padding="8dp"
 	android:gravity="center_vertical">
-
 	<androidx.appcompat.widget.AppCompatImageView
 		android:layout_width="18dp"
 		android:layout_height="18dp"
 		android:src="@drawable/ic_location"
-		android:tint="@color/primaryDark" />
+		android:tint="@color/primaryDark"
+		android:importantForAccessibility="no" />
 
 	<androidx.appcompat.widget.AppCompatTextView
 		android:id="@+id/location_text"
@@ -27,6 +27,5 @@
 		android:textStyle="bold"
 		android:layout_marginStart="2dp"
 
-		tools:text="@string/placeholder" />
-
+		tools:text="@tools:sample/lorem[1]" />
 </LinearLayout>

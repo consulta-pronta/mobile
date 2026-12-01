@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".Home">
+	tools:context=".Home"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
@@ -57,6 +58,7 @@
 					android:layout_width="40dp"
 					android:layout_height="40dp"
 					android:src="@drawable/ic_reports"
+					android:importantForAccessibility="no"
 
 					app:tint="@color/white" />
 
@@ -90,6 +92,7 @@
 					android:layout_width="40dp"
 					android:layout_height="40dp"
 					android:src="@drawable/ic_exams"
+					android:importantForAccessibility="no"
 
 					app:tint="@color/white" />
 
@@ -123,6 +126,7 @@
 					android:layout_width="40dp"
 					android:layout_height="40dp"
 					android:src="@drawable/ic_pill"
+					android:importantForAccessibility="no"
 
 					app:tint="@color/white" />
 
@@ -157,6 +161,7 @@
 					android:layout_width="40dp"
 					android:layout_height="40dp"
 					android:src="@drawable/ic_appointment"
+					android:importantForAccessibility="no"
 
 					app:tint="@color/white" />
 
@@ -211,13 +216,15 @@
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_marginTop="10dp"
-			android:clipToPadding="false"
+			android:nestedScrollingEnabled="false"
 
 			app:layout_constraintTop_toBottomOf="@id/recents_title"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-			android:nestedScrollingEnabled="false" />
+
+			tools:listitem="@layout/card_symptom"
+			tools:itemCount="1" />
 
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
