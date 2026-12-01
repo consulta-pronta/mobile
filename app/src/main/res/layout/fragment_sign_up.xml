@@ -76,6 +76,7 @@
 					android:background="@drawable/shape_input"
 					android:drawableStart="@drawable/ic_email"
 					android:drawablePadding="10dp"
+					android:drawableTint="@color/textLight"
 					android:hint="@string/input_email"
 					android:inputType="textEmailAddress"
 					android:textColor="@color/textLight"
@@ -91,6 +92,7 @@
 					android:drawableStart="@drawable/ic_telephone"
 					android:drawablePadding="10dp"
 					android:hint="@string/input_phone_number"
+					android:drawableTint="@color/textLight"
 					android:inputType="phone"
 					android:maxLength="15"
 					android:textColor="@color/textLight"
@@ -167,6 +169,7 @@
 					android:maxLength="4096"
 					android:drawablePadding="10dp"
 					android:hint="@string/input_password"
+					android:drawableTint="@color/textLight"
 					android:inputType="textPassword"
 					android:textColor="@color/textLight"
 					android:textColorHint="@color/textLight60" />
@@ -182,6 +185,7 @@
 					android:drawablePadding="10dp"
 					android:hint="@string/input_password_confirm"
 					android:inputType="textPassword"
+					android:drawableTint="@color/textLight"
 
 					android:textColor="@color/textLight"
 					android:textColorHint="@color/textLight60" />
@@ -210,6 +214,7 @@
 					android:drawablePadding="10dp"
 					android:hint="@string/input_name"
 					android:inputType="text"
+					android:drawableTint="@color/textLight"
 					android:textColor="@color/textLight"
 					android:textColorHint="@color/textLight60" />
 
@@ -223,6 +228,8 @@
 					android:drawablePadding="10dp"
 					android:hint="@string/input_cpf"
 					android:inputType="text"
+					android:importantForAutofill="no"
+					android:drawableTint="@color/textLight"
 					android:maxLength="14"
 					android:textColor="@color/textLight"
 					android:textColorHint="@color/textLight60" />
@@ -387,6 +394,7 @@
 						android:drawableTint="@color/textLight"
 						android:hint="@string/height"
 						android:inputType="number"
+						android:importantForAutofill="no"
 						android:textColor="@color/textLight"
 						android:textColorHint="@color/textLight60"
 						android:layout_weight="1" />
@@ -457,6 +465,7 @@
 						android:drawablePadding="10dp"
 						android:drawableTint="@color/textLight"
 						android:hint="@string/crm"
+						android:importantForAutofill="no"
 						android:inputType="number"
 						android:layout_weight="2.5"
 						android:textColor="@color/textLight"
@@ -490,7 +499,7 @@
 							android:layout_width="match_parent"
 							android:layout_height="match_parent"
 							android:hint="@string/uf"
-							android:inputType="none"
+							android:inputType="textAutoComplete"
 							android:padding="@dimen/default_card_padding"
 							android:textColor="@color/textLight"
 							android:textColorHint="@color/textLight60" />
@@ -503,7 +512,7 @@
 
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
-					android:autofillHints="postalAddress"
+					android:importantForAutofill="no"
 					android:background="@drawable/shape_input"
 					android:drawableStart="@drawable/ic_exams"
 					android:drawablePadding="10dp"
@@ -557,7 +566,8 @@
 					app:backgroundTint="@color/primary"
 					app:cornerRadius="@dimen/big_button_corner_radius"
 
-					tools:visibility="visible"/>
+					tools:visibility="visible"
+					tools:ignore="ButtonStyle" />
 
 				<Button
 					android:id="@+id/next_button"
@@ -570,7 +580,8 @@
 					android:layout_weight="1"
 
 					app:backgroundTint="@color/accent"
-					app:cornerRadius="@dimen/big_button_corner_radius" />
+					app:cornerRadius="@dimen/big_button_corner_radius"
+					tools:ignore="ButtonStyle" />
 			</LinearLayout>
 
 			<!-- linha do já possui conta -->
@@ -598,11 +609,7 @@
 					android:paddingBottom="0dp"
 					android:text="@string/sign_in"
 					android:textColor="@color/accent" />
-
 			</LinearLayout>
-
 		</LinearLayout>
-
 	</ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
