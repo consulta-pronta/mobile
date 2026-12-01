@@ -6,41 +6,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.databinding.ActivityMainBinding
+import com.unnebulous.consultapronta.medication.MedicationListing
+import com.unnebulous.consultapronta.symptoms.SymptomHistory
+import com.unnebulous.consultapronta.symptoms.SymptomRegister
+import com.unnebulous.consultapronta.utils.DataStore
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.changeFragment
+import com.unnebulous.consultapronta.utils.extensions.changeFragmentWithBackStack
 import kotlinx.coroutines.launch
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
-import android.provider.ContactsContract
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 class MainActivity : AppCompatActivity() {
 
 	private lateinit var binding: ActivityMainBinding
-
-	private val notificationPermissionLauncher =
-		registerForActivityResult(
-			ActivityResultContracts.RequestPermission()
-		) { isGranted ->
-
-			if (isGranted) {
-				// todo: quando for permitido
-			} else {
-				// todo: quando for negado
-			}
-		}
-
-	private fun checkNotificationPermission() {
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-			val permission = Manifest.permission.POST_NOTIFICATIONS
-
-			if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
-				notificationPermissionLauncher.launch(permission)
-			}
-		}
-	}
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		applyThemeFromDataStore()
@@ -50,8 +29,6 @@ class MainActivity : AppCompatActivity() {
 
 		val dataStore = DataStore(this)
 
-		checkNotificationPermission()
-
 		binding.navbar.apply {
 			val fragmentId = R.id.main_fragment_container
 
@@ -60,7 +37,7 @@ class MainActivity : AppCompatActivity() {
 			}
 
 			setOnClickListener(Utils.NavbarButton.SECOND) {
-				changeFragment(HistoricoSintoma(), fragmentId)
+				changeFragment(SymptomHistory(), fragmentId)
 			}
 
 			setOnClickListener(Utils.NavbarButton.MAIN) {
@@ -68,11 +45,11 @@ class MainActivity : AppCompatActivity() {
 			}
 
 			setOnClickListener(Utils.NavbarButton.FOURTH) {
-				changeFragment(Hospital(), fragmentId)
+				changeFragment(MedicationListing(), fragmentId)
 			}
 
 			setOnClickListener(Utils.NavbarButton.FIFTH) {
-				changeFragment(Mais(), fragmentId)
+				changeFragment(More(), fragmentId)
 			}
 		}
 
@@ -127,15 +104,11 @@ class MainActivity : AppCompatActivity() {
 	fun applyThemeFromDataStore() {
 		val dataStore = DataStore(this)
 		val isHighContrast = runBlocking { dataStore.isHighContrastEnabled().first() }
+		val theme = if (isHighContrast)
+			R.style.Theme_ConsultaPronta_HighContrast
+		else
+			R.style.Theme_ConsultaPronta
 
-		if (isHighContrast) {
-			setTheme(R.style.Theme_ConsultaPronta_HighContrast)
-		} else {
-			setTheme(R.style.Theme_ConsultaPronta)
-		}
-	}
-
-	fun setFragmentPadding(horizontalPadding: Int = resources.getDimensionPixelSize(R.dimen.default_screen_padding)) {
-		binding.mainFragmentContainer.setPadding(horizontalPadding, 0, horizontalPadding, 0)
+		setTheme(theme)
 	}
 }

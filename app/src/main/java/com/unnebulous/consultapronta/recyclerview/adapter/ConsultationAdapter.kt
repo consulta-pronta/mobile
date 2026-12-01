@@ -1,24 +1,21 @@
 package com.unnebulous.consultapronta.recyclerview.adapter
 
-import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
-import androidx.core.view.forEach
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.unnebulous.consultapronta.R
-import com.unnebulous.consultapronta.Utils
 import com.unnebulous.consultapronta.database.AuthManager
 import com.unnebulous.consultapronta.database.Consultation
 import com.unnebulous.consultapronta.databinding.CardConsultationsBinding
-import com.unnebulous.consultapronta.toBrazillianFullDateAndTime
-import com.unnebulous.consultapronta.toLocalDateTime
+import com.unnebulous.consultapronta.utils.extensions.toBrazillianFullDateAndTime
+import com.unnebulous.consultapronta.utils.extensions.toLocalDateTime
 
-class ConsultationAdapter: ListAdapter<Pair<Consultation, Map<String, String>>, ConsultationAdapter.ConsultationViewHolder>(ConsultationComparator()) {
+class ConsultationAdapter: ListAdapter<
+	Pair<Consultation, Map<String, String>>,
+	ConsultationAdapter.ConsultationViewHolder
+>(ConsultationComparator()) {
 	lateinit var acceptRequest: (String) -> Unit
 	lateinit var denyRequest: (String) -> Unit
 	lateinit var onCardClick: (String) -> Unit
@@ -45,21 +42,29 @@ class ConsultationAdapter: ListAdapter<Pair<Consultation, Map<String, String>>, 
 			ViewType.VIEW.ordinal
 		}
 
-	override fun onCreateViewHolder(
-		parent: ViewGroup,
-		viewType: Int
-	): ConsultationViewHolder {
+	override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ConsultationViewHolder {
 		val binding = CardConsultationsBinding.inflate(
 			LayoutInflater.from(parent.context),
 			parent,
 			false
 		)
-
 		return ConsultationViewHolder(binding, viewType)
 	}
 
 	override fun onBindViewHolder(holder: ConsultationViewHolder, position: Int) {
 		holder.bind(getItem(position))
+	}
+
+	class ConsultationComparator : DiffUtil.ItemCallback<Pair<Consultation, Map<String, String>>>() {
+		override fun areItemsTheSame(
+			old: Pair<Consultation, Map<String, String>>,
+			new: Pair<Consultation, Map<String, String>>
+		) = old.first == new.first && old.second == new.second
+
+		override fun areContentsTheSame(
+			old: Pair<Consultation, Map<String, String>>,
+			new: Pair<Consultation, Map<String, String>>
+		) = old == new
 	}
 
 	inner class ConsultationViewHolder(
@@ -75,9 +80,7 @@ class ConsultationAdapter: ListAdapter<Pair<Consultation, Map<String, String>>, 
 				professionalCrm.text = professional["crm"].toString()
 
 				hospital.text = consultation.hospital
-
 				datetime.text = consultation.date_time?.toLocalDateTime()?.toBrazillianFullDateAndTime(root.context)
-
 				buttonsLayout.isVisible = viewType == ViewType.ACCEPT.ordinal
 
 				root.setOnClickListener {
@@ -93,10 +96,5 @@ class ConsultationAdapter: ListAdapter<Pair<Consultation, Map<String, String>>, 
 				}
 			}
 		}
-	}
-
-	class ConsultationComparator : DiffUtil.ItemCallback<Pair<Consultation, Map<String, String>>>() {
-		override fun areItemsTheSame(old: Pair<Consultation, Map<String, String>>, new: Pair<Consultation, Map<String, String>>) = old.first == new.first && old.second == new.second
-		override fun areContentsTheSame(old: Pair<Consultation, Map<String, String>>, new: Pair<Consultation, Map<String, String>>) = old == new
 	}
 }

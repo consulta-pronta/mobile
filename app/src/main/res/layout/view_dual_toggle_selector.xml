@@ -20,11 +20,11 @@
 		android:background="@drawable/shape_rounded_background"
 		android:backgroundTint="@color/accent"
 
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintHorizontal_bias="0"
 		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent" />
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintHorizontal_bias="0"/>
 
 	<TextView
 		android:id="@+id/first_text"
@@ -34,8 +34,8 @@
 		android:padding="10dp"
 		android:textColor="@color/primaryDark"
 
-		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintTop_toTopOf="parent"
 
 		tools:text="@tools:sample/lorem[1]" />

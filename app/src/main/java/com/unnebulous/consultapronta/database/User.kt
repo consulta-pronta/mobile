@@ -1,11 +1,9 @@
 package com.unnebulous.consultapronta.database
 
-import android.R
-import android.util.Log
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
-import com.unnebulous.consultapronta.Utils
-import com.unnebulous.consultapronta.getEnum
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.getEnum
 
 data class User(
 	override val id: String = "",
@@ -21,6 +19,20 @@ data class User(
 	val contact_forms: Map<String, String> = emptyMap(),
 	val created_at: Timestamp? = null,
 ): BaseDocument {
+	object Fields {
+		const val EMAIL = "email"
+		const val NAME = "name"
+		const val PHONE = "phone"
+		const val CPF = "cpf"
+		const val ADDRESS = "address"
+		const val BIOLOGICAL_SEX = "biological_sex"
+		const val GENDER = "gender"
+		const val USER_TYPE = "user_type"
+		const val BIRTH_DATE = "birth_date"
+		const val CONTACT_FORMS = "contact_forms"
+		const val CREATED_AT = "created_at"
+	}
+
 	companion object {
 		const val COLLECTION_NAME = "users"
 
@@ -30,17 +42,17 @@ data class User(
 
 			return User(
 				id = doc.id,
-				email = doc["email"].toString(),
-				name = doc["name"].toString(),
-				phone = doc["phone"].toString(),
-				cpf = doc["cpf"].toString(),
-				address = doc["address"].toString(),
-				biological_sex = doc["biological_sex"].toString(),
-				gender = doc["gender"].toString(),
-				birth_date = doc["birth_date"].toString(),
-				user_type = doc.getEnum<Utils.UserType>("user_type"),
-				contact_forms = doc["contact_forms"] as Map<String, String>,
-				created_at = doc.getTimestamp("created_at"),
+				email = doc[Fields.EMAIL].toString(),
+				name = doc[Fields.NAME].toString(),
+				phone = doc[Fields.PHONE].toString(),
+				cpf = doc[Fields.CPF].toString(),
+				address = doc[Fields.ADDRESS].toString(),
+				biological_sex = doc[Fields.BIOLOGICAL_SEX].toString(),
+				gender = doc[Fields.GENDER].toString(),
+				birth_date = doc[Fields.BIRTH_DATE].toString(),
+				user_type = doc.getEnum<Utils.UserType>(Fields.USER_TYPE),
+				contact_forms = doc[Fields.CONTACT_FORMS] as Map<String, String>,
+				created_at = doc.getTimestamp(Fields.CREATED_AT),
 			)
 		}
 
@@ -58,17 +70,17 @@ data class User(
 			var created_at: Timestamp,
 		) {
 			fun toMap() = mapOf(
-				"email" to email,
-				"name" to name,
-				"phone" to phone,
-				"cpf" to cpf,
-				"address" to address,
-				"biological_sex" to biological_sex,
-				"gender" to gender,
-				"user_type" to user_type.toString().lowercase(),
-				"birth_date" to birth_date,
-				"contact_forms" to contact_forms,
-				"created_at" to created_at
+				Fields.EMAIL to email,
+				Fields.NAME to name,
+				Fields.PHONE to phone,
+				Fields.CPF to cpf,
+				Fields.ADDRESS to address,
+				Fields.BIOLOGICAL_SEX to biological_sex,
+				Fields.GENDER to gender,
+				Fields.USER_TYPE to user_type.toString().lowercase(),
+				Fields.BIRTH_DATE to birth_date,
+				Fields.CONTACT_FORMS to contact_forms,
+				Fields.CREATED_AT to created_at
 			)
 		}
 	}

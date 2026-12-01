@@ -10,8 +10,7 @@
 	android:backgroundTint="@color/surface"
 	android:padding="@dimen/default_card_padding"
 	android:clickable="true"
-	android:focusable="true"
-	>
+	android:focusable="true">
 
 	<TextView
 		android:id="@+id/notification_subject"
@@ -25,7 +24,7 @@
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
 
-		tools:text="@tools:sample/lorem"/>
+		tools:text="@tools:sample/lorem" />
 
 	<TextView
 		android:id="@+id/notification_content"
@@ -42,6 +41,7 @@
 
 	<LinearLayout
 		android:id="@+id/medication_main"
+
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
@@ -61,7 +61,7 @@
 			app:drawableStartCompat="@drawable/ic_calendar"
 			app:drawableTint="@color/textDark"
 
-			tools:text="@string/placeholder_date"/>
+			tools:text="@string/placeholder_date" />
 	</LinearLayout>
 
 	<ImageButton
@@ -71,11 +71,10 @@
 		android:layout_height="wrap_content"
 		android:src="@drawable/ic_bin"
 		android:background="?attr/selectableItemBackgroundBorderless"
+		android:contentDescription="@string/content_desc_delete"
 
 		app:tint="@color/primaryDark"
 		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintBottom_toBottomOf="parent"
-
-		/>
+		app:layout_constraintBottom_toBottomOf="parent"	/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

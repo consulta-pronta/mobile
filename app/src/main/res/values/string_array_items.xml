@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="array_item_head">Cabeça</string>
+	<string name="array_item_face">Rosto</string>
+	<string name="array_item_neck">Pescoço</string>
+	<string name="array_item_torax">Tórax</string>
+	<string name="array_item_abdomen">Abdômen</string>
+	<string name="array_item_back">Costas</string>
+	<string name="array_item_shoulder">Ombro</string>
+	<string name="array_item_arm">Braço</string>
+	<string name="array_item_forearm">Antebraço</string>
+	<string name="array_item_hand">Mão</string>
+	<string name="array_item_thigh">Coxa</string>
+	<string name="array_item_leg">Perna</string>
+	<string name="array_item_ankle">Tornozelo</string>
+	<string name="array_item_foot">Pé</string>
+	<string name="array_item_buttocks">Nádegas</string>
+	<string name="array_item_vagina">Vagina</string>
+	<string name="array_item_penis">Pênis</string>
+	<string name="array_item_routine">Rotina</string>
+	<string name="array_item_symptoms">Sintomas</string>
+	<string name="array_item_preventive">Prevenção</string>
+	<string name="array_item_deliver_exam">Entrega de exames</string>
+	<string name="array_item_complications">Complicações ou condições crônicas</string>
+	<string name="array_item_male">Masculino</string>
+	<string name="array_item_female">Feminino</string>
+	<string name="array_item_intersex">Intersexo</string>
+	<string name="array_item_rather_not_inform">Prefiro não informar</string>
+	<string name="array_item_cis_male">Homem cisgênero</string>
+	<string name="array_item_cis_female">Mulher cisgênero</string>
+	<string name="array_item_trans_male">Homem transexual</string>
+	<string name="array_item_trans_female">Mulher transexual</string>
+	<string name="array_item_non_binary">Pessoa não binária</string>
+</resources>

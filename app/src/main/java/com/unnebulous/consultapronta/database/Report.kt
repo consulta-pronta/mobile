@@ -18,6 +18,14 @@ data class Report(
 	val owner_id: String = ""
 
 ) : BaseDocument {
+	object Fields {
+		const val TITLE = "title"
+		const val PROFESSIONALS = "professionals"
+		const val REMOVED_SYMPTOMS = "removed_symptoms"
+		const val PERIOD_START = "period_start"
+		const val PERIOD_END = "period_end"
+		const val CREATED_AT = "created_at"
+	}
 
 	suspend fun getSymptomsList(): List<Symptom> {
 		if (period_start == null || period_end == null) {
@@ -41,20 +49,19 @@ data class Report(
 		var period_end: Timestamp? = null
 	) {
 		fun toMap(): Map<String, Any?> = mapOf(
-			"title" to title,
-			"professionals" to professionals,
-			"removed_symptoms" to removed_symptoms,
-			"period_start" to period_start,
-			"period_end" to period_end,
-			"created_at" to FieldValue.serverTimestamp()
+			Fields.TITLE to title,
+			Fields.PROFESSIONALS to professionals,
+			Fields.REMOVED_SYMPTOMS to removed_symptoms,
+			Fields.PERIOD_START to period_start,
+			Fields.PERIOD_END to period_end,
+			Fields.CREATED_AT to FieldValue.serverTimestamp()
 		)
 	}
 
 	companion object {
 		const val COLLECTION_NAME = "reports"
 
-		val collection
-			get() = DatabaseManager.userCollection(COLLECTION_NAME)
+		val collection get() = DatabaseManager.userCollection(COLLECTION_NAME)
 
 		fun fromDocument(doc: DocumentSnapshot): Report? {
 			if (!doc.exists()) return null

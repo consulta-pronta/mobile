@@ -7,7 +7,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 
-	tools:context=".ViewExternalProfile">
+	tools:context=".userdata.ViewExternalProfile"
+	tools:layout_marginHorizontal="@dimen/default_screen_padding">
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
@@ -79,58 +80,13 @@
 
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="@string/input_email"
+				android:text="@string/hint_input_email"
 				android:textColor="@color/accent"
 
 				app:icon="@drawable/ic_email"
 				app:iconGravity="top"
 				app:iconSize="25dp"
 				app:iconTint="@color/accent" />
-
-		</LinearLayout>
-
-		<LinearLayout
-			android:id="@+id/goto_buttons_layout"
-
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:orientation="horizontal"
-			android:showDividers="beginning|end"
-			android:divider="@drawable/divider_default_vertical"
-			android:layout_marginTop="@dimen/default_inner_elements_spacing"
-
-			app:layout_constraintTop_toBottomOf="@id/contact_buttons_layout">
-
-			<Button
-				android:id="@+id/goto_user_specific_screen_button"
-
-				android:layout_width="0dp"
-				android:layout_height="60dp"
-				android:layout_weight="1"
-				android:insetBottom="0dp"
-				android:layout_marginEnd="20dp"
-				android:textSize="20sp"
-
-				app:backgroundTint="@color/primary"
-				app:cornerRadius="@dimen/big_button_corner_radius"
-
-				tools:ignore="ButtonStyle"
-				tools:text="@string/appointments_text"/>
-
-			<Button
-				android:id="@+id/goto_medical_record_button"
-
-				android:layout_width="0dp"
-				android:layout_height="match_parent"
-				android:text="@string/medical_record"
-				android:layout_weight="1"
-				android:insetBottom="0dp"
-				android:textSize="20sp"
-
-				app:backgroundTint="@color/primary"
-				app:cornerRadius="@dimen/big_button_corner_radius"
-
-				tools:ignore="ButtonStyle" />
 
 		</LinearLayout>
 
@@ -148,7 +104,7 @@
 			android:backgroundTint="@color/surface"
 			android:layout_marginTop="@dimen/default_inner_elements_spacing"
 
-			app:layout_constraintTop_toBottomOf="@id/goto_buttons_layout">
+			app:layout_constraintTop_toBottomOf="@id/contact_buttons_layout">
 			<com.unnebulous.consultapronta.views.OptionItemView
 				android:id="@+id/user_email"
 
@@ -189,6 +145,7 @@
 				android:layout_height="wrap_content"
 				android:padding="10dp"
 				android:rotation="90"
+				android:importantForAccessibility="no"
 
 				app:icon="@drawable/ic_chevron_generic"
 				app:iconSize="30dp"
@@ -206,8 +163,7 @@
 
 				app:layout_constraintStart_toEndOf="@id/minimize_external_user_data_layout_button"
 				app:layout_constraintTop_toTopOf="@id/minimize_external_user_data_layout_button"
-				app:layout_constraintBottom_toBottomOf="@id/minimize_external_user_data_layout_button"
-				/>
+				app:layout_constraintBottom_toBottomOf="@id/minimize_external_user_data_layout_button" />
 
 			<LinearLayout
 				android:id="@+id/external_user_data_card"
@@ -222,9 +178,6 @@
 				android:padding="@dimen/default_card_padding"
 
 				app:layout_constraintTop_toBottomOf="@id/minimize_external_user_data_layout_button" />
-
 		</androidx.constraintlayout.widget.ConstraintLayout>
-
 	</androidx.constraintlayout.widget.ConstraintLayout>
-
 </ScrollView>

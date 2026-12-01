@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="screentitle_title_exam_page">Meus Exames</string>
+	<string name="screentitle_my_consultations">Minhas consultas</string>
+	<string name="screentitle_register_medications_screen_title">Adicionar medicamento</string>
+	<string name="screentitle_medications_screen_title">Meus medicamentos</string>
+	<string name="screentitle_gen_reports_screen_title">Gerar relatório</string>
+	<string name="screentitle_reports_screen_title">Relatórios</string>
+	<string name="screentitle_title_edit_page">Editar Sintoma</string>
+	<string name="screentitle_title_register_page">Registrar Sintoma</string>
+	<string name="screentitle_symptom_history_title">Histórico do sintoma</string>
+	<string name="screentitle_title_notifications_page">Notificações</string>
+</resources>
