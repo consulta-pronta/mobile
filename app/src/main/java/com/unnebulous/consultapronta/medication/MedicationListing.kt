@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.unnebulous.consultapronta.MedicationDetails
 import com.unnebulous.consultapronta.R
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentMedicationListingBinding
@@ -53,6 +54,12 @@ class MedicationListing : Fragment() {
 			applyBoldTextIfEnabled(root)
 
 			val adapter = MedicationAdapter().apply {
+				onMedicationClickListener = { medication ->
+					if (medication.id.isNotBlank()) {
+						changeFragmentWithBackStack(MedicationDetails.newInstance(medication))
+					}
+				}
+
 				submitList(
 					listOf(
 						Medication(),

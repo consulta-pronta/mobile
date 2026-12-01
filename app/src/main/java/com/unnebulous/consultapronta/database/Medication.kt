@@ -1,10 +1,20 @@
 package com.unnebulous.consultapronta.database
 
+import android.content.Context
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.ListenerRegistration
 import com.unnebulous.consultapronta.utils.Utils
 import com.unnebulous.consultapronta.utils.extensions.getEnum
+import com.unnebulous.consultapronta.utils.extensions.toBrazilianLocale
+import kotlinx.coroutines.tasks.await
+import java.io.Serializable
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 data class MedicationScheduledDose(
 	val key: String,
@@ -26,7 +36,9 @@ data class Medication(
 	val notes: String = "",
 	val taken_dates: Map<String, Boolean> = emptyMap(),
 	val registered_in: Timestamp? = null,
-): BaseDocument {
+	val prescribed_by: String = "",
+): BaseDocument, Serializable {
+
 	object Fields {
 		const val NAME = "name"
 		const val ROUTE = "route"
@@ -40,8 +52,6 @@ data class Medication(
 		const val TAKEN_DATES = "taken_dates"
 		const val REGISTERED_IN = "registered_in"
 	}
-	val prescribed_by: String = "",
-): BaseDocument, Serializable {
 	val doseLogsCollection get() = collection.document(id).collection(DOSE_LOGS_COLLECTION)
 
 	fun listenDoseLogs(

@@ -12,6 +12,13 @@ import com.google.firebase.Timestamp
 import com.unnebulous.consultapronta.database.Medication
 import com.unnebulous.consultapronta.databinding.FragmentMedicationDetailsBinding
 import com.unnebulous.consultapronta.recyclerview.adapter.DoseAdapter
+import com.unnebulous.consultapronta.utils.Utils
+import com.unnebulous.consultapronta.utils.extensions.applyBoldTextIfEnabled
+import com.unnebulous.consultapronta.utils.extensions.popBackStack
+import com.unnebulous.consultapronta.utils.extensions.resetNavbarEntryActive
+import com.unnebulous.consultapronta.utils.extensions.toBrazilianLocale
+import com.unnebulous.consultapronta.utils.extensions.toISODate
+import com.unnebulous.consultapronta.utils.extensions.updateHeader
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -37,7 +44,11 @@ class MedicationDetails : Fragment() {
 		container: ViewGroup?,
 		savedInstanceState: Bundle?
 	): View {
-		_binding = FragmentMedicationDetailsBinding.inflate(inflater, container, false)
+		_binding = FragmentMedicationDetailsBinding.inflate(
+			inflater,
+			container,
+			false
+		)
 		return binding.root
 	}
 

@@ -20,7 +20,7 @@ import com.unnebulous.consultapronta.databinding.CardMedicationBinding
 import com.unnebulous.consultapronta.utils.extensions.toISODate
 import kotlinx.coroutines.launch
 
-class   MedicationAdapter: ListAdapter<
+class MedicationAdapter: ListAdapter<
 	Medication,
 	MedicationAdapter.MedicationViewHolder
 >(MedicationComparator()) {
@@ -44,7 +44,7 @@ class   MedicationAdapter: ListAdapter<
 		override fun areContentsTheSame(old: Medication, new: Medication) = old == new
 	}
 
-	class MedicationViewHolder(
+	inner class MedicationViewHolder(
 		private val binding: CardMedicationBinding
 	): RecyclerView.ViewHolder(binding.root) {
 		fun bind(medication: Medication) {
@@ -86,6 +86,7 @@ class   MedicationAdapter: ListAdapter<
 
 					val today = Timestamp.now().toISODate(context)
 					checkbox.isChecked = wasTakenOn(today)
+
 					val listener = medication.listenDoseLogs(todayStr, onSuccess = { doseStatuses ->
 						val schedule = medication.getSchedule(todayStr, doseStatuses)
 						val highlightedKey = medication.getHighlightedDoseKey(schedule)
@@ -105,15 +106,6 @@ class   MedicationAdapter: ListAdapter<
 								else -> context.getString(R.string.medication_card_last_checked, nextDoseItem.time)
 							}
 
-					checkbox.setOnCheckedChangeListener { _, bool ->
-						itemView.findViewTreeLifecycleOwner()?.lifecycleScope?.launch {
-							try {
-								Medication.collection.document(id)
-									.update("${Medication.Fields.TAKEN_DATES}.$today", bool)
-
-								Log.i(Medication.COLLECTION_NAME, "setMedicationChecked:success")
-							} catch (e: Exception) {
-								Log.e(Medication.COLLECTION_NAME, "setMedicationChecked:failure", e)
 							checkbox.setOnCheckedChangeListener { _, bool ->
 								itemView.findViewTreeLifecycleOwner()?.lifecycleScope?.launch {
 									try {
@@ -127,10 +119,11 @@ class   MedicationAdapter: ListAdapter<
 						}
 					})
 
+
 					itemView.setTag(R.id.checkbox, listener)
 
 					root.setOnClickListener {
-						onItemClick?.invoke(medication)
+						onMedicationClickListener?.invoke(medication)
 					}
 				}
 			}
